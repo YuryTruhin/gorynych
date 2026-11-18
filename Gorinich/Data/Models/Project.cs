@@ -1,0 +1,18 @@
+﻿using Gorinich.Data.Enums;
+
+namespace Gorinich.Data.Models
+{
+    public class Project
+    {
+        public Guid Id { get; set; }
+        public ProgrammingLanguage Language { get; set; }
+        public ProjectStatus Status { get; set; }
+        public string Link { get; set; }
+        public string LastCommit { get; set; }
+
+        public ICollection<Commit> Commits = new List<Commit>();
+        public ICollection<Ticket> Tickets = new List<Ticket>();
+
+
+    }
+}

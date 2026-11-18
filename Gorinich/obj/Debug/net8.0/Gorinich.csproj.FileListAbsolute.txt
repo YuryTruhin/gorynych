@@ -1,0 +1,9 @@
+C:\Users\User\Documents\GitHub\gorynych\Gorinich\obj\Debug\net8.0\Gorinich.csproj.AssemblyReference.cache
+C:\Users\User\Documents\GitHub\gorynych\Gorinich\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\User\Documents\GitHub\gorynych\Gorinich\obj\Debug\net8.0\Gorinich.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\Documents\GitHub\gorynych\Gorinich\obj\Debug\net8.0\Gorinich.AssemblyInfoInputs.cache
+C:\Users\User\Documents\GitHub\gorynych\Gorinich\obj\Debug\net8.0\Gorinich.AssemblyInfo.cs
+C:\Users\User\Documents\GitHub\gorynych\Gorinich\obj\Debug\net8.0\Gorinich.csproj.CoreCompileInputs.cache
+C:\Users\User\Documents\GitHub\gorynych\Gorinich\obj\Debug\net8.0\Gorinich.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\User\Documents\GitHub\gorynych\Gorinich\obj\Debug\net8.0\Gorinich.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\User\Documents\GitHub\gorynych\Gorinich\obj\Debug\net8.0\Gorinich.sourcelink.json
