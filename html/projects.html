@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Все проекты</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="projects.html" class="logo">
+            <span class="logo-title">/gorynych</span>
+            <span class="logo-sub">платформа тестирования</span>
+        </a>
+
+        <div class="header-right">
+            <div class="key-box">
+                <span>Ключ</span>
+                <input type="text" class="input" id="tester-key-input" placeholder="Ключ тестировщика">
+            </div>
+            <button id="profile-btn">МК</button>
+            <button id="notify-btn"><i class="ri-notification-3-line"></i></button>
+            <button class="btn" id="logout-btn">ВЫХОД</button>
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="left-panel">
+            <h3>ВКЛАДКИ</h3>
+            <a href="projects.html" class="tab-btn active" id="tab-projects">
+                <i class="ri-folder-line"></i> Проекты
+            </a>
+        </div>
+
+        <div class="right-panel" id="rightPanel">
+            <button class="btn" id="create-project-btn">+ СОЗДАТЬ ПРОЕКТ</button>
+            <h2 class="page-title">ВСЕ ПРОЕКТЫ</h2>
+
+            <div class="items-list" id="projects-container">
+                <div class="item-row" data-id="1">
+                    <div class="row-left">
+                        <span class="num-circle">1</span>
+                        <span class="item-name">ТРЕКЕР ПРИВЫЧЕК</span>
+                    </div>
+                    <div class="row-right">
+                        <span class="status-tag tag-yellow">3 баг-тикета</span>
+                        <button class="more-btn">ПОДРОБНЕЕ</button>
+                        <button class="delete-btn">УДАЛИТЬ</button>
+                    </div>
+                </div>
+
+                <div class="item-row" data-id="2">
+                    <div class="row-left">
+                        <span class="num-circle">2</span>
+                        <span class="item-name">AI ТРЕКЕР КАЛОРИЙ</span>
+                    </div>
+                    <div class="row-right">
+                        <span class="status-tag tag-green">ПРИНЯТО</span>
+                        <button class="more-btn">ПОДРОБНЕЕ</button>
+                        <button class="delete-btn">УДАЛИТЬ</button>
+                    </div>
+                </div>
+
+                <div class="item-row" data-id="3">
+                    <div class="row-left">
+                        <span class="num-circle">3</span>
+                        <span class="item-name">КАЛЬКУЛЯТОР</span>
+                    </div>
+                    <div class="row-right">
+                        <span class="status-tag tag-yellow">3 баг-тикета</span>
+                        <button class="more-btn">ПОДРОБНЕЕ</button>
+                        <button class="delete-btn">УДАЛИТЬ</button>
+                    </div>
+                </div>
+
+                <div class="item-row" data-id="4">
+                    <div class="row-left">
+                        <span class="num-circle">4</span>
+                        <span class="item-name">ПРОЕКТ1111</span>
+                    </div>
+                    <div class="row-right">
+                        <span class="status-tag tag-red">ОТКЛОНЕНО</span>
+                        <button class="more-btn">ПОДРОБНЕЕ</button>
+                        <button class="delete-btn">УДАЛИТЬ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

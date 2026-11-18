@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пользователи</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="users.html" class="logo">
+            <span class="logo-title">/gorynych</span>
+            <span class="logo-sub">платформа тестирования</span>
+        </a>
+
+        <div class="header-right">
+            <button id="profile-btn">МК</button>
+            <button id="notify-btn"><i class="ri-notification-3-line"></i></button>
+            <button class="btn" id="logout-btn">ВЫХОД</button>
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="left-panel">
+            <h3>ВКЛАДКИ</h3>
+            <a href="projects.html" class="tab-btn" id="tab-projects">
+                <i class="ri-folder-line"></i> Проекты
+            </a>
+            <a href="verification.html" class="tab-btn" id="tab-check">
+                <i class="ri-checkbox-circle-line"></i> Проверка
+            </a>
+            <a href="users.html" class="tab-btn active" id="tab-users">
+                <i class="ri-user-line"></i> Пользователи
+            </a>
+            <a href="#" class="tab-btn" id="tab-requests">
+                <i class="ri-file-list-2-line"></i> Заявки
+            </a>
+        </div>
+
+        <div class="right-panel" id="rightPanel">
+            <h2 class="page-title">ПОЛЬЗОВАТЕЛИ</h2>
+
+            <div class="items-list" id="users-container">
+                <div class="item-row" data-id="1">
+                    <div class="row-left">
+                        <span class="num-circle">1</span>
+                        <span class="item-name">Иван Петров</span>
+                        <span class="user-email">ivan.petrov@mail.ru</span>
+                    </div>
+                    <div class="row-right">
+                        <select class="role-select">
+                            <option value="Executor" selected>Executor</option>
+                            <option value="Tester">Tester</option>
+                        </select>
+                        <button class="delete-btn">УДАЛИТЬ</button>
+                        <button class="more-btn">ПОДРОБНЕЕ</button>
+                    </div>
+                </div>
+
+                <div class="item-row" data-id="2">
+                    <div class="row-left">
+                        <span class="num-circle">2</span>
+                        <span class="item-name">Анна Соколова</span>
+                        <span class="user-email">a.sokolova@gmail.com</span>
+                    </div>
+                    <div class="row-right">
+                        <select class="role-select">
+                            <option value="Executor" selected>Executor</option>
+                            <option value="Tester">Tester</option>
+                        </select>
+                        <button class="delete-btn">УДАЛИТЬ</button>
+                        <button class="more-btn">ПОДРОБНЕЕ</button>
+                    </div>
+                </div>
+
+                <div class="item-row" data-id="3">
+                    <div class="row-left">
+                        <span class="num-circle">3</span>
+                        <span class="item-name">Михаил Кузнецов</span>
+                        <span class="user-email">m.kuznecov@yandex.ru</span>
+                    </div>
+                    <div class="row-right">
+                        <select class="role-select">
+                            <option value="Executor">Executor</option>
+                            <option value="Tester" selected>Tester</option>
+                        </select>
+                        <button class="delete-btn">УДАЛИТЬ</button>
+                        <button class="more-btn">ПОДРОБНЕЕ</button>
+                    </div>
+                </div>
+
+                <div class="item-row" data-id="4">
+                    <div class="row-left">
+                        <span class="num-circle">4</span>
+                        <span class="item-name">Екатерина Лебедева</span>
+                        <span class="user-email">e.lebedeva@mail.ru</span>
+                    </div>
+                    <div class="row-right">
+                        <select class="role-select">
+                            <option value="Executor" selected>Executor</option>
+                            <option value="Tester">Tester</option>
+                        </select>
+                        <button class="delete-btn">УДАЛИТЬ</button>
+                        <button class="more-btn">ПОДРОБНЕЕ</button>
+                    </div>
+                </div>
+
+                <div class="item-row" data-id="5">
+                    <div class="row-left">
+                        <span class="num-circle">5</span>
+                        <span class="item-name">Дмитрий Новиков</span>
+                        <span class="user-email">d.novikov@gmail.com</span>
+                    </div>
+                    <div class="row-right">
+                        <select class="role-select">
+                            <option value="Executor">Executor</option>
+                            <option value="Tester" selected>Tester</option>
+                        </select>
+                        <button class="delete-btn">УДАЛИТЬ</button>
+                        <button class="more-btn">ПОДРОБНЕЕ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
