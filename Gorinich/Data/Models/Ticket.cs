@@ -9,9 +9,10 @@ namespace Gorinich.Data.Models
         public DateTime Deadline { get; set; }
         public string Description { get; set; }
         public string Justification { get; set; }
-        public int Priopity { get; set; }
+        public int Priopity { get; set; }   
 
         public Guid CommitId { get; set; }
+        public Guid ProjectId { get; set; }
 
         public ICollection<Attechment> Attachments = new List<Attechment>();
         public Project Project { get; set; }

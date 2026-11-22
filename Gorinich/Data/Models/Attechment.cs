@@ -10,6 +10,8 @@ namespace Gorinich.Data.Models
         public string StorageKey { get; set; }
         public int SizeByte { get; set; }
 
+        public Guid TicketId { get; set; }
+
         public Ticket Ticket { get; set; }
 
     }

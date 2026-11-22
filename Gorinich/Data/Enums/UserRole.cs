@@ -2,8 +2,8 @@
 {
     public enum UserRole
     {
-        Executor,
-        Tester,
-        Admin
+        EXECUTOR, 
+        TESTER,
+        ADMIN
     }
 }

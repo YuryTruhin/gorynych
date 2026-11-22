@@ -60,14 +60,15 @@ namespace Gorinich.Data.AppDBContext
 
             modelBuilder.Entity<Member>(e =>
             {
-                e.HasKey(m => new { m.UserID, m.ProjectId });
+                e.HasKey(m => m.Id);
+                e.HasIndex(m => new { m.UserId, m.ProjectId }).IsUnique();
 
                 e.Property(m => m.Role).HasConversion<string>();
                 e.Property(m => m.JoinedAt).IsRequired();
 
                 e.HasOne(m => m.User)
                  .WithMany()
-                 .HasForeignKey(m => m.UserID)
+                 .HasForeignKey(m => m.UserId)
                  .OnDelete(DeleteBehavior.Cascade);
 
                 e.HasOne(m => m.Project)
@@ -79,12 +80,16 @@ namespace Gorinich.Data.AppDBContext
             modelBuilder.Entity<Commit>(e =>
             {
                 e.HasKey(c => c.Id);
-
                 e.Property(c => c.Link).IsRequired();
+
+                e.HasOne(c => c.Project)
+                 .WithMany(p => p.Commits)
+                 .HasForeignKey(c => c.ProjectId)
+                 .OnDelete(DeleteBehavior.Cascade);
 
                 e.HasOne(c => c.Member)
                  .WithMany()
-                 .HasForeignKey("MemberUserId", "ProjectId")
+                 .HasForeignKey(c => c.MemberId)
                  .IsRequired()
                  .OnDelete(DeleteBehavior.Restrict);
             });
@@ -126,22 +131,20 @@ namespace Gorinich.Data.AppDBContext
             modelBuilder.Entity<Invite>(e =>
             {
                 e.HasKey(i => i.Id);
-
                 e.Property(i => i.Message).IsRequired();
 
                 e.HasOne(i => i.User)
                  .WithMany()
-                 .HasForeignKey(i => i.UserID)
+                 .HasForeignKey(i => i.UserId)
                  .OnDelete(DeleteBehavior.Cascade);
 
                 e.HasOne(i => i.Member)
                  .WithMany()
-                 .HasForeignKey("MemberId", "ProjectId")
+                 .HasForeignKey(i => i.MemberId)
                  .IsRequired()
                  .OnDelete(DeleteBehavior.Restrict);
             });
 
-  
             modelBuilder.Entity<ProjectReview>(e =>
             {
                 e.HasKey(r => r.Id);
@@ -173,9 +176,9 @@ namespace Gorinich.Data.AppDBContext
                  .HasForeignKey(r => r.UserId)
                  .OnDelete(DeleteBehavior.Restrict);
 
-                e.HasOne(r => r.Project)
+                e.HasOne(r => r.Ticket)
                  .WithMany()
-                 .HasForeignKey(r => r.ProjectId)
+                 .HasForeignKey(r => r.TicketId)
                  .OnDelete(DeleteBehavior.Cascade);
             });
         }

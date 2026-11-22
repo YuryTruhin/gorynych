@@ -10,6 +10,6 @@
 
         public UserRole Role { get; set; }
 
-        private string PasswordHash { get; set; }
+        public string PasswordHash { get; set; }
     }
 }

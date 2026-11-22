@@ -10,9 +10,9 @@ namespace Gorinich.Data.Models
         public DateTime ReviewedAt { get; set;}
 
         public Guid UserId { get; set;}
-        public Guid ProjectId { get; set;}
+        public Guid TicketId { get; set;}
 
         public User User { get; set;}
-        public Project Project { get; set;} 
+        public Ticket Ticket { get; set;} 
     }
 }

@@ -5,8 +5,12 @@
         public Guid Id  { get; set; }
         public string Link { get; set; }
 
+        public Guid ProjectId { get; set; }
+        public Guid MemberId { get; set; }
+
         public Project Project {  get; set; }
         public Member Member { get; set; }
+
         public ICollection<Ticket> Tickets = new List<Ticket>();
     }
 }

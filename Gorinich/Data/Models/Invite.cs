@@ -5,7 +5,7 @@
         public Guid Id { get; set; }
         public string Message { get; set; }
 
-        public Guid UserID { get; set; }
+        public Guid UserId { get; set; }
         public Guid MemberId { get; set; }
 
         public Member Member { get; set; }
