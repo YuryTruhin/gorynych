@@ -8,6 +8,7 @@ using Gorinich.DTO.Request;
 using Gorinich.Data.Models;
 using Gorinich.Services.IviteService;
 using Gorinich.Services.MemberService;
+using Microsoft.IdentityModel.Tokens;
 namespace Gorinich.Services.ProjectService
 {
     public class ProjectService: IProjectService
@@ -33,32 +34,39 @@ namespace Gorinich.Services.ProjectService
             var project = new Project
             {
                 Id = Guid.NewGuid(),
+                Name = projectRequest.Name,
                 Language = language,
                 Status = ProjectStatus.Pending,
                 Link = projectRequest.Link,
-                LastCommit = null,
+                LastCommit = "",
             };
-
-            
+            await _context.Projects.AddAsync(project);
+            await _context.SaveChangesAsync();
 
             await _memberService.CreateMember(MemberRole.Capitan, currentUserId, project.Id, ct);
-            await _context.Projects.AddAsync(project);
+            
 
-            foreach (var user in projectRequest.Users)
+            if (!projectRequest.Users.IsNullOrEmpty())
             {
-                bool isCreated = await _inviteService.CreateInvite(user, project.Id, ct);
-                if (!isCreated) throw new BadRequestException("");
+                foreach (var user in projectRequest.Users)
+                {
+
+                    bool isCreated = await _inviteService.CreateInvite(currentUserId, user, project.Id, ct);
+                    if (!isCreated) throw new BadRequestException("");
+                }
             }
+            
 
             await _context.SaveChangesAsync();
 
             return new ProjectDTO
             {
                 Id = project.Id,
+                Name = project.Name,
                 Language = project.Language.ToString(),
                 Status = project.Status.ToString(),
                 Link = projectRequest.Link,
-                LastCommit = null,
+                LastCommit = "",
                 TiketCount = 0
 
             };
@@ -72,6 +80,7 @@ namespace Gorinich.Services.ProjectService
                 .Select(p => new ProjectDTO
                 {
                     Id = p.Id,
+                    Name = p.Name,
                     Language = p.Language.ToString(),
                     Status = p.Status.ToString(),
                     Link = p.Link.ToString(),
@@ -104,6 +113,7 @@ namespace Gorinich.Services.ProjectService
                 .Select(p => new ProjectDTO
                 {
                     Id = p.Id,
+                    Name = p.Name,
                     Language = p.Language.ToString(),
                     Status = p.Status.ToString(),
                     Link = p.Link.ToString(),

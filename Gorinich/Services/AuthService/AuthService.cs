@@ -8,6 +8,7 @@ using Gorinich.Services.AuthService;
 using Gorinich.Services.JWTService;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Gorinich.Controllers;
 
 namespace Gorinich
 {
@@ -55,6 +56,25 @@ namespace Gorinich
             };
 
             return response;
+        }
+
+        public async Task<bool> RegUser(regData regData, CancellationToken ct = default)
+        {
+            var user = new User
+            {
+                Id = Guid.NewGuid(),
+                Email = regData.email,
+                Login = regData.login,
+                Role = UserRole.ADMIN,
+            };
+
+            user.PasswordHash = _hasher.HashPassword(user, regData.password);
+
+            _context.Users.Add(user);
+            await _context.SaveChangesAsync();
+
+            return true;
+
         }
     }
 }

@@ -7,6 +7,7 @@ using Gorinich.Services.IviteService;
 using Gorinich.Services.JWTService;
 using Gorinich.Services.MemberService;
 using Gorinich.Services.ProjectService;
+using Gorinich.Services.UserService;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -49,6 +50,7 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IProjectService, ProjectService>();
 builder.Services.AddScoped<IMemberService, MemberService>();
 builder.Services.AddScoped<IInviteService, InviteService>();
+builder.Services.AddScoped<IUserService,  UserService>();
 
 builder.Services.AddControllers();
 

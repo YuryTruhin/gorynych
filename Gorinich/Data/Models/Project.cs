@@ -5,6 +5,7 @@ namespace Gorinich.Data.Models
     public class Project
     {
         public Guid Id { get; set; }
+        public string Name { get; set; }
         public ProgrammingLanguage Language { get; set; }
         public ProjectStatus Status { get; set; }
         public string Link { get; set; }

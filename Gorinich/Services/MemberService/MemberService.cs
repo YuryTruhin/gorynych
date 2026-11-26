@@ -38,7 +38,7 @@ namespace Gorinich.Services.MemberService
                 ProjectId = projectId,
             };
 
-            await _context.Members.AddAsync(member);
+            _context.Members.Add(member);
             await _context.SaveChangesAsync();
             return true;
         }

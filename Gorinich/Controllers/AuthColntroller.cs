@@ -22,5 +22,22 @@ namespace Gorinich.Controllers
             var result = await _authService.LoginUser(request, ct);
             return Ok(result);
         }
+
+        [HttpPost]
+        [Route("register")]
+        public async Task<IActionResult> RegUser([FromBody] regData regdata, CancellationToken ct = default)
+        {
+            bool res = await _authService.RegUser(regdata, ct);
+            return Ok(res);
+        }
+
+        
+    }
+
+    public class regData
+    {
+        public string email { get; set; }
+        public string password { get; set; }
+        public string login { get; set; }
     }
 }

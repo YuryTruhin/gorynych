@@ -4,6 +4,7 @@ using Gorinich.Data.Models;
 using Gorinich.DTO.ModelsDTO;
 using Gorinich.Middleware.Exceptions;
 using Microsoft.EntityFrameworkCore;
+
 namespace Gorinich.Services.IviteService
 {
     public class InviteService : IInviteService
@@ -21,18 +22,23 @@ namespace Gorinich.Services.IviteService
             throw new NotImplementedException();
         }
 
-        public async Task<bool> CreateInvite(Guid userId, Guid projectId, CancellationToken ct = default)
+        public async Task<bool> CreateInvite(Guid memberId,Guid userId, Guid projectId, CancellationToken ct = default)
         {
             var project = await _context.Projects.AnyAsync(p => p.Id == projectId);
             if (project == null)
             {
-                throw new NotFoundException("");
+                throw new NotFoundException("Проект не найден");
             }
 
-            Member member = await _context.Members.FirstOrDefaultAsync(m => m.UserId == userId);
+            var member = await _context.Members.FirstOrDefaultAsync(m => m.UserId == memberId);
+            if (member == null)
+            {
+                throw new NotFoundException($"{userId} Пользователь не найден");
+            }
+
             if (!(member.Role == MemberRole.Capitan))
             {
-                throw new ForbiddenException("");
+                throw new ForbiddenException("Вы не капитан команды");
             }
 
 
@@ -42,11 +48,25 @@ namespace Gorinich.Services.IviteService
                 Message = "Приглашение в проект",
                 MemberId = member.Id,
                 UserId = userId,
+                Status = InviteStatus.PANDING
             };
 
-            await _context.Invites.AddAsync(invite);
+            _context.Invites.Add(invite);
             await _context.SaveChangesAsync();
             return true;
+        }
+
+        public async Task<List<InviteDTO>> GetAllInvites(Guid userId, CancellationToken ct = default)
+        {
+
+
+            return await _context.Invites.Select(i => new InviteDTO
+            {
+                Id = i.Id.ToString(),
+                Message = i.Message,
+                Status = i.Status.ToString()
+            })
+                .ToListAsync();
         }
 
         public Task<bool> RejectInvite(Guid inviteId, CancellationToken ct = default)
