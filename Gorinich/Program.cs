@@ -3,7 +3,9 @@ using Gorinich.Data;
 using Gorinich.Data.AppDBContext;
 using Gorinich.Middleware.Exceptions;
 using Gorinich.Services.AuthService;
+using Gorinich.Services.IviteService;
 using Gorinich.Services.JWTService;
+using Gorinich.Services.MemberService;
 using Gorinich.Services.ProjectService;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
@@ -45,6 +47,8 @@ builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<IJwtService, JwtService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IProjectService, ProjectService>();
+builder.Services.AddScoped<IMemberService, MemberService>();
+builder.Services.AddScoped<IInviteService, InviteService>();
 
 builder.Services.AddControllers();
 

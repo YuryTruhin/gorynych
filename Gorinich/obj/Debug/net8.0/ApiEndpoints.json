@@ -27,6 +27,22 @@
   },
   {
     "ContainingType": "Gorinich.Controllers.ProjectController",
+    "Method": "CreateProject",
+    "RelativePath": "api/Project",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "projectRequest",
+        "Type": "Gorinich.DTO.Request.CreateProjectRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.ProjectController",
     "Method": "GetUserProject",
     "RelativePath": "api/Project/users/{targetUserId}",
     "HttpMethod": "GET",

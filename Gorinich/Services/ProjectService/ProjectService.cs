@@ -4,16 +4,65 @@ using Gorinich.DTO.ModelsDTO;
 using Gorinich.Middleware.Exceptions;
 using Microsoft.EntityFrameworkCore;
 using Gorinich.Data.Enums;
-
+using Gorinich.DTO.Request;
+using Gorinich.Data.Models;
+using Gorinich.Services.IviteService;
+using Gorinich.Services.MemberService;
 namespace Gorinich.Services.ProjectService
 {
     public class ProjectService: IProjectService
     {
         private AppDBContext _context;
+        private IInviteService _inviteService;
+        private IMemberService _memberService;
 
-        public ProjectService(AppDBContext context)
+        public ProjectService(AppDBContext context, IInviteService iinviteService, IMemberService memberService)
         {
             _context = context;
+            _inviteService = iinviteService;
+            _memberService = memberService;
+        }
+
+        public async Task<ProjectDTO> CreateProjectAsync(Guid currentUserId, CreateProjectRequest projectRequest, CancellationToken ct = default)
+        {
+            if (!Enum.TryParse<ProgrammingLanguage>(projectRequest.Language, out var language))
+            {
+                throw new BadRequestException("");
+            }
+
+            var project = new Project
+            {
+                Id = Guid.NewGuid(),
+                Language = language,
+                Status = ProjectStatus.Pending,
+                Link = projectRequest.Link,
+                LastCommit = null,
+            };
+
+            
+
+            await _memberService.CreateMember(MemberRole.Capitan, currentUserId, project.Id, ct);
+            await _context.Projects.AddAsync(project);
+
+            foreach (var user in projectRequest.Users)
+            {
+                bool isCreated = await _inviteService.CreateInvite(user, project.Id, ct);
+                if (!isCreated) throw new BadRequestException("");
+            }
+
+            await _context.SaveChangesAsync();
+
+            return new ProjectDTO
+            {
+                Id = project.Id,
+                Language = project.Language.ToString(),
+                Status = project.Status.ToString(),
+                Link = projectRequest.Link,
+                LastCommit = null,
+                TiketCount = 0
+
+            };
+            
         }
 
         public async Task<List<ProjectDTO>> GetCheckProjectListAsync(CancellationToken ct = default)

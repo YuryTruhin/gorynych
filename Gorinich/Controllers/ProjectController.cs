@@ -1,4 +1,5 @@
-﻿using Gorinich.Middleware.Exceptions;
+﻿using Gorinich.DTO.Request;
+using Gorinich.Middleware.Exceptions;
 using Gorinich.Services.ProjectService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -45,7 +46,26 @@ namespace Gorinich.Controllers
         [HttpGet]
         public async Task<IActionResult> GetSandingProjects(CancellationToken ct)
         {
+            var currentUserRole = User.FindFirst(ClaimTypes.Role)?.Value;
+            if (string.IsNullOrEmpty(currentUserRole))
+            {
+                throw new UnauthorizedException("Некорректный токен: отсутствует роль пользователя");
+            }
             var result = await _projectService.GetCheckProjectListAsync(ct);
+            return Ok(result);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateProject(CreateProjectRequest projectRequest, CancellationToken ct)
+        {
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (!Guid.TryParse(userIdClaim, out var currentUserId))
+            {
+                throw new UnauthorizedException("Некорректный токен: отсутствует ID пользователя");
+            }
+
+            var result = await _projectService.CreateProjectAsync(currentUserId, projectRequest, ct);
+
             return Ok(result);
         }
     }

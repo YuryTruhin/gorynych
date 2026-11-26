@@ -1,5 +1,6 @@
 ﻿using Gorinich.Data;
 using Gorinich.DTO.ModelsDTO;
+using Gorinich.DTO.Request;
 
 namespace Gorinich.Services.ProjectService
 {
@@ -7,5 +8,6 @@ namespace Gorinich.Services.ProjectService
     {
         public Task<List<ProjectDTO>> GetUserProjectListAsync(Guid currentUserId, Guid targetUserId, string currentUserRole, CancellationToken ct = default);
         public Task<List<ProjectDTO>> GetCheckProjectListAsync(CancellationToken ct = default);
+        public Task<ProjectDTO> CreateProjectAsync(Guid currentUserId, CreateProjectRequest projectRequest,  CancellationToken ct = default);
     }
 }
