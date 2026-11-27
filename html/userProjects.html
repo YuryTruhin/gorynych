@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проекты пользователя</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="projects.html" class="logo">
+            <span class="logo-title">/gorynych</span>
+            <span class="logo-sub">платформа тестирования</span>
+        </a>
+
+        <div class="header-right">
+            <a href="profile.html" id="profile-btn">МК</a>
+            <a href="notifications.html" id="notify-btn">
+                <i class="ri-notification-3-line"></i>
+            </a>
+            <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="left-panel">
+            <h3>ВКЛАДКИ</h3>
+            <a href="projects.html" class="tab-btn">
+                <i class="ri-folder-line"></i> Проекты
+            </a>
+            <a href="check.html" class="tab-btn">
+                <i class="ri-checkbox-circle-line"></i> Проверка
+            </a>
+            <a href="users.html" class="tab-btn active">
+                <i class="ri-user-line"></i> Пользователи
+            </a>
+        </div>
+
+        <div class="right-panel" id="rightPanel">
+            <h2 class="page-title">ИМЯ ФАМИЛИЯ</h2>
+
+            <button class="back-btn">
+                <i class="ri-arrow-left-line"></i> НАЗАД
+            </button>
+
+            <h2 class="section-title">ВСЕ ПРОЕКТЫ</h2>
+
+            <div class="items-list" id="projects-container">
+                <div class="item-row">
+                    <div class="row-left">
+                        <span class="num-circle">1</span>
+                        <span class="item-name">НАЗВАНИЕ ПРОЕКТА</span>
+                    </div>
+                    <div class="row-right">
+                        <span class="status-tag tag-yellow">3 баг-тикета</span>
+                        <form action="projectInformation.html">
+                            <button class="more-btn">ПОДРОБНЕЕ</button>
+                        </form>
+                        <button class="delete-btn">УДАЛИТЬ</button>
+                    </div>
+                </div>
+
+                <div class="item-row">
+                    <div class="row-left">
+                        <span class="num-circle">2</span>
+                        <span class="item-name">НАЗВАНИЕ ПРОЕКТА</span>
+                    </div>
+                    <div class="row-right">
+                        <span class="status-tag tag-green">ПРИНЯТО</span>
+                        <form action="projectInformation.html">
+                            <button class="more-btn">ПОДРОБНЕЕ</button>
+                        </form>
+                        <button class="delete-btn">УДАЛИТЬ</button>
+                    </div>
+                </div>
+
+                <div class="item-row">
+                    <div class="row-left">
+                        <span class="num-circle">3</span>
+                        <span class="item-name">НАЗВАНИЕ ПРОЕКТА</span>
+                    </div>
+                    <div class="row-right">
+                        <span class="status-tag tag-yellow">3 баг-тикета</span>
+                        <form action="projectInformation.html">
+                            <button class="more-btn">ПОДРОБНЕЕ</button>
+                        </form>
+                        <button class="delete-btn">УДАЛИТЬ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

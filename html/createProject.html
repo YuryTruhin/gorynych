@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание проекта</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="projects.html" class="logo">
+            <span class="logo-title">/gorynych</span>
+            <span class="logo-sub">платформа тестирования</span>
+        </a>
+
+        <div class="header-right">
+            <div class="key-box">
+                <span>Ключ</span>
+                <input type="text" class="input" id="tester-key-input"
+                       placeholder="Ключ (пропустите, если вы не тестировщик)">
+            </div>
+            
+            <a href="profile.html" id="profile-btn">МК</a>
+            <a href="notifications.html" id="notify-btn">
+                <i class="ri-notification-3-line"></i>
+            </a>
+            <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="left-panel">
+            <h3>ВКЛАДКИ</h3>
+            <a href="projects.html" class="tab-btn active" id="tab-projects">
+                <i class="ri-folder-line"></i> Проекты
+            </a>
+        </div>
+
+        <div class="right-panel" id="rightPanel">
+            <a href="projects.html" class="back-btn">
+                <i class="ri-arrow-left-line"></i> НАЗАД
+            </a>
+
+            <h2 class="page-title">СОЗДАНИЕ ПРОЕКТА</h2>
+
+            <div class="form-card">
+                <div class="field-block">
+                    <label for="project-name">НАЗВАНИЕ</label>
+                    <input type="text" class="input" id="project-name" placeholder="Название проекта">
+                </div>
+
+                <div class="field-block">
+                    <label for="gitlab-link">ССЫЛКА НА GITLAB</label>
+                    <input type="url" class="input" id="gitlab-link" placeholder="Ссылка">
+                </div>
+
+                <p class="form-caption">УЧАСТНИКИ</p>
+
+                <div class="participants-table">
+                    <div class="participants-header">
+                        <span>№</span>
+                        <span>ИМЯ УЧАСТНИКА</span>
+                        <span>ДЕЙСТВИЕ</span>
+                    </div>
+
+                    <div class="participant-row">
+                        <div class="row-left">
+                            <span class="num-circle">1</span>
+                            <span class="item-name">имя участника</span>
+                        </div>
+                        <button class="delete-btn">УДАЛИТЬ</button>
+                    </div>
+                </div>
+
+                <button class="add-btn">
+                    <i class="ri-add-line"></i> Добавить участника
+                </button>
+
+                <button class="btn create-btn">СОЗДАТЬ</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

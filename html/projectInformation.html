@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Информация о проекте</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="projects.html" class="logo">
+            <span class="logo-title">/gorynych</span>
+            <span class="logo-sub">платформа тестирования</span>
+        </a>
+
+        <div class="header-right">
+            <div class="key-box">
+                <span>Ключ</span>
+                <input type="text" class="input" id="tester-key-input"
+                       placeholder="Ключ (пропустите, если вы не тестировщик)">
+            </div>
+
+            <a href="profile.html" id="profile-btn">МК</a>
+            <a href="notifications.html" id="notify-btn">
+                <i class="ri-notification-3-line"></i>
+            </a>
+            <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="left-panel">
+            <h3>ВКЛАДКИ</h3>
+            <a href="projects.html" class="tab-btn active" id="tab-projects">
+                <i class="ri-folder-line"></i> Проекты
+            </a>
+        </div>
+
+        <div class="right-panel" id="rightPanel">
+            <h2 class="page-title">Название проекта</h2>
+
+            <a href="projects.html" class="back-btn">
+                <i class="ri-arrow-left-line"></i> НАЗАД
+            </a>
+
+            <div class="field-block">
+                <label for="project-link">ССЫЛКА НА ПРОЕКТ</label>
+                <input type="url" class="input" id="project-link" placeholder="Ссылка">
+            </div>
+
+            <h2 class="section-title">Участники</h2>
+
+            <div class="participant-row">
+                <div class="row-left">
+                    <span class="num-circle">1</span>
+                    <span class="item-name">имя участника</span>
+                </div>
+                <button class="delete-btn">УДАЛИТЬ</button>
+            </div>
+
+            <button class="add-btn">
+                <i class="ri-add-line"></i> Добавить участника
+            </button>
+
+            <h2 class="section-title">Тикеты</h2>
+
+            <div class="ticket-table">
+                <div class="ticket-header">
+                    <span>№</span>
+                    <span>ID</span>
+                    <span>ВРЕМЯ НАЗНАЧЕНИЯ</span>
+                    <span>ДЕДЛАЙН</span>
+                    <span>КТО ИСПРАВЛЯЕТ</span>
+                    <a href="projectTickets.html" class="more-btn">ПОДРОБНЕЕ</a>
+                    <button class="circle-btn" aria-label="Выбрать тикет">+</button>
+                </div>
+
+                <div class="ticket-row" data-id="416782493">
+                    <span>2</span>
+                    <span>416782493</span>
+                    <span>19.10.2026</span>
+                    <span>27.10.2026</span>
+                    <button class="status-tag tag-green">ВЗЯТЬ</button>
+                    <a href="projectTickets.html#ticket-416782493" class="more-btn">ПОДРОБНЕЕ</a>
+                    <button class="circle-btn" aria-label="Выбрать тикет 416782493">+</button>
+                </div>
+            </div>
+
+            <div class="commit-form">
+                <label for="commit-id">ID КОММИТА С ИСПРАВЛЕНИЯМИ</label>
+                <input type="text" class="input" id="commit-id" placeholder="ID">
+
+                <p class="selected-tickets">
+                    <i class="ri-check-line"></i> ВЫБРАНО ТИКЕТОВ: 1
+                </p>
+
+                <button class="btn submit-btn">ОТПРАВИТЬ</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обо мне</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="projects.html" class="logo">
+            <span class="logo-title">/gorynych</span>
+            <span class="logo-sub">платформа тестирования</span>
+        </a>
+
+        <div class="header-right">
+            <div class="key-box">
+                <span>Ключ</span>
+                <input type="text" class="input" id="tester-key-input"
+                       placeholder="Ключ (пропустите, если вы не тестировщик)">
+            </div>
+
+            <a href="profile.html" id="profile-btn">МК</a>
+            <a href="notifications.html" id="notify-btn">
+                <i class="ri-notification-3-line"></i>
+            </a>
+            <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="left-panel">
+            <h3>ВКЛАДКИ</h3>
+            <a href="projects.html" class="tab-btn">
+                <i class="ri-folder-line"></i> Проекты
+            </a>
+            <a href="check.html" class="tab-btn">
+                <i class="ri-checkbox-circle-line"></i> Проверка
+            </a>
+            <a href="profile.html" class="tab-btn active">
+                <i class="ri-user-line"></i> Обо мне
+            </a>
+        </div>
+
+        <div class="right-panel" id="rightPanel">
+            <button class="back-btn">
+                <i class="ri-arrow-left-line"></i> НАЗАД
+            </button>
+
+            <h2 class="page-title">ОБО МНЕ</h2>
+
+            <div class="profile-card">
+                <div class="profile-heading">
+                    <div class="profile-avatar">ИФ</div>
+                    <div>
+                        <h2>Имя Фамилия</h2>
+                        <p>Профиль пользователя</p>
+                    </div>
+                </div>
+
+                <div class="profile-form">
+                    <div class="field-block">
+                        <label for="profile-name">ИМЯ ФАМИЛИЯ</label>
+                        <input type="text" class="input" id="profile-name" value="Имя Фамилия">
+                    </div>
+
+                    <div class="field-block">
+                        <label for="profile-email">ПОЧТА</label>
+                        <input type="email" class="input" id="profile-email" value="test@gmail.com">
+                    </div>
+
+                    <div class="field-block">
+                        <label for="profile-login">ЛОГИН</label>
+                        <input type="text" class="input" id="profile-login" value="Логин">
+                    </div>
+
+                    <div class="field-block">
+                        <label for="profile-password">ПАРОЛЬ</label>
+                        <input type="password" class="input" id="profile-password" placeholder="••••••••" autocomplete="new-password">
+                    </div>
+
+                    <button class="btn profile-save-btn">СОХРАНИТЬ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
