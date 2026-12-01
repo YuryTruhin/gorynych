@@ -1,14 +1,15 @@
 ﻿using Gorinich.Data;
 using Gorinich.Data.AppDBContext;
-using Gorinich.DTO.ModelsDTO;
-using Gorinich.Middleware.Exceptions;
-using Microsoft.EntityFrameworkCore;
 using Gorinich.Data.Enums;
-using Gorinich.DTO.Request;
 using Gorinich.Data.Models;
+using Gorinich.DTO.ModelsDTO;
+using Gorinich.DTO.Request;
+using Gorinich.Middleware.Exceptions;
 using Gorinich.Services.IviteService;
 using Gorinich.Services.MemberService;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using System;
 namespace Gorinich.Services.ProjectService
 {
     public class ProjectService: IProjectService
@@ -90,6 +91,77 @@ namespace Gorinich.Services.ProjectService
                 })
                 .ToListAsync();
             return projects;
+        }
+
+        public async Task<ProjectDTODatails> GetProjectDetail(Guid currentUserId, string currentUserRole, Guid useriId, Guid projectId, CancellationToken ct = default)
+        {
+            bool isOwner = currentUserId == useriId;
+
+            if (!isOwner)
+            {
+                throw new ForbiddenException("У вас нет прав на просмотр проектов данного пользователя");
+            }
+
+            var targetUserExists = await _context.Users.AnyAsync(u => u.Id == useriId, ct);
+            if (!targetUserExists)
+            {
+                throw new NotFoundException("Пользователь не найден");
+            }
+
+            var targetProject = await _context.Projects.AnyAsync(p => p.Id == projectId, ct);
+            if (!targetProject)
+            {
+                throw new NotFoundException("Проект не найден");
+            }
+
+            var isUserInProject = await _context.Members
+                .AnyAsync(m => m.ProjectId == projectId && m.UserId == useriId, ct);
+
+            if (!isUserInProject)
+            {
+                throw new NotFoundException("Проект не найден у данного пользователя");
+            }
+
+            var projectDetails = await _context.Projects
+                .Where(p => p.Id == projectId)
+                .Select(p => new ProjectDTODatails
+                {
+                    Id = p.Id,
+                    Name = p.Name,
+                    Link = p.Link,
+                    LastCommit = p.LastCommit,
+
+                    Members = _context.Members
+                        .Where(m => m.ProjectId == p.Id)
+                        .Select(m => new MemberDTO
+                        {
+                            ProjectId = m.ProjectId,
+                            Role = m.Role.ToString(),
+                            JoinedAt = m.JoinedAt,
+                            Name = m.User.Name
+                        })
+                        .ToList(),
+
+                    Tickets = p.Tickets
+                        .Select(t => new TicketDetailDTO
+                        {
+                            Id = t.id.ToString(),
+                            DeadLine = t.Deadline,
+                            Status = t.status.ToString(),
+                            Description = t.Description,
+                            Priority = t.Priopity,
+                            WorkerName = t.Member != null ? t.Member.User.Login : "Не назначен"
+                        })
+                        .ToList()
+                })
+                .FirstOrDefaultAsync(ct);
+
+            if (projectDetails == null)
+            {
+                throw new NotFoundException("Проект не найден");
+            }
+
+            return projectDetails;
         }
 
         public async Task<List<ProjectDTO>> GetUserProjectListAsync(Guid currentUserId, Guid targetUserId, string currentUserRole, CancellationToken ct = default)

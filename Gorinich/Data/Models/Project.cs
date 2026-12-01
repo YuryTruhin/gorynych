@@ -11,8 +11,8 @@ namespace Gorinich.Data.Models
         public string Link { get; set; }
         public string LastCommit { get; set; }
 
-        public ICollection<Commit> Commits = new List<Commit>();
-        public ICollection<Ticket> Tickets = new List<Ticket>();
+        public ICollection<Commit> Commits { get; set; } = new List<Commit>();
+        public ICollection<Ticket> Tickets { get; set; } = new List<Ticket>();
 
 
     }

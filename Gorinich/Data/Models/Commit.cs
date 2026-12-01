@@ -11,6 +11,6 @@
         public Project Project {  get; set; }
         public Member Member { get; set; }
 
-        public ICollection<Ticket> Tickets = new List<Ticket>();
+        public ICollection<Ticket> Tickets { get; set; } = new List<Ticket>();
     }
 }

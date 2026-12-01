@@ -1,4 +1,5 @@
-﻿using Gorinich.DTO.Request;
+﻿using Gorinich.Data;
+using Gorinich.DTO.Request;
 using Gorinich.Middleware.Exceptions;
 using Gorinich.Services.ProjectService;
 using Microsoft.AspNetCore.Authorization;
@@ -19,7 +20,7 @@ namespace Gorinich.Controllers
             _projectService = projectService;
         }
 
-        [HttpGet("users/{targetUserId:guid}")]
+        [HttpGet("projects/{targetUserId:guid}")]
         public async Task<IActionResult> GetUserProject([FromRoute] Guid targetUserId, CancellationToken ct)
         {
             var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -43,7 +44,24 @@ namespace Gorinich.Controllers
             return Ok(projects);
         }
 
+        [HttpGet("projects/{targetUserId:guid}/{targetProjectId:guid}")]
+        public async Task<IActionResult> GetDetailProject([FromRoute] Guid targetUserId, [FromRoute] Guid targetProjectId, CancellationToken ct = default)
+        {
+            var currentUserIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (!Guid.TryParse(currentUserIdClaim, out var currentUserId))
+            {
+                throw new UnauthorizedException("Некорректный токен: не удалось определить ID пользователя");
+            }
+
+            var currentUserRole = User.FindFirstValue(ClaimTypes.Role) ?? string.Empty;
+
+            var result = await _projectService.GetProjectDetail(currentUserId, currentUserRole, targetUserId, targetProjectId, ct);
+
+            return Ok(result);
+        }
+
         [HttpGet]
+        
         public async Task<IActionResult> GetSandingProjects(CancellationToken ct)
         {
             var currentUserRole = User.FindFirst(ClaimTypes.Role)?.Value;
@@ -51,6 +69,14 @@ namespace Gorinich.Controllers
             {
                 throw new UnauthorizedException("Некорректный токен: отсутствует роль пользователя");
             }
+
+            bool hasAccess = User.IsInRole(nameof(UserRole.ADMIN)) || User.IsInRole(nameof(UserRole.TESTER));
+
+            if (!hasAccess)
+            {
+                throw new ForbiddenException("У вас нет прав для просмотра этого списка");
+            }
+
             var result = await _projectService.GetCheckProjectListAsync(ct);
             return Ok(result);
         }

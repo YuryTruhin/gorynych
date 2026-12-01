@@ -12,6 +12,7 @@ namespace Gorinich.DTO.ModelsDTO
         public string Link { get; set; }
         public string LastCommit { get; set; }
         public int TiketCount { get; set; }
+       
 
     }
 }

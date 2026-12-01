@@ -76,13 +76,34 @@
   {
     "ContainingType": "Gorinich.Controllers.ProjectController",
     "Method": "GetUserProject",
-    "RelativePath": "api/Project/users/{targetUserId}",
+    "RelativePath": "api/Project/projects/{targetUserId}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
         "Name": "targetUserId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.ProjectController",
+    "Method": "GetDetailProject",
+    "RelativePath": "api/Project/projects/{targetUserId}/{targetProjectId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "targetUserId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "targetProjectId",
         "Type": "System.Guid",
         "IsRequired": true
       }

@@ -90,7 +90,7 @@
         }
       }
     },
-    "/api/Project/users/{targetUserId}": {
+    "/api/Project/projects/{targetUserId}": {
       "get": {
         "tags": [
           "Project"
@@ -98,6 +98,38 @@
         "parameters": [
           {
             "name": "targetUserId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Project/projects/{targetUserId}/{targetProjectId}": {
+      "get": {
+        "tags": [
+          "Project"
+        ],
+        "parameters": [
+          {
+            "name": "targetUserId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "targetProjectId",
             "in": "path",
             "required": true,
             "schema": {
