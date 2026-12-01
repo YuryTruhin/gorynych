@@ -34,7 +34,7 @@
   {
     "ContainingType": "Gorinich.Controllers.InviteController",
     "Method": "GetAllInvites",
-    "RelativePath": "api/Invite/{id}",
+    "RelativePath": "api/Invite/invites/{id}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -48,9 +48,9 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "Gorinich.Controllers.ProjectController",
+    "ContainingType": "Gorinich.Controllers.ProjectsController",
     "Method": "GetSandingProjects",
-    "RelativePath": "api/Project",
+    "RelativePath": "api/Projects",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -58,9 +58,9 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "Gorinich.Controllers.ProjectController",
+    "ContainingType": "Gorinich.Controllers.ProjectsController",
     "Method": "CreateProject",
-    "RelativePath": "api/Project",
+    "RelativePath": "api/Projects",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -74,9 +74,25 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "Gorinich.Controllers.ProjectController",
+    "ContainingType": "Gorinich.Controllers.ProjectsController",
+    "Method": "GetSandingProject",
+    "RelativePath": "api/Projects/{commitId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "commitId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.ProjectsController",
     "Method": "GetUserProject",
-    "RelativePath": "api/Project/projects/{targetUserId}",
+    "RelativePath": "api/Projects/users/{targetUserId}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -90,9 +106,9 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "Gorinich.Controllers.ProjectController",
+    "ContainingType": "Gorinich.Controllers.ProjectsController",
     "Method": "GetDetailProject",
-    "RelativePath": "api/Project/projects/{targetUserId}/{targetProjectId}",
+    "RelativePath": "api/Projects/users/{targetUserId}/projects/{targetProjectId}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,

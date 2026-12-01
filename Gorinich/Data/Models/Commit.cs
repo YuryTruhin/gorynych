@@ -4,6 +4,7 @@
     {
         public Guid Id  { get; set; }
         public string Link { get; set; }
+        public string GitId { get; set; }
 
         public Guid ProjectId { get; set; }
         public Guid MemberId { get; set; }

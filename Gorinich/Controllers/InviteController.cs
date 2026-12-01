@@ -16,7 +16,7 @@ namespace Gorinich.Controllers
             _inviteService = inviteService;
         }
 
-        [HttpGet("{id:guid}")]
+        [HttpGet("invites/{id:guid}")]
         public async Task<IActionResult> GetAllInvites(Guid id, CancellationToken ct = default )
         {
             var result = await _inviteService.GetAllInvites(id, ct);

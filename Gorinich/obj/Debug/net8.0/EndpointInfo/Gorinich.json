@@ -67,7 +67,7 @@
         }
       }
     },
-    "/api/Invite/{id}": {
+    "/api/Invite/invites/{id}": {
       "get": {
         "tags": [
           "Invite"
@@ -90,10 +90,10 @@
         }
       }
     },
-    "/api/Project/projects/{targetUserId}": {
+    "/api/Projects/users/{targetUserId}": {
       "get": {
         "tags": [
-          "Project"
+          "Projects"
         ],
         "parameters": [
           {
@@ -113,10 +113,10 @@
         }
       }
     },
-    "/api/Project/projects/{targetUserId}/{targetProjectId}": {
+    "/api/Projects/users/{targetUserId}/projects/{targetProjectId}": {
       "get": {
         "tags": [
-          "Project"
+          "Projects"
         ],
         "parameters": [
           {
@@ -145,10 +145,10 @@
         }
       }
     },
-    "/api/Project": {
+    "/api/Projects": {
       "get": {
         "tags": [
-          "Project"
+          "Projects"
         ],
         "responses": {
           "200": {
@@ -158,7 +158,7 @@
       },
       "post": {
         "tags": [
-          "Project"
+          "Projects"
         ],
         "requestBody": {
           "content": {
@@ -179,6 +179,29 @@
             }
           }
         },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Projects/{commitId}": {
+      "get": {
+        "tags": [
+          "Projects"
+        ],
+        "parameters": [
+          {
+            "name": "commitId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK"

@@ -74,26 +74,35 @@ namespace Gorinich.Services.ProjectService
             
         }
 
-        public async Task<List<ProjectDTO>> GetCheckProjectListAsync(CancellationToken ct = default)
+        public async Task<List<CommitDTO>> GetCommitsListAsync(CancellationToken ct = default)
         {
-            var projects = await _context.Projects
-                .Where(p => p.Status == ProjectStatus.Sanding)
-                .Select(p => new ProjectDTO
+            var commits = await _context.Commits
+                .Where(c => c.Project.Status == ProjectStatus.Sanding)
+                .Select(c => new CommitDTO
                 {
-                    Id = p.Id,
-                    Name = p.Name,
-                    Language = p.Language.ToString(),
-                    Status = p.Status.ToString(),
-                    Link = p.Link.ToString(),
-                    LastCommit = p.LastCommit.ToString(),
-                    TiketCount = p.Tickets.Count()
-
+                    Id = c.Id,
+                    Link = c.Link.ToString(),
+                    GitId = c.GitId,
+                    ProjectName = c.Project.Name,
+                    TicketDetails = c.Tickets
+                        .Select(t => new TicketDetailDTO
+                        {
+                            Id = t.id.ToString(),
+                            DeadLine = t.Deadline,
+                            Status = t.status.ToString(),
+                            Description = t.Description,
+                            Reason = t.Justification,
+                            Priority = t.Priopity,
+                            WorkerName = t.Member != null ? t.Member.User.Name : "Не назначен",
+                        })
+                        .ToList(),
                 })
-                .ToListAsync();
-            return projects;
+                .ToListAsync(ct);
+
+            return commits;
         }
 
-        public async Task<ProjectDTODatails> GetProjectDetail(Guid currentUserId, string currentUserRole, Guid useriId, Guid projectId, CancellationToken ct = default)
+        public async Task<ProjectDTODatails> GetProjectDetail(Guid currentUserId, Guid useriId, Guid projectId, CancellationToken ct = default)
         {
             bool isOwner = currentUserId == useriId;
 
@@ -162,6 +171,41 @@ namespace Gorinich.Services.ProjectService
             }
 
             return projectDetails;
+        }
+
+        public async Task<CommitDTO> GetCommitDatail(Guid commitId, CancellationToken ct = default)
+        {
+            var commit = await _context.Commits
+                .Where(c => c.Id == commitId)
+                .Select(c => new CommitDTO
+                {
+                    Id = c.Id,
+                    GitId = c.GitId,
+                    Link = c.Link,
+                    ProjectName = c.Project.Name,
+                    TicketDetails = c.Tickets
+                        .Select(t => new TicketDetailDTO
+                        {
+                            Id = t.id.ToString(),
+                            DeadLine = t.Deadline,
+                            Status = t.status.ToString(),
+                            Description = t.Description,
+                            Reason = t.Justification,
+                            Priority = t.Priopity,
+                            WorkerName = t.Member != null ? t.Member.User.Name : "Не назначен"
+
+                        
+                        })
+                        .ToList()
+                })
+                .FirstOrDefaultAsync(ct);
+
+            if (commit == null)
+            {
+                throw new NotFoundException("Коммит не найден");
+            }
+
+            return commit;
         }
 
         public async Task<List<ProjectDTO>> GetUserProjectListAsync(Guid currentUserId, Guid targetUserId, string currentUserRole, CancellationToken ct = default)

@@ -4,6 +4,7 @@
     {
         Pending,
         Rejected,
-        Accepted
+        Accepted,
+        Chek
     }
 }
