@@ -4,6 +4,8 @@ using Gorinich.Data.Enums;
 using Gorinich.Data.Models;
 using Gorinich.DTO.ModelsDTO;
 using Gorinich.DTO.Request;
+using Gorinich.Middleware.Exceptions;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gorinich.Services.TicketService
@@ -23,17 +25,17 @@ namespace Gorinich.Services.TicketService
                 .AnyAsync(p => p.Id == projectId, ct);
 
             if (!projectExists)
-                throw new KeyNotFoundException("Проект не найден");
+                throw new NotFoundException("Проект не найден");
 
             var canCreate = await _context.Users
                 .AnyAsync(u => u.Id == currentUserId &&
                                (u.Role == UserRole.ADMIN || u.Role == UserRole.TESTER), ct);
 
             if (!canCreate)
-                throw new UnauthorizedAccessException("Только тестировщик или админ может создавать тикеты");
+                throw new UnauthorizedException("Только тестировщик или админ может создавать тикеты");
 
             if (ticketData.Deadline <= DateTime.UtcNow)
-                throw new ArgumentException("Дедлайн должен быть в будущем");
+                throw new ExternalServiceException("Дедлайн должен быть в будущем");
 
             if (string.IsNullOrWhiteSpace(ticketData.Description))
                 ticketData.Description = "";
@@ -65,7 +67,7 @@ namespace Gorinich.Services.TicketService
                 .AnyAsync(p => p.Id == projectId, ct);
 
             if (!projectExists)
-                throw new KeyNotFoundException("Проект не найден");
+                throw new NotFoundException("Проект не найден");
 
             var hasAccess = await _context.Users
                 .Where(u => u.Id == currentUserId)
@@ -76,7 +78,7 @@ namespace Gorinich.Services.TicketService
                     ct);
 
             if (!hasAccess)
-                throw new UnauthorizedAccessException("У вас нет доступа к этому проекту");
+                throw new UnauthorizedException("У вас нет доступа к этому проекту");
 
             var tickets = await _context.Tickets
                 .Where(t => t.ProjectId == projectId)
@@ -105,13 +107,13 @@ namespace Gorinich.Services.TicketService
             var ticket = await _context.Tickets.FirstOrDefaultAsync(t => t.id == ticketId, ct);
 
             if (ticket == null)
-                throw new KeyNotFoundException("Тикет не найден");
+                throw new NotFoundException("Тикет не найден");
 
             var canDelete = await _context.Users.AnyAsync(u => u.Id == currentUserId &&
                                (u.Role == UserRole.ADMIN || u.Role == UserRole.TESTER), ct);
 
             if (!canDelete)
-                throw new UnauthorizedAccessException("Только тестировщик или админ может удалять тикеты");
+                throw new UnauthorizedException("Только тестировщик или админ может удалять тикеты");
 
             _context.Tickets.Remove(ticket);
             await _context.SaveChangesAsync(ct);
@@ -135,7 +137,7 @@ namespace Gorinich.Services.TicketService
                 .FirstOrDefaultAsync(ct);
 
             if (ticket == null)
-                throw new KeyNotFoundException("Тикет не найден");
+                throw new NotFoundException("Тикет не найден");
 
             var memberId = await _context.Members
                 .Where(m => m.UserId == currentUserId && m.ProjectId == ticket.ProjectId)
@@ -143,17 +145,17 @@ namespace Gorinich.Services.TicketService
                 .FirstOrDefaultAsync(ct);
 
             if (memberId == null)
-                throw new UnauthorizedAccessException("Вы не состоите в команде этого проекта");
+                throw new UnauthorizedException("Вы не состоите в команде этого проекта");
 
             if (ticket.MemberId != null)
-                throw new InvalidOperationException("Тикет уже занят");
+                throw new ExternalServiceException("Тикет уже занят");
 
             var updated = await _context.Tickets
                 .Where(t => t.id == ticketId && t.MemberId == null)
                 .ExecuteUpdateAsync(s => s.SetProperty(t => t.MemberId, memberId), ct);
 
             if (updated == 0)
-                throw new InvalidOperationException("Тикет уже занят");
+                throw new ExternalServiceException("Тикет уже занят");
         }
 
     }

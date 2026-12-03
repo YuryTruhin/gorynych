@@ -32,7 +32,7 @@ namespace Gorinich.Services.CommitService
                 .FirstOrDefaultAsync(ct);
 
             if (memberId == null)
-                throw new UnauthorizedAccessException("Вы не состоите в команде этого проекта");
+                throw new UnauthorizedException("Вы не состоите в команде этого проекта");
 
             var gitId = commitData.CommitId.Trim();
             var ticketIds = (commitData.Tickets ?? new List<Guid>()).Distinct().ToList();
@@ -48,7 +48,7 @@ namespace Gorinich.Services.CommitService
                 throw new BadRequestException("Тикет принадлежит другому проекту");
 
             if (tickets.Any(t => t.MemberId != memberId))
-                throw new UnauthorizedAccessException("Можно отправить коммит только по своим тикетам");
+                throw new UnauthorizedException("Можно отправить коммит только по своим тикетам");
 
             var commit = new Commit
             {
@@ -91,7 +91,7 @@ namespace Gorinich.Services.CommitService
                     ct);
 
             if (!hasAccess)
-                throw new UnauthorizedAccessException("У вас нет доступа к этому проекту");
+                throw new UnauthorizedException("У вас нет доступа к этому проекту");
 
             var commits = await _context.Commits
                 .AsNoTracking()
@@ -115,7 +115,7 @@ namespace Gorinich.Services.CommitService
                                (u.Role == UserRole.ADMIN || u.Role == UserRole.TESTER), ct);
 
             if (!hasAccess)
-                throw new UnauthorizedAccessException("Доступ только для тестировщика или админа");
+                throw new UnauthorizedException("Доступ только для тестировщика или админа");
 
             var commits = await _context.Commits
                 .Where(c => c.Status == CommitStatus.Pannding)
@@ -149,7 +149,7 @@ namespace Gorinich.Services.CommitService
                     ct);
 
             if (!hasAccess)
-                throw new UnauthorizedAccessException("У вас нет доступа к этому коммиту");
+                throw new UnauthorizedException("У вас нет доступа к этому коммиту");
 
             var commit = await _context.Commits
                 .AsNoTracking()

@@ -39,7 +39,7 @@ namespace Gorinich.Controllers
             return Ok(result);
         }
 
-        [HttpDelete("{ticketId:guid")]
+        [HttpDelete("{ticketId:guid}")]
         public async Task<IActionResult> DeleteTicket([FromRoute] Guid ticketId, CancellationToken ct)
         {
             var userId = GetCurrentUserId();

@@ -32,15 +32,62 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "Gorinich.Controllers.InviteController",
-    "Method": "GetAllInvites",
-    "RelativePath": "api/Invite/invites/{id}",
+    "ContainingType": "Gorinich.Controllers.CommitController",
+    "Method": "GetSandingsCommits",
+    "RelativePath": "api/Commit",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.CommitController",
+    "Method": "CreateCommit",
+    "RelativePath": "api/Commit",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "projectId",
+        "Type": "System.Guid",
+        "IsRequired": false
+      },
+      {
+        "Name": "sandCommitRequest",
+        "Type": "Gorinich.DTO.Request.SandCommitRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.CommitController",
+    "Method": "GetProjectsCommit",
+    "RelativePath": "api/Commit/{projectId}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "id",
+        "Name": "projectId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.CommitController",
+    "Method": "GetCommit",
+    "RelativePath": "api/Commit/commits/{commitId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "commitId",
         "Type": "System.Guid",
         "IsRequired": true
       }
@@ -50,7 +97,7 @@
   {
     "ContainingType": "Gorinich.Controllers.InviteController",
     "Method": "AcceptInvite",
-    "RelativePath": "api/Invite/invites/{inviteId}/accept",
+    "RelativePath": "api/Invite/{inviteId}/accept",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -66,13 +113,29 @@
   {
     "ContainingType": "Gorinich.Controllers.InviteController",
     "Method": "RejectInvite",
-    "RelativePath": "api/Invite/invites/{inviteId}/reject",
+    "RelativePath": "api/Invite/{inviteId}/reject",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
         "Name": "inviteId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.InviteController",
+    "Method": "GetAllInvites",
+    "RelativePath": "api/Invite/invites/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
         "Type": "System.Guid",
         "IsRequired": true
       }
@@ -118,43 +181,6 @@
   },
   {
     "ContainingType": "Gorinich.Controllers.ProjectsController",
-    "Method": "GetSandingProject",
-    "RelativePath": "api/Projects/{commitId}",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "commitId",
-        "Type": "System.Guid",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "Gorinich.Controllers.ProjectsController",
-    "Method": "SandProject",
-    "RelativePath": "api/Projects/project/{projectId}",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "projectId",
-        "Type": "System.Guid",
-        "IsRequired": true
-      },
-      {
-        "Name": "request",
-        "Type": "Gorinich.DTO.Request.SandCommitRequest",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "Gorinich.Controllers.ProjectsController",
     "Method": "GetUserProject",
     "RelativePath": "api/Projects/users/{targetUserId}",
     "HttpMethod": "GET",
@@ -184,6 +210,59 @@
       },
       {
         "Name": "targetProjectId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.TicketController",
+    "Method": "CreateTicket",
+    "RelativePath": "api/Ticket",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "projectId",
+        "Type": "System.Guid",
+        "IsRequired": false
+      },
+      {
+        "Name": "request",
+        "Type": "Gorinich.DTO.Request.TicketRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.TicketController",
+    "Method": "GetProjectTickets",
+    "RelativePath": "api/Ticket/{projectId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "projectId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.TicketController",
+    "Method": "DeleteTicket",
+    "RelativePath": "api/Ticket/{ticketId}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ticketId",
         "Type": "System.Guid",
         "IsRequired": true
       }
