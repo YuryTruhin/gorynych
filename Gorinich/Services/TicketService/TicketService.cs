@@ -17,7 +17,7 @@ namespace Gorinich.Services.TicketService
             _context = context;
         }
 
-        public async Task CreateTicket(Guid currentUserId, Guid projectId, TicketRequest ticketData, CancellationToken ct)
+        public async Task<Guid> CreateTicket(Guid currentUserId, Guid projectId, TicketRequest ticketData, CancellationToken ct)
         {
             var projectExists = await _context.Projects
                 .AnyAsync(p => p.Id == projectId, ct);
@@ -55,6 +55,8 @@ namespace Gorinich.Services.TicketService
 
             _context.Tickets.Add(ticket);
             await _context.SaveChangesAsync(ct);
+
+            return ticket.id;
         }
 
         public async Task<List<TicketDetailDTO>> GetTickets(Guid currentUserId, Guid projectId, CancellationToken ct)

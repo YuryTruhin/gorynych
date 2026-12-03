@@ -5,7 +5,7 @@ namespace Gorinich.Services.TicketService
 {
     public interface ITicketService
     {
-        public Task CreateTicket(Guid currentUserId, Guid projectId, TicketRequest ticketData, CancellationToken ct);
+        public Task<Guid> CreateTicket(Guid currentUserId, Guid projectId, TicketRequest ticketData, CancellationToken ct);
         public Task<List<TicketDetailDTO>> GetTickets(Guid currentUserId, Guid projectId, CancellationToken ct);
         public Task DeleteTicket(Guid currentUserId, Guid ticketId, CancellationToken ct);
         public Task AcceptTicket(Guid currentUserId, Guid ticketId, CancellationToken ct);

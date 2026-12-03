@@ -78,33 +78,7 @@ namespace Gorinich.Services.ProjectService
             };
         }
 
-        public async Task<List<CommitDTO>> GetCommitsListAsync(CancellationToken ct = default)
-        {
-            var commits = await _context.Commits
-                .Where(c => c.Project.Status == ProjectStatus.Sanding)
-                .Select(c => new CommitDTO
-                {
-                    Id = c.Id,
-                    Link = c.Link.ToString(),
-                    GitId = c.GitId,
-                    ProjectName = c.Project.Name,
-                    TicketDetails = c.Tickets
-                        .Select(t => new TicketDetailDTO
-                        {
-                            Id = t.id.ToString(),
-                            DeadLine = t.Deadline,
-                            Status = t.status.ToString(),
-                            Description = t.Description,
-                            Reason = t.Justification,
-                            Priority = t.Priopity,
-                            WorkerName = t.Member != null ? t.Member.User.Name : "Не назначен",
-                        })
-                        .ToList(),
-                })
-                .ToListAsync(ct);
-
-            return commits;
-        }
+        
 
         public async Task<ProjectDTODatails> GetProjectDetail(Guid currentUserId, Guid useriId, Guid projectId, CancellationToken ct = default)
         {
@@ -158,40 +132,7 @@ namespace Gorinich.Services.ProjectService
             return projectDetails;
         }
 
-        public async Task<CommitDTO> GetCommitDatail(Guid commitId, CancellationToken ct = default)
-        {
-            var commit = await _context.Commits
-                .Where(c => c.Id == commitId)
-                .Select(c => new CommitDTO
-                {
-                    Id = c.Id,
-                    GitId = c.GitId,
-                    Link = c.Link,
-                    ProjectName = c.Project.Name,
-                    TicketDetails = c.Tickets
-                        .Select(t => new TicketDetailDTO
-                        {
-                            Id = t.id.ToString(),
-                            DeadLine = t.Deadline,
-                            Status = t.status.ToString(),
-                            Description = t.Description,
-                            Reason = t.Justification,
-                            Priority = t.Priopity,
-                            WorkerName = t.Member != null ? t.Member.User.Name : "Не назначен"
-
-                        
-                        })
-                        .ToList()
-                })
-                .FirstOrDefaultAsync(ct);
-
-            if (commit == null)
-            {
-                throw new NotFoundException("Коммит не найден");
-            }
-
-            return commit;
-        }
+        
 
         public async Task<List<ProjectDTO>> GetUserProjectListAsync(Guid currentUserId, Guid targetUserId, string currentUserRole, CancellationToken ct = default)
         {
@@ -221,63 +162,130 @@ namespace Gorinich.Services.ProjectService
             return projects;
         }
 
-        public async Task SandProject(Guid currentUserId, Guid projectId, SandCommitRequest request, CancellationToken ct = default)
-        {
-            if (request == null || string.IsNullOrWhiteSpace(request.CommitId))
-            {
-                throw new BadRequestException("Не указан идентификатор коммита");
-            }
+        //public async Task SandProject(Guid currentUserId, Guid projectId, SandCommitRequest request, CancellationToken ct = default)
+        //{
+        //    if (request == null || string.IsNullOrWhiteSpace(request.CommitId))
+        //    {
+        //        throw new BadRequestException("Не указан идентификатор коммита");
+        //    }
 
-            if (!await _context.Users.AnyAsync(u => u.Id == currentUserId, ct))
-            {
-                throw new NotFoundException("Пользователь не найден");
-            }
+        //    if (!await _context.Users.AnyAsync(u => u.Id == currentUserId, ct))
+        //    {
+        //        throw new NotFoundException("Пользователь не найден");
+        //    }
 
-            var project = await _context.Projects.FirstOrDefaultAsync(p => p.Id == projectId, ct)
-                ?? throw new NotFoundException("Проект не найден");
+        //    var project = await _context.Projects.FirstOrDefaultAsync(p => p.Id == projectId, ct)
+        //        ?? throw new NotFoundException("Проект не найден");
 
-            var member = await _context.Members
-                .FirstOrDefaultAsync(m => m.UserId == currentUserId && m.ProjectId == projectId, ct)
-                ?? throw new ForbiddenException("Вы не участник этого проекта");
+        //    var member = await _context.Members
+        //        .FirstOrDefaultAsync(m => m.UserId == currentUserId && m.ProjectId == projectId, ct)
+        //        ?? throw new ForbiddenException("Вы не участник этого проекта");
 
-            if (project.Status == ProjectStatus.Sanding)
-            {
-                throw new BadRequestException("Проект уже отправлен на проверку");
-            }
+        //    if (project.Status == ProjectStatus.Sanding)
+        //    {
+        //        throw new BadRequestException("Проект уже отправлен на проверку");
+        //    }
 
-            var gitId = request.CommitId.Trim();
+        //    var gitId = request.CommitId.Trim();
 
-            if (await _context.Commits.AnyAsync(c => c.ProjectId == projectId && c.GitId == gitId, ct))
-            {
-                throw new BadRequestException("Коммит с таким идентификатором уже отправлен");
-            }
+        //    if (await _context.Commits.AnyAsync(c => c.ProjectId == projectId && c.GitId == gitId, ct))
+        //    {
+        //        throw new BadRequestException("Коммит с таким идентификатором уже отправлен");
+        //    }
 
-            var ticketIds = (request.Tickets ?? new List<Guid>()).Distinct().ToList();
-            var tickets = await _context.Tickets
-                .Where(t => t.ProjectId == projectId && ticketIds.Contains(t.id))
-                .ToListAsync(ct);
+        //    var ticketIds = (request.Tickets ?? new List<Guid>()).Distinct().ToList();
+        //    var tickets = await _context.Tickets
+        //        .Where(t => t.ProjectId == projectId && ticketIds.Contains(t.id))
+        //        .ToListAsync(ct);
 
-            var commit = new Commit
-            {
-                Id = Guid.NewGuid(),
-                GitId = gitId,
-                Link = "",
-                Status = CommitStatus.Pannding,
-                ProjectId = projectId,
-                MemberId = member.Id
-            };
+        //    var commit = new Commit
+        //    {
+        //        Id = Guid.NewGuid(),
+        //        GitId = gitId,
+        //        Link = "",
+        //        Status = CommitStatus.Pannding,
+        //        ProjectId = projectId,
+        //        MemberId = member.Id
+        //    };
 
-            await _context.Commits.AddAsync(commit, ct);
+        //    await _context.Commits.AddAsync(commit, ct);
 
-            foreach (var ticket in tickets)
-            {
-                ticket.CommitId = commit.Id;
-            }
+        //    foreach (var ticket in tickets)
+        //    {
+        //        ticket.CommitId = commit.Id;
+        //    }
 
-            project.Status = ProjectStatus.Sanding;
-            project.LastCommit = gitId;
+        //    project.Status = ProjectStatus.Sanding;
+        //    project.LastCommit = gitId;
 
-            await _context.SaveChangesAsync(ct);
-        }
+        //    await _context.SaveChangesAsync(ct);
+        //}
+
+
+
+        //public async Task<List<CommitDetailDTO>> GetCommitsListAsync(CancellationToken ct = default)
+        //{
+        //    var commits = await _context.Commits
+        //        .Where(c => c.Project.Status == ProjectStatus.Sanding)
+        //        .Select(c => new CommitDetailDTO
+        //        {
+        //            Id = c.Id,
+        //            Link = c.Link.ToString(),
+        //            GitId = c.GitId,
+        //            ProjectName = c.Project.Name,
+        //            TicketDetails = c.Tickets
+        //                .Select(t => new TicketDetailDTO
+        //                {
+        //                    Id = t.id.ToString(),
+        //                    DeadLine = t.Deadline,
+        //                    Status = t.status.ToString(),
+        //                    Description = t.Description,
+        //                    Reason = t.Justification,
+        //                    Priority = t.Priopity,
+        //                    WorkerName = t.Member != null ? t.Member.User.Name : "Не назначен",
+        //                })
+        //                .ToList(),
+        //        })
+        //        .ToListAsync(ct);
+
+        //    return commits;
+        //}
+
+
+
+        //public async Task<CommitDetailDTO> GetCommitDatail(Guid commitId, CancellationToken ct = default)
+        //{
+        //    var commit = await _context.Commits
+        //        .Where(c => c.Id == commitId)
+        //        .Select(c => new CommitDetailDTO
+        //        {
+        //            Id = c.Id,
+        //            GitId = c.GitId,
+        //            Link = c.Link,
+        //            ProjectName = c.Project.Name,
+        //            TicketDetails = c.Tickets
+        //                .Select(t => new TicketDetailDTO
+        //                {
+        //                    Id = t.id.ToString(),
+        //                    DeadLine = t.Deadline,
+        //                    Status = t.status.ToString(),
+        //                    Description = t.Description,
+        //                    Reason = t.Justification,
+        //                    Priority = t.Priopity,
+        //                    WorkerName = t.Member != null ? t.Member.User.Name : "Не назначен"
+
+
+        //                })
+        //                .ToList()
+        //        })
+        //        .FirstOrDefaultAsync(ct);
+
+        //    if (commit == null)
+        //    {
+        //        throw new NotFoundException("Коммит не найден");
+        //    }
+
+        //    return commit;
+        //}
     }
 }

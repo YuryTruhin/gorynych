@@ -4,6 +4,7 @@ using Gorinich.Data.Enums;
 using Gorinich.Data.Models;
 using Gorinich.DTO.ModelsDTO;
 using Gorinich.DTO.Request;
+using Gorinich.Middleware.Exceptions;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gorinich.Services.CommitService
@@ -23,7 +24,7 @@ namespace Gorinich.Services.CommitService
                 .FirstOrDefaultAsync(p => p.Id == CurrentProjectId, ct);
 
             if (project == null)
-                throw new KeyNotFoundException("Проект не найден");
+                throw new NotFoundException("Проект не найден");
 
             var memberId = await _context.Members
                 .Where(m => m.UserId == CurrentUserId && m.ProjectId == CurrentProjectId)
@@ -41,10 +42,10 @@ namespace Gorinich.Services.CommitService
                 .ToListAsync(ct);
 
             if (tickets.Count != ticketIds.Count)
-                throw new KeyNotFoundException("Некоторые тикеты не найдены");
+                throw new NotFoundException("Некоторые тикеты не найдены");
 
             if (tickets.Any(t => t.ProjectId != CurrentProjectId))
-                throw new ArgumentException("Тикет принадлежит другому проекту");
+                throw new BadRequestException("Тикет принадлежит другому проекту");
 
             if (tickets.Any(t => t.MemberId != memberId))
                 throw new UnauthorizedAccessException("Можно отправить коммит только по своим тикетам");
@@ -71,13 +72,15 @@ namespace Gorinich.Services.CommitService
             return commit.Id;
         }
 
-        public async Task<List<CommitDTO>> GetCommits(Guid CurrentUserId, Guid CurrentProjectId, CancellationToken ct)
+
+
+        public async Task<List<CommitDTO>> GetProjectCommits(Guid CurrentUserId, Guid CurrentProjectId, CancellationToken ct)
         {
             var projectExists = await _context.Projects
                 .AnyAsync(p => p.Id == CurrentProjectId, ct);
 
             if (!projectExists)
-                throw new KeyNotFoundException("Проект не найден");
+                throw new NotFoundException("Проект не найден");
 
             var hasAccess = await _context.Users
                 .Where(u => u.Id == CurrentUserId)
@@ -97,6 +100,64 @@ namespace Gorinich.Services.CommitService
                 {
                     Id = c.Id,
                     GitId = c.GitId,
+                    ProjectName = c.Project.Name,
+                    TicketsCount = 0
+                })
+                .ToListAsync(ct);
+
+            return commits;
+        }
+
+        public async Task<List<CommitDTO>> GetSandingsCommits(Guid CurrentUserId, CancellationToken ct)
+        {
+            var hasAccess = await _context.Users
+                .AnyAsync(u => u.Id == CurrentUserId &&
+                               (u.Role == UserRole.ADMIN || u.Role == UserRole.TESTER), ct);
+
+            if (!hasAccess)
+                throw new UnauthorizedAccessException("Доступ только для тестировщика или админа");
+
+            var commits = await _context.Commits
+                .Where(c => c.Status == CommitStatus.Pannding)
+                .Select(c => new CommitDTO
+                {
+                    Id = c.Id,
+                    GitId = c.GitId,
+                    ProjectName = c.Project.Name,
+                    TicketsCount = 0
+                })
+                .ToListAsync(ct);
+
+            return commits;
+        }
+        public async Task<CommitDetailDTO> GetCommit(Guid currentUserId, Guid commitId, CancellationToken ct)
+        {
+            var projectId = await _context.Commits
+                .Where(c => c.Id == commitId)
+                .Select(c => (Guid?)c.ProjectId)
+                .FirstOrDefaultAsync(ct);
+
+            if (projectId == null)
+                throw new NotFoundException("Коммит не найден");
+
+            var hasAccess = await _context.Users
+                .Where(u => u.Id == currentUserId)
+                .AnyAsync(u =>
+                    u.Role == UserRole.ADMIN ||
+                    u.Role == UserRole.TESTER ||
+                    _context.Members.Any(m => m.UserId == u.Id && m.ProjectId == projectId.Value),
+                    ct);
+
+            if (!hasAccess)
+                throw new UnauthorizedAccessException("У вас нет доступа к этому коммиту");
+
+            var commit = await _context.Commits
+                .AsNoTracking()
+                .Where(c => c.Id == commitId)
+                .Select(c => new CommitDetailDTO
+                {
+                    Id = c.Id,
+                    GitId = c.GitId,
                     Link = c.Link,
                     ProjectName = c.Project.Name,
                     TicketDetails = c.Tickets
@@ -110,14 +171,14 @@ namespace Gorinich.Services.CommitService
                             Priority = t.Priopity,
                             Status = t.status.ToString(),
                             Attachments = t.Attachments
-                                .Select(a => new AttachedDTO())
+                                .Select(a => new AttachedDTO { })
                                 .ToList()
                         })
                         .ToList()
                 })
-                .ToListAsync(ct);
+                .FirstOrDefaultAsync(ct);
 
-            return commits;
+            return commit;
         }
     }
 }
