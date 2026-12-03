@@ -10,7 +10,7 @@ namespace Gorinich.Data.Models
         public string Description { get; set; }
         public string Justification { get; set; }
         public int Priopity { get; set; }   
-        public Guid MemberId {  get; set; }
+        public Guid? MemberId {  get; set; }
 
         public Guid? CommitId { get; set; }
         public Guid ProjectId { get; set; }
@@ -18,6 +18,6 @@ namespace Gorinich.Data.Models
         public ICollection<Attechment> Attachments { get; set; } = new List<Attechment>();
         public Project Project { get; set; }
         public Commit Commit { get; set; }
-        public Member Member { get; set; }
+        public Member? Member { get; set; }
     }
 }

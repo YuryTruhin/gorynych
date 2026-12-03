@@ -4,7 +4,7 @@
     {
         public string Id { get; set; }
         public DateTime DeadLine {  get; set; }
-        public string WorkerName {  get; set; }
+        public string? WorkerName {  get; set; }
         public string Description { get; set; }
         public string Reason { get; set; }
         public int Priority { get; set; }

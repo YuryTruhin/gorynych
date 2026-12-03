@@ -43,7 +43,7 @@ namespace Gorinich.Controllers
             return NoContent();
         }
 
-        [HttpPost("invites/{inviteId:guid}/accept")]
+        [HttpPost("{inviteId:guid}/accept")]
         public async Task<IActionResult> AcceptInvite([FromRoute] Guid inviteId, CancellationToken ct)
         {
             var currentUserId = GetCurrentUserId();
@@ -53,7 +53,7 @@ namespace Gorinich.Controllers
             return NoContent();
         }
 
-        [HttpPost("invites/{inviteId:guid}/reject")]
+        [HttpPost("{inviteId:guid}/reject")]
         public async Task<IActionResult> RejectInvite([FromRoute] Guid inviteId, CancellationToken ct)
         {
             var currentUserId = GetCurrentUserId();
