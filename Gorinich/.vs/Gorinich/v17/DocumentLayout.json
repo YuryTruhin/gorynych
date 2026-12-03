@@ -3,6 +3,18 @@
   "WorkspaceRootPath": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|c:\\users\\user\\documents\\github\\gorynych\\gorinich\\services\\userservice\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|solutionrelative:services\\userservice\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|c:\\users\\user\\documents\\github\\gorynych\\gorinich\\services\\userservice\\iuserservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|solutionrelative:services\\userservice\\iuserservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|c:\\users\\user\\documents\\github\\gorynych\\gorinich\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|c:\\users\\user\\documents\\github\\gorynych\\gorinich\\services\\ticketservice\\ticketservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|solutionrelative:services\\ticketservice\\ticketservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -171,10 +183,6 @@
       "RelativeMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|solutionrelative:controllers\\commitcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|c:\\users\\user\\documents\\github\\gorynych\\gorinich\\services\\userservice\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|solutionrelative:services\\userservice\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|c:\\users\\user\\documents\\github\\gorynych\\gorinich\\services\\memberservice\\memberservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|solutionrelative:services\\memberservice\\memberservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -183,20 +191,12 @@
       "RelativeMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|solutionrelative:services\\iviteservice\\iinviteservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|c:\\users\\user\\documents\\github\\gorynych\\gorinich\\services\\userservice\\iuserservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|solutionrelative:services\\userservice\\iuserservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|c:\\users\\user\\documents\\github\\gorynych\\gorinich\\data\\enums\\userrole.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|solutionrelative:data\\enums\\userrole.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|c:\\users\\user\\documents\\github\\gorynych\\gorinich\\data\\models\\projectreview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|solutionrelative:data\\models\\projectreview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|c:\\users\\user\\documents\\github\\gorynych\\gorinich\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|c:\\users\\user\\documents\\github\\gorynych\\gorinich\\data\\models\\ticketreview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -282,33 +282,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "ICommitService.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\CommitService\\ICommitService.cs",
-              "RelativeDocumentMoniker": "Services\\CommitService\\ICommitService.cs",
-              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\CommitService\\ICommitService.cs",
-              "RelativeToolTip": "Services\\CommitService\\ICommitService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T14:17:09.211Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "CommitService.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\CommitService\\CommitService.cs",
-              "RelativeDocumentMoniker": "Services\\CommitService\\CommitService.cs",
-              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\CommitService\\CommitService.cs",
-              "RelativeToolTip": "Services\\CommitService\\CommitService.cs",
-              "ViewState": "AgIAAFgAAAAAAAAAAAAqwEIAAAAmAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T14:17:02.514Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 10,
               "Title": "IJwtService.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\JWTService\\IJwtService.cs",
               "RelativeDocumentMoniker": "Services\\JWTService\\IJwtService.cs",
@@ -316,12 +290,11 @@
               "RelativeToolTip": "Services\\JWTService\\IJwtService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-18T11:42:04.979Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-18T11:42:04.979Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 9,
               "Title": "JwtService.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\JWTService\\JwtService.cs",
               "RelativeDocumentMoniker": "Services\\JWTService\\JwtService.cs",
@@ -329,12 +302,11 @@
               "RelativeToolTip": "Services\\JWTService\\JwtService.cs",
               "ViewState": "AgIAAAkAAAAAAAAAAAAAAA8AAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-18T11:42:15.425Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-18T11:42:15.425Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 7,
               "Title": "InviteService.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\IviteService\\InviteService.cs",
               "RelativeDocumentMoniker": "Services\\IviteService\\InviteService.cs",
@@ -342,12 +314,11 @@
               "RelativeToolTip": "Services\\IviteService\\InviteService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T09:37:18.68Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-26T09:37:18.68Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 6,
               "Title": "TicketDetailDTO.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\DTO\\ModelsDTO\\TicketDetailDTO.cs",
               "RelativeDocumentMoniker": "DTO\\ModelsDTO\\TicketDetailDTO.cs",
@@ -355,12 +326,11 @@
               "RelativeToolTip": "DTO\\ModelsDTO\\TicketDetailDTO.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwAYAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T11:26:08.183Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-01T11:26:08.183Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 4,
               "Title": "ProjectService.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\ProjectService\\ProjectService.cs",
               "RelativeDocumentMoniker": "Services\\ProjectService\\ProjectService.cs",
@@ -368,12 +338,11 @@
               "RelativeToolTip": "Services\\ProjectService\\ProjectService.cs",
               "ViewState": "AgIAAJ8AAAAAAAAAAAAmwPAAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-22T09:11:40.297Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-22T09:11:40.297Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 3,
               "Title": "TicketService.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\TicketService\\TicketService.cs",
               "RelativeDocumentMoniker": "Services\\TicketService\\TicketService.cs",
@@ -386,7 +355,70 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAAADgAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-18T10:21:49.686Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UserService.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\UserService\\UserService.cs",
+              "RelativeDocumentMoniker": "Services\\UserService\\UserService.cs",
+              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\UserService\\UserService.cs",
+              "RelativeToolTip": "Services\\UserService\\UserService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T14:47:22.251Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "IUserService.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\UserService\\IUserService.cs",
+              "RelativeDocumentMoniker": "Services\\UserService\\IUserService.cs",
+              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\UserService\\IUserService.cs",
+              "RelativeToolTip": "Services\\UserService\\IUserService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T14:47:13.396Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CommitService.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\CommitService\\CommitService.cs",
+              "RelativeDocumentMoniker": "Services\\CommitService\\CommitService.cs",
+              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\CommitService\\CommitService.cs",
+              "RelativeToolTip": "Services\\CommitService\\CommitService.cs",
+              "ViewState": "AgIAAFgAAAAAAAAAAAAqwEIAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T14:17:02.514Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 8,
+              "Title": "ICommitService.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\CommitService\\ICommitService.cs",
+              "RelativeDocumentMoniker": "Services\\CommitService\\ICommitService.cs",
+              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\CommitService\\ICommitService.cs",
+              "RelativeToolTip": "Services\\CommitService\\ICommitService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T14:17:09.211Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
               "Title": "SandCommitRequest.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\DTO\\Request\\SandCommitRequest.cs",
               "RelativeDocumentMoniker": "DTO\\Request\\SandCommitRequest.cs",
@@ -394,12 +426,11 @@
               "RelativeToolTip": "DTO\\Request\\SandCommitRequest.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T09:46:44.881Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-03T09:46:44.881Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 14,
               "Title": "TicketRequest.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\DTO\\Request\\TicketRequest.cs",
               "RelativeDocumentMoniker": "DTO\\Request\\TicketRequest.cs",
@@ -407,12 +438,11 @@
               "RelativeToolTip": "DTO\\Request\\TicketRequest.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T13:45:02.335Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-03T13:45:02.335Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 15,
               "Title": "CommitStatus.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Data\\Enums\\CommitStatus.cs",
               "RelativeDocumentMoniker": "Data\\Enums\\CommitStatus.cs",
@@ -420,12 +450,11 @@
               "RelativeToolTip": "Data\\Enums\\CommitStatus.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T09:58:23.141Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-03T09:58:23.141Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 16,
               "Title": "CreateProjectRequest.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\DTO\\Request\\CreateProjectRequest.cs",
               "RelativeDocumentMoniker": "DTO\\Request\\CreateProjectRequest.cs",
@@ -433,12 +462,11 @@
               "RelativeToolTip": "DTO\\Request\\CreateProjectRequest.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T09:16:35.743Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-26T09:16:35.743Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 17,
               "Title": "UserDTO.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\DTO\\ModelsDTO\\UserDTO.cs",
               "RelativeDocumentMoniker": "DTO\\ModelsDTO\\UserDTO.cs",
@@ -446,12 +474,11 @@
               "RelativeToolTip": "DTO\\ModelsDTO\\UserDTO.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwAcAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-22T08:58:29.106Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-22T08:58:29.106Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 12,
               "Title": "Ticket.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Data\\Models\\Ticket.cs",
               "RelativeDocumentMoniker": "Data\\Models\\Ticket.cs",
@@ -459,12 +486,11 @@
               "RelativeToolTip": "Data\\Models\\Ticket.cs",
               "ViewState": "AgIAAAYAAAAAAAAAAAAAABQAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-18T12:18:14.146Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-18T12:18:14.146Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 13,
               "Title": "ITicketService.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\TicketService\\ITicketService.cs",
               "RelativeDocumentMoniker": "Services\\TicketService\\ITicketService.cs",
@@ -472,12 +498,11 @@
               "RelativeToolTip": "Services\\TicketService\\ITicketService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAABYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T13:42:59.277Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-03T13:42:59.277Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 18,
               "Title": "ProjectDTODatails.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\DTO\\ModelsDTO\\ProjectDTODatails.cs",
               "RelativeDocumentMoniker": "DTO\\ModelsDTO\\ProjectDTODatails.cs",
@@ -485,12 +510,11 @@
               "RelativeToolTip": "DTO\\ModelsDTO\\ProjectDTODatails.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwAIAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T11:25:12.464Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-01T11:25:12.464Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 19,
               "Title": "ProjectDTO.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\DTO\\ModelsDTO\\ProjectDTO.cs",
               "RelativeDocumentMoniker": "DTO\\ModelsDTO\\ProjectDTO.cs",
@@ -498,12 +522,11 @@
               "RelativeToolTip": "DTO\\ModelsDTO\\ProjectDTO.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwAsAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-22T09:13:03.993Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-22T09:13:03.993Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 20,
               "Title": "MemberDTO.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\DTO\\ModelsDTO\\MemberDTO.cs",
               "RelativeDocumentMoniker": "DTO\\ModelsDTO\\MemberDTO.cs",
@@ -511,12 +534,11 @@
               "RelativeToolTip": "DTO\\ModelsDTO\\MemberDTO.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-28T10:39:59.19Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-28T10:39:59.19Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 21,
               "Title": "InviteDTO.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\DTO\\ModelsDTO\\InviteDTO.cs",
               "RelativeDocumentMoniker": "DTO\\ModelsDTO\\InviteDTO.cs",
@@ -524,12 +546,11 @@
               "RelativeToolTip": "DTO\\ModelsDTO\\InviteDTO.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwAQAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T16:48:41.625Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-26T16:48:41.625Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 22,
               "Title": "CommitDTO.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\DTO\\ModelsDTO\\CommitDTO.cs",
               "RelativeDocumentMoniker": "DTO\\ModelsDTO\\CommitDTO.cs",
@@ -537,12 +558,11 @@
               "RelativeToolTip": "DTO\\ModelsDTO\\CommitDTO.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwAUAAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T13:01:00.885Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-01T13:01:00.885Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 23,
               "Title": "AttachedDTO.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\DTO\\ModelsDTO\\AttachedDTO.cs",
               "RelativeDocumentMoniker": "DTO\\ModelsDTO\\AttachedDTO.cs",
@@ -550,12 +570,11 @@
               "RelativeToolTip": "DTO\\ModelsDTO\\AttachedDTO.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T11:28:17.571Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-01T11:28:17.571Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 25,
               "Title": "Attechment.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Data\\Models\\Attechment.cs",
               "RelativeDocumentMoniker": "Data\\Models\\Attechment.cs",
@@ -563,12 +582,11 @@
               "RelativeToolTip": "Data\\Models\\Attechment.cs",
               "ViewState": "AgIAAAUAAAAAAAAAAAAAwAQAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-18T12:19:29.728Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-18T12:19:29.728Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 24,
               "Title": "IMemberService.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\MemberService\\IMemberService.cs",
               "RelativeDocumentMoniker": "Services\\MemberService\\IMemberService.cs",
@@ -576,12 +594,11 @@
               "RelativeToolTip": "Services\\MemberService\\IMemberService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T09:44:44.183Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-26T09:44:44.183Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 26,
               "Title": "TicketController.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Controllers\\TicketController.cs",
               "RelativeDocumentMoniker": "Controllers\\TicketController.cs",
@@ -589,12 +606,11 @@
               "RelativeToolTip": "Controllers\\TicketController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T13:28:07.3Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-03T13:28:07.3Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 32,
               "Title": "ContentType.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Data\\Enums\\ContentType.cs",
               "RelativeDocumentMoniker": "Data\\Enums\\ContentType.cs",
@@ -606,7 +622,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 31,
               "Title": "ProjectsController.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Controllers\\ProjectsController.cs",
               "RelativeDocumentMoniker": "Controllers\\ProjectsController.cs",
@@ -618,7 +634,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 29,
               "Title": "ProgrammingLanguage.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Data\\Enums\\ProgrammingLanguage.cs",
               "RelativeDocumentMoniker": "Data\\Enums\\ProgrammingLanguage.cs",
@@ -630,7 +646,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 28,
               "Title": "AuthColntroller.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Controllers\\AuthColntroller.cs",
               "RelativeDocumentMoniker": "Controllers\\AuthColntroller.cs",
@@ -638,12 +654,11 @@
               "RelativeToolTip": "Controllers\\AuthColntroller.cs",
               "ViewState": "AgIAACAAAAAAAAAAAAAgwCkAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-18T10:24:59.585Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-18T10:24:59.585Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 27,
               "Title": "InviteController.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Controllers\\InviteController.cs",
               "RelativeDocumentMoniker": "Controllers\\InviteController.cs",
@@ -651,12 +666,11 @@
               "RelativeToolTip": "Controllers\\InviteController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T16:55:04.254Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-26T16:55:04.254Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 34,
               "Title": "TicketStatus.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Data\\Enums\\TicketStatus.cs",
               "RelativeDocumentMoniker": "Data\\Enums\\TicketStatus.cs",
@@ -668,7 +682,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 30,
               "Title": "MemberRole.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Data\\Enums\\MemberRole.cs",
               "RelativeDocumentMoniker": "Data\\Enums\\MemberRole.cs",
@@ -680,7 +694,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 33,
               "Title": "InviteStatus.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Data\\Enums\\InviteStatus.cs",
               "RelativeDocumentMoniker": "Data\\Enums\\InviteStatus.cs",
@@ -692,7 +706,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 35,
               "Title": "ProjectStatus.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Data\\Enums\\ProjectStatus.cs",
               "RelativeDocumentMoniker": "Data\\Enums\\ProjectStatus.cs",
@@ -704,7 +718,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 36,
               "Title": "AuthService.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\AuthService\\AuthService.cs",
               "RelativeDocumentMoniker": "Services\\AuthService\\AuthService.cs",
@@ -716,7 +730,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 37,
               "Title": "UserController.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Controllers\\UserController.cs",
               "RelativeDocumentMoniker": "Controllers\\UserController.cs",
@@ -728,7 +742,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 38,
               "Title": "User.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Data\\Models\\User.cs",
               "RelativeDocumentMoniker": "Data\\Models\\User.cs",
@@ -740,7 +754,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
+              "DocumentIndex": 39,
               "Title": "Member.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Data\\Models\\Member.cs",
               "RelativeDocumentMoniker": "Data\\Models\\Member.cs",
@@ -752,7 +766,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 37,
+              "DocumentIndex": 40,
               "Title": "Project.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Data\\Models\\Project.cs",
               "RelativeDocumentMoniker": "Data\\Models\\Project.cs",
@@ -764,7 +778,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 41,
               "Title": "Invite.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Data\\Models\\Invite.cs",
               "RelativeDocumentMoniker": "Data\\Models\\Invite.cs",
@@ -776,7 +790,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 39,
+              "DocumentIndex": 42,
               "Title": "Commit.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Data\\Models\\Commit.cs",
               "RelativeDocumentMoniker": "Data\\Models\\Commit.cs",
@@ -788,7 +802,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 40,
+              "DocumentIndex": 43,
               "Title": "IProjectService.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\ProjectService\\IProjectService.cs",
               "RelativeDocumentMoniker": "Services\\ProjectService\\IProjectService.cs",
@@ -800,7 +814,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 41,
+              "DocumentIndex": 44,
               "Title": "CommitController.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Controllers\\CommitController.cs",
               "RelativeDocumentMoniker": "Controllers\\CommitController.cs",
@@ -812,19 +826,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 42,
-              "Title": "UserService.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\UserService\\UserService.cs",
-              "RelativeDocumentMoniker": "Services\\UserService\\UserService.cs",
-              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\UserService\\UserService.cs",
-              "RelativeToolTip": "Services\\UserService\\UserService.cs",
-              "ViewState": "AgIAABUAAAAAAAAAAAAYwBYAAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T14:47:22.251Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 43,
+              "DocumentIndex": 45,
               "Title": "MemberService.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\MemberService\\MemberService.cs",
               "RelativeDocumentMoniker": "Services\\MemberService\\MemberService.cs",
@@ -836,7 +838,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 44,
+              "DocumentIndex": 46,
               "Title": "IInviteService.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\IviteService\\IInviteService.cs",
               "RelativeDocumentMoniker": "Services\\IviteService\\IInviteService.cs",
@@ -848,19 +850,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 45,
-              "Title": "IUserService.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\UserService\\IUserService.cs",
-              "RelativeDocumentMoniker": "Services\\UserService\\IUserService.cs",
-              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\UserService\\IUserService.cs",
-              "RelativeToolTip": "Services\\UserService\\IUserService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T14:47:13.396Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 46,
+              "DocumentIndex": 47,
               "Title": "UserRole.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Data\\Enums\\UserRole.cs",
               "RelativeDocumentMoniker": "Data\\Enums\\UserRole.cs",
@@ -872,7 +862,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 47,
+              "DocumentIndex": 48,
               "Title": "ProjectReview.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Data\\Models\\ProjectReview.cs",
               "RelativeDocumentMoniker": "Data\\Models\\ProjectReview.cs",
@@ -881,18 +871,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-18T12:51:29.591Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 48,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAABUAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-18T10:21:49.686Z"
             },
             {
               "$type": "Document",

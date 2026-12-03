@@ -148,4 +148,4 @@ C:\Users\User\Documents\GitHub\gorynych\Gorinich\obj\Debug\net8.0\refint\Gorinic
 C:\Users\User\Documents\GitHub\gorynych\Gorinich\obj\Debug\net8.0\Gorinich.pdb
 C:\Users\User\Documents\GitHub\gorynych\Gorinich\obj\Debug\net8.0\Gorinich.genruntimeconfig.cache
 C:\Users\User\Documents\GitHub\gorynych\Gorinich\obj\Debug\net8.0\ref\Gorinich.dll
-C:\Users\User\Documents\GitHub\gorynych\Gorinich\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+C:\Users\User\Documents\GitHub\gorynych\Gorinich\obj\Debug\net8.0\swae.build.ex.cache

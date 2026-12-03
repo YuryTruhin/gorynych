@@ -222,7 +222,7 @@ namespace Gorinich.Migrations
                     b.Property<string>("Justification")
                         .HasColumnType("text");
 
-                    b.Property<Guid>("MemberId")
+                    b.Property<Guid?>("MemberId")
                         .HasColumnType("uuid");
 
                     b.Property<int>("Priopity")
@@ -413,9 +413,7 @@ namespace Gorinich.Migrations
 
                     b.HasOne("Gorinich.Data.Models.Member", "Member")
                         .WithMany()
-                        .HasForeignKey("MemberId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("MemberId");
 
                     b.HasOne("Gorinich.Data.Models.Project", "Project")
                         .WithMany("Tickets")
