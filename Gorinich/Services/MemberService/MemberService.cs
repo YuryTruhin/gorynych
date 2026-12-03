@@ -9,25 +9,33 @@ namespace Gorinich.Services.MemberService
 {
     public class MemberService : IMemberService
     {
-        private AppDBContext _context;
+        private readonly AppDBContext _context;
 
         public MemberService(AppDBContext context)
         {
             _context = context;
         }
 
-        public async Task<bool> CreateMember(MemberRole role, Guid userId, Guid projectId, CancellationToken ct = default)
+        public async Task CreateMember(MemberRole role, Guid userId, Guid projectId, CancellationToken ct = default)
         {
-            var user = _context.Users.AnyAsync(u => u.Id == userId);
-            if (user == null)
+            if (!Enum.IsDefined(role))
             {
-                throw new NotFoundException("");
+                throw new BadRequestException("Неизвестная роль участника");
             }
 
-            var project = _context.Projects.AnyAsync( p => p.Id == projectId);
-            if (project == null)
+            if (!await _context.Users.AnyAsync(u => u.Id == userId, ct))
             {
-                throw new NotFoundException("");
+                throw new NotFoundException("Пользователь не найден");
+            }
+
+            if (!await _context.Projects.AnyAsync(p => p.Id == projectId, ct))
+            {
+                throw new NotFoundException("Проект не найден");
+            }
+
+            if (await _context.Members.AnyAsync(m => m.UserId == userId && m.ProjectId == projectId, ct))
+            {
+                throw new BadRequestException("Пользователь уже является участником проекта");
             }
 
             var member = new Member
@@ -39,9 +47,9 @@ namespace Gorinich.Services.MemberService
                 ProjectId = projectId,
             };
 
-            _context.Members.Add(member);
-            await _context.SaveChangesAsync();
-            return true;
+            await _context.Members.AddAsync(member, ct);
+            await _context.SaveChangesAsync(ct);
+
         }
 
         public async Task<List<MemberDTO>> GetMembers(Guid projectId, CancellationToken ct = default)
@@ -51,8 +59,10 @@ namespace Gorinich.Services.MemberService
                 throw new NotFoundException("Проект не найден");
             }
 
-            var members = await _context.Members
+            return await _context.Members
+                .AsNoTracking()
                 .Where(m => m.ProjectId == projectId)
+                .OrderBy(m => m.JoinedAt)
                 .Select(m => new MemberDTO
                 {
                     JoinedAt = m.JoinedAt,
@@ -61,8 +71,6 @@ namespace Gorinich.Services.MemberService
                     Name = m.User.Name
                 })
                 .ToListAsync(ct);
-
-            return members;
         }
     }
 }

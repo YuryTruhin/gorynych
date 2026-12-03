@@ -13,7 +13,7 @@ namespace Gorinich.Controllers
     [Route("api/[controller]")]
     public class ProjectsController : ControllerBase
     {
-        private IProjectService _projectService;
+        private readonly IProjectService _projectService;
 
         public ProjectsController(IProjectService projectService)
         {
@@ -23,13 +23,9 @@ namespace Gorinich.Controllers
         [HttpGet("users/{targetUserId:guid}")]
         public async Task<IActionResult> GetUserProject([FromRoute] Guid targetUserId, CancellationToken ct)
         {
-            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            if (!Guid.TryParse(userIdClaim, out var currentUserId))
-            {
-                throw new UnauthorizedException("Некорректный токен: отсутствует ID пользователя");
-            }
+            var currentUserId = GetCurrentUserId();
 
-            var currentUserRole = User.FindFirst(ClaimTypes.Role)?.Value;
+            var currentUserRole = User.FindFirstValue(ClaimTypes.Role);
             if (string.IsNullOrEmpty(currentUserRole))
             {
                 throw new UnauthorizedException("Некорректный токен: отсутствует роль пользователя");
@@ -45,14 +41,9 @@ namespace Gorinich.Controllers
         }
 
         [HttpGet("users/{targetUserId:guid}/projects/{targetProjectId:guid}")]
-        public async Task<IActionResult> GetDetailProject([FromRoute] Guid targetUserId, [FromRoute] Guid targetProjectId, CancellationToken ct = default)
+        public async Task<IActionResult> GetDetailProject([FromRoute] Guid targetUserId, [FromRoute] Guid targetProjectId, CancellationToken ct)
         {
-            var currentUserIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            if (!Guid.TryParse(currentUserIdClaim, out var currentUserId))
-            {
-                throw new UnauthorizedException("Некорректный токен: не удалось определить ID пользователя");
-            }
-
+            var currentUserId = GetCurrentUserId();
 
             var result = await _projectService.GetProjectDetail(currentUserId, targetUserId, targetProjectId, ct);
 
@@ -62,46 +53,51 @@ namespace Gorinich.Controllers
         [HttpGet]
         public async Task<IActionResult> GetSandingProjects(CancellationToken ct)
         {
-            bool hasAccess = User.IsInRole(nameof(UserRole.ADMIN)) || User.IsInRole(nameof(UserRole.TESTER));
-
-            if (!hasAccess)
-            {
-                throw new ForbiddenException("У вас нет прав для просмотра этого списка");
-            }
+            EnsureAdminOrTester();
 
             var result = await _projectService.GetCommitsListAsync(ct);
+
             return Ok(result);
         }
 
-        [HttpGet(("{commitId:guid}"))]
-        public async Task<IActionResult> GetSandingProject([FromRoute] Guid commitId, CancellationToken ct = default)
+        [HttpGet("{commitId:guid}")]
+        public async Task<IActionResult> GetSandingProject([FromRoute] Guid commitId, CancellationToken ct)
         {
+            EnsureAdminOrTester();
 
-            bool hasAccess = User.IsInRole(nameof(UserRole.ADMIN)) || User.IsInRole(nameof(UserRole.TESTER));
-
-            if (!hasAccess)
-            {
-                throw new ForbiddenException("У вас нет прав для просмотра этого списка");
-            }
-
-            var result = _projectService.GetCommitDatail(commitId, ct);
+            var result = await _projectService.GetCommitDatail(commitId, ct);
 
             return Ok(result);
-
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateProject(CreateProjectRequest projectRequest, CancellationToken ct)
+        public async Task<IActionResult> CreateProject([FromBody] CreateProjectRequest projectRequest, CancellationToken ct)
         {
-            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var currentUserId = GetCurrentUserId();
+
+            var result = await _projectService.CreateProjectAsync(currentUserId, projectRequest, ct);
+
+            return Ok(result);
+        }
+
+        private Guid GetCurrentUserId()
+        {
+            var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
             if (!Guid.TryParse(userIdClaim, out var currentUserId))
             {
                 throw new UnauthorizedException("Некорректный токен: отсутствует ID пользователя");
             }
 
-            var result = await _projectService.CreateProjectAsync(currentUserId, projectRequest, ct);
+            return currentUserId;
+        }
 
-            return Ok(result);
+        private void EnsureAdminOrTester()
+        {
+            bool hasAccess = User.IsInRole(nameof(UserRole.ADMIN)) || User.IsInRole(nameof(UserRole.TESTER));
+            if (!hasAccess)
+            {
+                throw new ForbiddenException("У вас нет прав для просмотра этого списка");
+            }
         }
     }
 }

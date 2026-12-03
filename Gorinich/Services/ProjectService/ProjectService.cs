@@ -27,38 +27,44 @@ namespace Gorinich.Services.ProjectService
 
         public async Task<ProjectDTO> CreateProjectAsync(Guid currentUserId, CreateProjectRequest projectRequest, CancellationToken ct = default)
         {
-            if (!Enum.TryParse<ProgrammingLanguage>(projectRequest.Language, out var language))
+            if (string.IsNullOrWhiteSpace(projectRequest.Name))
             {
-                throw new BadRequestException("");
+                throw new BadRequestException("Название проекта не может быть пустым");
             }
+
+            if (!Enum.TryParse<ProgrammingLanguage>(projectRequest.Language, ignoreCase: true, out var language)
+                || !Enum.IsDefined(language))
+            {
+                throw new BadRequestException($"Неизвестный язык программирования: {projectRequest.Language}");
+            }
+
+            await using var transaction = await _context.Database.BeginTransactionAsync(ct);
 
             var project = new Project
             {
                 Id = Guid.NewGuid(),
-                Name = projectRequest.Name,
+                Name = projectRequest.Name.Trim(),
                 Language = language,
                 Status = ProjectStatus.Pending,
                 Link = projectRequest.Link,
                 LastCommit = "",
             };
-            await _context.Projects.AddAsync(project);
-            await _context.SaveChangesAsync();
+
+            await _context.Projects.AddAsync(project, ct);
+            await _context.SaveChangesAsync(ct);
 
             await _memberService.CreateMember(MemberRole.Capitan, currentUserId, project.Id, ct);
-            
 
-            if (!projectRequest.Users.IsNullOrEmpty())
+            if (projectRequest.Users?.Any() == true)
             {
-                foreach (var user in projectRequest.Users)
+                foreach (var user in projectRequest.Users.Distinct())
                 {
-
-                    bool isCreated = await _inviteService.CreateInvite(currentUserId, user, project.Id, ct);
-                    if (!isCreated) throw new BadRequestException("");
+                    await _inviteService.CreateInvite(currentUserId, user, project.Id, ct);
                 }
             }
-            
 
-            await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync(ct);
+            await transaction.CommitAsync(ct);
 
             return new ProjectDTO
             {
@@ -66,12 +72,10 @@ namespace Gorinich.Services.ProjectService
                 Name = project.Name,
                 Language = project.Language.ToString(),
                 Status = project.Status.ToString(),
-                Link = projectRequest.Link,
-                LastCommit = "",
+                Link = project.Link,
+                LastCommit = project.LastCommit,
                 TiketCount = 0
-
             };
-            
         }
 
         public async Task<List<CommitDTO>> GetCommitsListAsync(CancellationToken ct = default)
@@ -104,31 +108,12 @@ namespace Gorinich.Services.ProjectService
 
         public async Task<ProjectDTODatails> GetProjectDetail(Guid currentUserId, Guid useriId, Guid projectId, CancellationToken ct = default)
         {
-            bool isOwner = currentUserId == useriId;
+            var isMember = await _context.Members
+                .AnyAsync(m => m.ProjectId == projectId && m.UserId == currentUserId, ct);
 
-            if (!isOwner)
-            {
-                throw new ForbiddenException("У вас нет прав на просмотр проектов данного пользователя");
-            }
-
-            var targetUserExists = await _context.Users.AnyAsync(u => u.Id == useriId, ct);
-            if (!targetUserExists)
-            {
-                throw new NotFoundException("Пользователь не найден");
-            }
-
-            var targetProject = await _context.Projects.AnyAsync(p => p.Id == projectId, ct);
-            if (!targetProject)
+            if (!isMember)
             {
                 throw new NotFoundException("Проект не найден");
-            }
-
-            var isUserInProject = await _context.Members
-                .AnyAsync(m => m.ProjectId == projectId && m.UserId == useriId, ct);
-
-            if (!isUserInProject)
-            {
-                throw new NotFoundException("Проект не найден у данного пользователя");
             }
 
             var projectDetails = await _context.Projects
@@ -212,28 +197,23 @@ namespace Gorinich.Services.ProjectService
         {
             var targetUserExists = await _context.Users.AnyAsync(u => u.Id == targetUserId, ct);
             if (!targetUserExists)
-            {
                 throw new NotFoundException("Пользователь не найден");
-            }
 
             bool isOwner = currentUserId == targetUserId;
             bool isAdmin = string.Equals(currentUserRole, "ADMIN", StringComparison.OrdinalIgnoreCase);
-
-            if (!isOwner && !isAdmin)
-            {
-                throw new ForbiddenException("У вас нет прав на просмотр проектов данного пользователя");
-            }
+            bool seeAll = isOwner || isAdmin;
 
             var projects = await _context.Projects
                 .Where(p => _context.Members.Any(m => m.ProjectId == p.Id && m.UserId == targetUserId))
+                .Where(p => seeAll || _context.Members.Any(m => m.ProjectId == p.Id && m.UserId == currentUserId))
                 .Select(p => new ProjectDTO
                 {
                     Id = p.Id,
                     Name = p.Name,
                     Language = p.Language.ToString(),
                     Status = p.Status.ToString(),
-                    Link = p.Link.ToString(),
-                    LastCommit = p.LastCommit.ToString(),
+                    Link = p.Link,
+                    LastCommit = p.LastCommit,
                     TiketCount = p.Tickets.Count()
                 })
                 .ToListAsync(ct);
