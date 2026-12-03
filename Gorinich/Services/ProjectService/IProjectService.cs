@@ -11,6 +11,6 @@ namespace Gorinich.Services.ProjectService
         public Task<List<CommitDTO>> GetCommitsListAsync(CancellationToken ct = default);
         public Task<CommitDTO> GetCommitDatail(Guid commitId, CancellationToken ct = default);
         public Task<ProjectDTO> CreateProjectAsync(Guid currentUserId, CreateProjectRequest projectRequest,  CancellationToken ct = default);
-
+        public Task SandProject(Guid currentUserId, Guid projectId, SandCommitRequest request, CancellationToken ct = default);
     }
 }

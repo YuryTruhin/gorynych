@@ -48,13 +48,56 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "Gorinich.Controllers.ProjectsController",
-    "Method": "GetSandingProjects",
-    "RelativePath": "api/Projects",
-    "HttpMethod": "GET",
+    "ContainingType": "Gorinich.Controllers.InviteController",
+    "Method": "AcceptInvite",
+    "RelativePath": "api/Invite/invites/{inviteId}/accept",
+    "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
-    "Parameters": [],
+    "Parameters": [
+      {
+        "Name": "inviteId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.InviteController",
+    "Method": "RejectInvite",
+    "RelativePath": "api/Invite/invites/{inviteId}/reject",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "inviteId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.InviteController",
+    "Method": "CreateInvite",
+    "RelativePath": "api/Invite/projects/{projectId}/invites/{userId}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "projectId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "userId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
     "ReturnTypes": []
   },
   {
@@ -84,6 +127,27 @@
       {
         "Name": "commitId",
         "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.ProjectsController",
+    "Method": "SandProject",
+    "RelativePath": "api/Projects/project/{projectId}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "projectId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "Gorinich.DTO.Request.SandCommitRequest",
         "IsRequired": true
       }
     ],

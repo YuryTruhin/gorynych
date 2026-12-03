@@ -220,5 +220,64 @@ namespace Gorinich.Services.ProjectService
 
             return projects;
         }
+
+        public async Task SandProject(Guid currentUserId, Guid projectId, SandCommitRequest request, CancellationToken ct = default)
+        {
+            if (request == null || string.IsNullOrWhiteSpace(request.CommitId))
+            {
+                throw new BadRequestException("Не указан идентификатор коммита");
+            }
+
+            if (!await _context.Users.AnyAsync(u => u.Id == currentUserId, ct))
+            {
+                throw new NotFoundException("Пользователь не найден");
+            }
+
+            var project = await _context.Projects.FirstOrDefaultAsync(p => p.Id == projectId, ct)
+                ?? throw new NotFoundException("Проект не найден");
+
+            var member = await _context.Members
+                .FirstOrDefaultAsync(m => m.UserId == currentUserId && m.ProjectId == projectId, ct)
+                ?? throw new ForbiddenException("Вы не участник этого проекта");
+
+            if (project.Status == ProjectStatus.Sanding)
+            {
+                throw new BadRequestException("Проект уже отправлен на проверку");
+            }
+
+            var gitId = request.CommitId.Trim();
+
+            if (await _context.Commits.AnyAsync(c => c.ProjectId == projectId && c.GitId == gitId, ct))
+            {
+                throw new BadRequestException("Коммит с таким идентификатором уже отправлен");
+            }
+
+            var ticketIds = (request.Tickets ?? new List<Guid>()).Distinct().ToList();
+            var tickets = await _context.Tickets
+                .Where(t => t.ProjectId == projectId && ticketIds.Contains(t.id))
+                .ToListAsync(ct);
+
+            var commit = new Commit
+            {
+                Id = Guid.NewGuid(),
+                GitId = gitId,
+                Link = "",
+                Status = CommitStatus.Pannding,
+                ProjectId = projectId,
+                MemberId = member.Id
+            };
+
+            await _context.Commits.AddAsync(commit, ct);
+
+            foreach (var ticket in tickets)
+            {
+                ticket.CommitId = commit.Id;
+            }
+
+            project.Status = ProjectStatus.Sanding;
+            project.LastCommit = gitId;
+
+            await _context.SaveChangesAsync(ct);
+        }
     }
 }

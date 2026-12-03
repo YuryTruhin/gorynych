@@ -62,6 +62,10 @@ namespace Gorinich.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<string>("GitId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("Link")
                         .IsRequired()
                         .HasColumnType("text");
@@ -71,6 +75,9 @@ namespace Gorinich.Migrations
 
                     b.Property<Guid>("ProjectId")
                         .HasColumnType("uuid");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -202,7 +209,7 @@ namespace Gorinich.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("CommitId")
+                    b.Property<Guid?>("CommitId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("Deadline")
@@ -214,6 +221,9 @@ namespace Gorinich.Migrations
 
                     b.Property<string>("Justification")
                         .HasColumnType("text");
+
+                    b.Property<Guid>("MemberId")
+                        .HasColumnType("uuid");
 
                     b.Property<int>("Priopity")
                         .HasColumnType("integer");
@@ -228,6 +238,8 @@ namespace Gorinich.Migrations
                     b.HasKey("id");
 
                     b.HasIndex("CommitId");
+
+                    b.HasIndex("MemberId");
 
                     b.HasIndex("ProjectId");
 
@@ -279,6 +291,10 @@ namespace Gorinich.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("Login")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -393,7 +409,12 @@ namespace Gorinich.Migrations
                     b.HasOne("Gorinich.Data.Models.Commit", "Commit")
                         .WithMany("Tickets")
                         .HasForeignKey("CommitId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Gorinich.Data.Models.Member", "Member")
+                        .WithMany()
+                        .HasForeignKey("MemberId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Gorinich.Data.Models.Project", "Project")
@@ -403,6 +424,8 @@ namespace Gorinich.Migrations
                         .IsRequired();
 
                     b.Navigation("Commit");
+
+                    b.Navigation("Member");
 
                     b.Navigation("Project");
                 });

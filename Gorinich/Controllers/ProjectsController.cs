@@ -50,15 +50,6 @@ namespace Gorinich.Controllers
             return Ok(result);
         }
 
-        [HttpGet]
-        public async Task<IActionResult> GetSandingProjects(CancellationToken ct)
-        {
-            EnsureAdminOrTester();
-
-            var result = await _projectService.GetCommitsListAsync(ct);
-
-            return Ok(result);
-        }
 
         [HttpGet("{commitId:guid}")]
         public async Task<IActionResult> GetSandingProject([FromRoute] Guid commitId, CancellationToken ct)
@@ -78,6 +69,16 @@ namespace Gorinich.Controllers
             var result = await _projectService.CreateProjectAsync(currentUserId, projectRequest, ct);
 
             return Ok(result);
+        }
+
+        [HttpPost("project/{projectId:guid}")]
+        public async Task<IActionResult> SandProject([FromRoute] Guid projectId, [FromBody] SandCommitRequest request, CancellationToken ct)
+        {
+            var currentUserId = GetCurrentUserId();
+
+            await _projectService.SandProject(currentUserId, projectId, request, ct);
+
+            return Ok();
         }
 
         private Guid GetCurrentUserId()

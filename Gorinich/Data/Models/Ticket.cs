@@ -12,7 +12,7 @@ namespace Gorinich.Data.Models
         public int Priopity { get; set; }   
         public Guid MemberId {  get; set; }
 
-        public Guid CommitId { get; set; }
+        public Guid? CommitId { get; set; }
         public Guid ProjectId { get; set; }
 
         public ICollection<Attechment> Attachments { get; set; } = new List<Attechment>();

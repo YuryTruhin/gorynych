@@ -90,6 +90,84 @@
         }
       }
     },
+    "/api/Invite/projects/{projectId}/invites/{userId}": {
+      "post": {
+        "tags": [
+          "Invite"
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Invite/invites/{inviteId}/accept": {
+      "post": {
+        "tags": [
+          "Invite"
+        ],
+        "parameters": [
+          {
+            "name": "inviteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Invite/invites/{inviteId}/reject": {
+      "post": {
+        "tags": [
+          "Invite"
+        ],
+        "parameters": [
+          {
+            "name": "inviteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Projects/users/{targetUserId}": {
       "get": {
         "tags": [
@@ -145,17 +223,30 @@
         }
       }
     },
-    "/api/Projects": {
+    "/api/Projects/{commitId}": {
       "get": {
         "tags": [
           "Projects"
+        ],
+        "parameters": [
+          {
+            "name": "commitId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
         ],
         "responses": {
           "200": {
             "description": "OK"
           }
         }
-      },
+      }
+    },
+    "/api/Projects": {
       "post": {
         "tags": [
           "Projects"
@@ -186,14 +277,14 @@
         }
       }
     },
-    "/api/Projects/{commitId}": {
-      "get": {
+    "/api/Projects/project/{projectId}": {
+      "post": {
         "tags": [
           "Projects"
         ],
         "parameters": [
           {
-            "name": "commitId",
+            "name": "projectId",
             "in": "path",
             "required": true,
             "schema": {
@@ -202,6 +293,25 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SandCommitRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SandCommitRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SandCommitRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "OK"
@@ -264,6 +374,24 @@
         },
         "additionalProperties": false
       },
+      "SandCommitRequest": {
+        "type": "object",
+        "properties": {
+          "commitId": {
+            "type": "string",
+            "nullable": true
+          },
+          "tickets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "regData": {
         "type": "object",
         "properties": {
@@ -276,6 +404,10 @@
             "nullable": true
           },
           "login": {
+            "type": "string",
+            "nullable": true
+          },
+          "nmae": {
             "type": "string",
             "nullable": true
           }

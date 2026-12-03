@@ -66,6 +66,7 @@ namespace Gorinich
                 Email = regData.email,
                 Login = regData.login,
                 Role = UserRole.ADMIN,
+                Name = regData.Nmae
             };
 
             user.PasswordHash = _hasher.HashPassword(user, regData.password);

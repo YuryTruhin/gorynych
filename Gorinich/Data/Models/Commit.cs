@@ -1,11 +1,13 @@
-﻿namespace Gorinich.Data.Models
+﻿using Gorinich.Data.Enums;
+
+namespace Gorinich.Data.Models
 {
     public class Commit
     {
         public Guid Id  { get; set; }
         public string Link { get; set; }
         public string GitId { get; set; }
-
+        public CommitStatus Status { get; set; }
         public Guid ProjectId { get; set; }
         public Guid MemberId { get; set; }
 
