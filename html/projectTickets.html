@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тикеты проекта</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="projects.html" class="logo">
+            <span class="logo-title">/gorynych</span>
+            <span class="logo-sub">платформа тестирования</span>
+        </a>
+
+        <div class="header-right">
+            <div class="key-box">
+                <span>Ключ</span>
+                <input type="text" class="input" id="tester-key-input"
+                       placeholder="Ключ (пропустите, если вы не тестировщик)">
+            </div>
+
+            <a href="profile.html" id="profile-btn">МК</a>
+            <a href="notifications.html" id="notify-btn">
+                <i class="ri-notification-3-line"></i>
+            </a>
+            <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="left-panel">
+            <h3>ВКЛАДКИ</h3>
+            <a href="projects.html" class="tab-btn active" id="tab-projects">
+                <i class="ri-folder-line"></i> Проекты
+            </a>
+        </div>
+
+        <div class="right-panel" id="rightPanel">
+            <h2 class="page-title" id="project-link-title">ССЫЛКА НА ПРОЕКТ</h2>
+            <input type="url" class="input" aria-labelledby="project-link-title" placeholder="Ссылка">
+
+            <hr>
+
+            <h2 class="section-title">Участники</h2>
+
+            <div class="participant-row">
+                <div class="row-left">
+                    <span class="num-circle">1</span>
+                    <span class="item-name">имя участника</span>
+                </div>
+                <button class="delete-btn">УДАЛИТЬ</button>
+            </div>
+
+            <button class="add-btn">
+                <i class="ri-add-line"></i> Добавить участника
+            </button>
+
+            <hr>
+
+            <h2 class="section-title">Тикеты</h2>
+
+            <div class="expanded-ticket">
+                <div class="ticket-header">
+                    <span class="num-circle">1</span>
+                    <div class="ticket-info">
+                        <span>ID</span>
+                        <strong>—</strong>
+                    </div>
+                    <div class="ticket-info">
+                        <span>ВРЕМЯ НАЗНАЧЕНИЯ</span>
+                        <strong>—</strong>
+                    </div>
+                    <div class="ticket-info">
+                        <span>ДЕДЛАЙН</span>
+                        <strong>—</strong>
+                    </div>
+                    <div class="ticket-info">
+                        <span>КТО ИСПРАВЛЯЕТ</span>
+                        <strong>—</strong>
+                    </div>
+                    <button class="more-btn">ПОДРОБНЕЕ</button>
+                    <button class="circle-btn" aria-label="Выбрать тикет 1">+</button>
+                </div>
+
+                <div class="ticket-description">
+                    <p><span>ОПИСАНИЕ</span> не работает кнопка на странице с покупкой товара</p>
+                    <p><span>ОБОСНОВАНИЕ</span> Сайт не выполняет свою цель</p>
+
+                    <div class="ticket-image">Предпросмотр изображения</div>
+
+                    <button class="more-btn">СКРЫТЬ</button>
+                </div>
+            </div>
+
+            <div class="ticket-row" id="ticket-416782493" data-id="416782493">
+                <span class="num-circle">2</span>
+                <div class="ticket-info">
+                    <span>ID</span>
+                    <strong>416782493</strong>
+                </div>
+                <div class="ticket-info">
+                    <span>ВРЕМЯ НАЗНАЧЕНИЯ</span>
+                    <strong>19.10.2026</strong>
+                </div>
+                <div class="ticket-info">
+                    <span>ДЕДЛАЙН</span>
+                    <strong>27.10.2026</strong>
+                </div>
+                <div class="ticket-info">
+                    <span>КТО ИСПРАВЛЯЕТ</span>
+                    <strong>Не назначено</strong>
+                </div>
+                <button class="more-btn">ПОДРОБНЕЕ</button>
+                <button class="circle-btn" aria-label="Выбрать тикет 416782493">+</button>
+            </div>
+
+            <div class="project-submit">
+                <span class="status-tag tag-yellow">ВЫБРАНО ТИКЕТОВ: 1</span>
+                <button class="btn">ОТПРАВИТЬ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/scripts/auth.js" defer></script>
+</body>
+</html>

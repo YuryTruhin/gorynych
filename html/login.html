@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+    <div class="login-page">
+        <div class="login-box">
+            <div class="login-top">
+                <a href="#" class="logo">
+                    <span class="logo-title">/gorynych</span>
+                    <span class="logo-sub">платформа тестирования</span>
+                </a>
+                <div class="login-title">
+                    <span class="line"></span>
+                    <h2>ВХОД</h2>
+                    <span class="line"></span>
+                </div>
+            </div>
+
+            <form class="login-form" id="login-form" method="post">
+                <div class="field-block">
+                    <label for="login-input">EMAIL</label>
+                    <div class="input-icon">
+                        <i class="ri-user-line"></i>
+                        <input class="input" id="login-input"
+                               placeholder="Email" autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="field-block">
+                    <label for="password-input">ПАРОЛЬ</label>
+                    <div class="input-icon">
+                        <i class="ri-lock-line"></i>
+                        <input class="input" id="password-input"
+                               placeholder="Пароль" autocomplete="current-password">
+                    </div>
+                </div>
+
+                <button class="btn" id="login-submit-btn" type="submit">ВОЙТИ</button>
+                <p class="login-tip" id="login-message" role="status">
+                    Войдите с вашим email и паролем
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script src="/scripts/auth.js" defer></script>
+</body>
+</html>

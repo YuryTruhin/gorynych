@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Информация о проекте</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="projects.html" class="logo">
+            <span class="logo-title">/gorynych</span>
+            <span class="logo-sub">платформа тестирования</span>
+        </a>
+
+        <div class="header-right">
+            <div class="key-box">
+                <span>Ключ</span>
+                <input type="text" class="input" id="tester-key-input"
+                       placeholder="Ключ (пропустите, если вы не тестировщик)">
+            </div>
+
+            <a href="profile.html" id="profile-btn">МК</a>
+            <a href="notifications.html" id="notify-btn">
+                <i class="ri-notification-3-line"></i>
+            </a>
+            <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="left-panel">
+            <h3>ВКЛАДКИ</h3>
+            <a href="projects.html" class="tab-btn active" id="tab-projects">
+                <i class="ri-folder-line"></i> Проекты
+            </a>
+        </div>
+
+        <div class="right-panel" id="rightPanel">
+            <a href="projects.html" class="back-btn">
+                <i class="ri-arrow-left-line" aria-hidden="true"></i> НАЗАД
+            </a>
+
+            <h2 class="page-title" id="project-detail-title">ИНФОРМАЦИЯ О ПРОЕКТЕ</h2>
+            <p class="form-message" id="project-detail-message" role="status">Загружаем проект…</p>
+
+            <div id="project-detail-content" hidden>
+                <div class="summary-card">
+                    <div>
+                        <span>РЕПОЗИТОРИЙ</span>
+                        <strong id="project-detail-repository">—</strong>
+                    </div>
+                    <div>
+                        <span>ПОСЛЕДНИЙ КОММИТ</span>
+                        <strong id="project-detail-commit">—</strong>
+                    </div>
+                    <div>
+                        <span>ТИКЕТЫ</span>
+                        <strong id="project-detail-ticket-count">0</strong>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Участники</h2>
+                <div class="items-list" id="project-detail-members"></div>
+
+                <h2 class="section-title">Тикеты</h2>
+                <p class="form-message" id="ticket-action-message" role="status"></p>
+                <div class="items-list" id="project-detail-tickets"></div>
+
+                <form class="commit-form" id="project-commit-form" method="post">
+                    <div class="field-block">
+                        <label for="commit-id">ID КОММИТА С ИСПРАВЛЕНИЯМИ</label>
+                        <input type="text" class="input" id="commit-id"
+                               placeholder="Например, a1b2c3d" required>
+                    </div>
+
+                    <p class="form-message" id="commit-submit-message" role="status"></p>
+
+                    <button type="submit" class="btn submit-btn" id="commit-submit-btn">
+                        ОТПРАВИТЬ
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/scripts/auth.js" defer></script>
+    <script src="/scripts/projectInformation.js" defer></script>
+</body>
+</html>
