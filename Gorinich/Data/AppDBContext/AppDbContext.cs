@@ -169,7 +169,7 @@ namespace Gorinich.Data.AppDBContext
 
                 e.Property(r => r.Desition).HasConversion<string>();
                 e.Property(r => r.Comment).IsRequired().HasDefaultValue("");
-                e.Property(r => r.ReviewedAt).IsRequired();
+                e.Property(r => r.CreatedAt).IsRequired();
 
                 e.HasOne(r => r.User)
                  .WithMany()

@@ -1,12 +1,15 @@
 ﻿using Gorinich.Data.AppDBContext;
+using Gorinich.Data.Enums;
 using Gorinich.DTO.ModelsDTO;
+using Gorinich.DTO.Request;
+using Gorinich.Middleware.Exceptions;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gorinich.Services.UserService
 {
     public class UserService : IUserService
     {
-        private AppDBContext _context;
+        private readonly AppDBContext _context;
 
         public UserService(AppDBContext appDB)
         {
@@ -15,12 +18,104 @@ namespace Gorinich.Services.UserService
 
         public async Task<List<UserDTO>> GetAllUsers(CancellationToken ct = default)
         {
-            return await _context.Users.Select(u => new UserDTO
+            return await _context.Users
+                .AsNoTracking()
+                .Select(u => new UserDTO
+                {
+                    Id = u.Id.ToString(),
+                    Email = u.Email,
+                    Role = u.Role.ToString(),
+                    Name = u.Name
+                })
+                .ToListAsync(ct);
+        }
+
+        public async Task<UserDTO> GetUser(Guid id, CancellationToken ct = default)
+        {
+            var user = await _context.Users
+                .AsNoTracking()
+                .Where(u => u.Id == id)
+                .Select(u => new UserDTO
+                {
+                    Id = u.Id.ToString(),
+                    Email = u.Email,
+                    Role = u.Role.ToString(),
+                    Name = u.Name
+                })
+                .SingleOrDefaultAsync(ct);
+
+            if (user == null)
             {
-                Id = u.Id.ToString(),
-                Email = u.Email,
-                Role = u.Role.ToString()
-            }).ToListAsync();
+                throw new NotFoundException("Нет такого пользователя");
+            }
+
+            return user;
+        }
+
+        public async Task<UserDTO> UpdateUser(Guid id, ChangeUserInfo request, CancellationToken ct = default)
+        {
+            var user = await _context.Users.SingleOrDefaultAsync(u => u.Id == id, ct);
+            if (user == null)
+            {
+                throw new NotFoundException("Нет такого пользователя");
+            }
+
+            if (await _context.Users.AnyAsync(u => u.Id != id && u.Email == request.Email, ct))
+            {
+                throw new ConflictException("Этот email уже занят");
+            }
+
+            if (await _context.Users.AnyAsync(u => u.Id != id && u.Login == request.Login, ct))
+            {
+                throw new ConflictException("Этот логин уже занят");
+            }
+
+            user.Name = request.Name;
+            user.Email = request.Email;
+            user.Login = request.Login;
+
+            await _context.SaveChangesAsync(ct);
+
+            return new UserDTO
+            {
+                Id = user.Id.ToString(),
+                Email = user.Email,
+                Role = user.Role.ToString(),
+                Name = user.Name
+            };
+        }
+
+        public async Task DeleteUser(Guid id, CancellationToken ct = default)
+        {
+            if (!await _context.Users.AnyAsync(u => u.Id == id, ct))
+            {
+                throw new NotFoundException("Нет такого пользователя");
+            }
+
+            await using var transaction = await _context.Database.BeginTransactionAsync(ct);
+
+            var captainProjectIds = await _context.Members
+                .Where(m => m.UserId == id && m.Role == MemberRole.Capitan)
+                .Select(m => m.ProjectId)
+                .ToListAsync(ct);
+
+            await _context.Invites
+                .Where(i => i.Member.UserId == id || captainProjectIds.Contains(i.Member.ProjectId))
+                .ExecuteDeleteAsync(ct);
+
+            await _context.Tickets
+                .Where(t => captainProjectIds.Contains(t.ProjectId))
+                .ExecuteDeleteAsync(ct);
+
+            await _context.Projects
+                .Where(p => captainProjectIds.Contains(p.Id))
+                .ExecuteDeleteAsync(ct);
+
+            await _context.Users
+                .Where(u => u.Id == id)
+                .ExecuteDeleteAsync(ct);
+
+            await transaction.CommitAsync(ct);
         }
     }
 }

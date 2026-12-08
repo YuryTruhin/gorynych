@@ -162,6 +162,8 @@ namespace Gorinich.Services.ProjectService
             return projects;
         }
 
+
+        //ПЕРЕНЕСЕНО В КОМИТЫ, НЕ РАСКАМЕНТИРОВАТЬ ЭТОТ КОД, ОН НЕ НУЖЕН, НО ВДРУГ ПОНАДОБИТСЯ))
         //public async Task SandProject(Guid currentUserId, Guid projectId, SandCommitRequest request, CancellationToken ct = default)
         //{
         //    if (request == null || string.IsNullOrWhiteSpace(request.CommitId))

@@ -1,4 +1,7 @@
-﻿using Gorinich.Services.UserService;
+﻿using System.Security.Claims;
+using Gorinich.Data;
+using Gorinich.DTO.Request;
+using Gorinich.Services.UserService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,19 +12,60 @@ namespace Gorinich.Controllers
     [Route("api/[controller]")]
     public class UserController : ControllerBase
     {
-        private IUserService _userService;
+        private readonly IUserService _userService;
 
         public UserController(IUserService userService)
         {
             _userService = userService;
         }
 
-
         [HttpGet]
         public async Task<IActionResult> GetAllUsers(CancellationToken ct = default)
         {
             var result = await _userService.GetAllUsers(ct);
             return Ok(result);
+        }
+
+        [HttpGet("{id:guid}")]
+        public async Task<IActionResult> GetUser(Guid id, CancellationToken ct = default)
+        {
+            var result = await _userService.GetUser(id, ct);
+            return Ok(result);
+        }
+
+        [HttpPut("{id:guid}")]
+        public async Task<IActionResult> UpdateUser(Guid id, [FromBody] ChangeUserInfo request, CancellationToken ct = default)
+        {
+            if (!CanManage(id))
+            {
+                return Forbid();
+            }
+
+            var result = await _userService.UpdateUser(id, request, ct);
+            return Ok(result);
+        }
+
+        [HttpDelete("{id:guid}")]
+        public async Task<IActionResult> DeleteUser(Guid id, CancellationToken ct = default)
+        {
+            if (!CanManage(id))
+            {
+                return Forbid();
+            }
+
+            await _userService.DeleteUser(id, ct);
+            return NoContent();
+        }
+
+        private bool CanManage(Guid id)
+        {
+            if (User.IsInRole(nameof(UserRole.ADMIN)))
+            {
+                return true;
+            }
+
+            var claim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            return Guid.TryParse(claim, out var currentUserId) && currentUserId == id;
         }
     }
 }

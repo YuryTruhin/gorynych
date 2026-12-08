@@ -62,6 +62,10 @@ namespace Gorinich.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<string>("CreatorName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("GitId")
                         .IsRequired()
                         .HasColumnType("text");
@@ -70,7 +74,8 @@ namespace Gorinich.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<Guid>("MemberId")
+                    b.Property<Guid?>("MemberId")
+                        .IsRequired()
                         .HasColumnType("uuid");
 
                     b.Property<Guid>("ProjectId")
@@ -191,7 +196,11 @@ namespace Gorinich.Migrations
                     b.Property<Guid>("ProjectId")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("UserId")
+                    b.Property<string>("ReviewerName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid?>("UserId")
                         .HasColumnType("uuid");
 
                     b.HasKey("Id");
@@ -209,8 +218,12 @@ namespace Gorinich.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<Guid?>("CommitId")
+                    b.Property<Guid>("CommitId")
                         .HasColumnType("uuid");
+
+                    b.Property<string>("CreatorName")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<DateTime>("Deadline")
                         .HasColumnType("timestamp with time zone");
@@ -231,6 +244,9 @@ namespace Gorinich.Migrations
                     b.Property<Guid>("ProjectId")
                         .HasColumnType("uuid");
 
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("status")
                         .IsRequired()
                         .HasColumnType("text");
@@ -242,6 +258,8 @@ namespace Gorinich.Migrations
                     b.HasIndex("MemberId");
 
                     b.HasIndex("ProjectId");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Tickets");
                 });
@@ -258,17 +276,21 @@ namespace Gorinich.Migrations
                         .HasColumnType("text")
                         .HasDefaultValue("");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreatorName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("Desition")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("ReviewedAt")
-                        .HasColumnType("timestamp with time zone");
-
                     b.Property<Guid>("TicketId")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("UserId")
+                    b.Property<Guid?>("UserId")
                         .HasColumnType("uuid");
 
                     b.HasKey("Id");
@@ -396,8 +418,7 @@ namespace Gorinich.Migrations
                     b.HasOne("Gorinich.Data.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Project");
 
@@ -409,7 +430,8 @@ namespace Gorinich.Migrations
                     b.HasOne("Gorinich.Data.Models.Commit", "Commit")
                         .WithMany("Tickets")
                         .HasForeignKey("CommitId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.HasOne("Gorinich.Data.Models.Member", "Member")
                         .WithMany()
@@ -421,11 +443,17 @@ namespace Gorinich.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Gorinich.Data.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+
                     b.Navigation("Commit");
 
                     b.Navigation("Member");
 
                     b.Navigation("Project");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Gorinich.Data.Models.TicketReview", b =>
@@ -439,8 +467,7 @@ namespace Gorinich.Migrations
                     b.HasOne("Gorinich.Data.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Ticket");
 
