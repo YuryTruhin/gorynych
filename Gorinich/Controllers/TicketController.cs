@@ -9,22 +9,23 @@ namespace Gorinich.Controllers
 {
     [Authorize]
     [ApiController]
-    [Route("api/[controller]")] 
+    [Route("api/[controller]")]
     public class TicketController : ControllerBase
     {
-        private ITicketService _ticketService;
+        private readonly ITicketService _ticketService;
 
         public TicketController(ITicketService ticketService)
         {
             _ticketService = ticketService;
         }
 
+        [Authorize(Roles = "TESTER,ADMIN")]
         [HttpPost]
-        public async Task<IActionResult> CreateTicket(Guid projectId, TicketRequest request, CancellationToken ct)
+        public async Task<IActionResult> CreateTicket([FromQuery] Guid projectId, [FromQuery] Guid commitId, [FromBody] TicketRequest request, CancellationToken ct)
         {
             var userId = GetCurrentUserId();
 
-            var result = await _ticketService.CreateTicket(userId, projectId, request, ct);
+            var result = await _ticketService.CreateTicket(userId, projectId, commitId, request, ct);
 
             return Ok(result);
         }
@@ -39,12 +40,46 @@ namespace Gorinich.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "TESTER,ADMIN")]
         [HttpDelete("{ticketId:guid}")]
         public async Task<IActionResult> DeleteTicket([FromRoute] Guid ticketId, CancellationToken ct)
         {
             var userId = GetCurrentUserId();
 
             await _ticketService.DeleteTicket(userId, ticketId, ct);
+
+            return NoContent();
+        }
+
+        [Authorize(Roles = "EXECUTOR,ADMIN")]
+        [HttpPost("{ticketId:guid}/take")]
+        public async Task<IActionResult> TakeTicket([FromRoute] Guid ticketId, CancellationToken ct)
+        {
+            var userId = GetCurrentUserId();
+
+            await _ticketService.TakeTicket(userId, ticketId, ct);
+
+            return NoContent();
+        }
+
+        [Authorize(Roles = "TESTER,ADMIN")]
+        [HttpPost("{ticketId:guid}/accept")]
+        public async Task<IActionResult> AcceptTicket([FromRoute] Guid ticketId, [FromBody] string comment, CancellationToken ct)
+        {
+            var userId = GetCurrentUserId();
+
+            await _ticketService.AcceptTicket(userId, ticketId, comment, ct);
+
+            return NoContent();
+        }
+
+        [Authorize(Roles = "TESTER,ADMIN")]
+        [HttpPost("{ticketId:guid}/reject")]
+        public async Task<IActionResult> RejectTicket([FromRoute] Guid ticketId, [FromBody] string comment, CancellationToken ct)
+        {
+            var userId = GetCurrentUserId();
+
+            await _ticketService.RejectTicket(userId, ticketId, comment, ct);
 
             return NoContent();
         }

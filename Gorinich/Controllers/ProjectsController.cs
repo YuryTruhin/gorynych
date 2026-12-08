@@ -73,7 +73,7 @@ namespace Gorinich.Controllers
         }
 
 
-
+        //аналогично в комиты перехало
         //[HttpPost("project/{projectId:guid}")]
         //public async Task<IActionResult> SandProject([FromRoute] Guid projectId, [FromBody] SandCommitRequest request, CancellationToken ct)
         //{

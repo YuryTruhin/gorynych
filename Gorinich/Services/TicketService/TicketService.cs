@@ -5,7 +5,7 @@ using Gorinich.Data.Models;
 using Gorinich.DTO.ModelsDTO;
 using Gorinich.DTO.Request;
 using Gorinich.Middleware.Exceptions;
-using Microsoft.AspNetCore.Http.HttpResults;
+using Gorinich.Services.TicketReviewService;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gorinich.Services.TicketService
@@ -13,13 +13,15 @@ namespace Gorinich.Services.TicketService
     public class TicketService : ITicketService
     {
         private AppDBContext _context;
+        private ITicketReviewService _ticketReviewService;
 
-        public TicketService(AppDBContext context)
+        public TicketService(AppDBContext context, ITicketReviewService ticketReviewService)
         {
             _context = context;
+            _ticketReviewService = ticketReviewService;
         }
 
-        public async Task<Guid> CreateTicket(Guid currentUserId, Guid projectId, TicketRequest ticketData, CancellationToken ct)
+        public async Task<Guid> CreateTicket(Guid currentUserId, Guid projectId, Guid commitId, TicketRequest ticketData, CancellationToken ct)
         {
             var projectExists = await _context.Projects
                 .AnyAsync(p => p.Id == projectId, ct);
@@ -27,12 +29,13 @@ namespace Gorinich.Services.TicketService
             if (!projectExists)
                 throw new NotFoundException("Проект не найден");
 
-            var canCreate = await _context.Users
-                .AnyAsync(u => u.Id == currentUserId &&
-                               (u.Role == UserRole.ADMIN || u.Role == UserRole.TESTER), ct);
+            var commitExists = await _context.Commits
+                .AnyAsync(c => c.Id == commitId && c.ProjectId == projectId, ct);
 
-            if (!canCreate)
-                throw new UnauthorizedException("Только тестировщик или админ может создавать тикеты");
+            if (!commitExists)
+                throw new NotFoundException("Коммит не найден в этом проекте");
+
+            var creator = await GetReviewer(currentUserId, "Только тестировщик или админ может создавать тикеты", ct);
 
             if (ticketData.Deadline <= DateTime.UtcNow)
                 throw new ExternalServiceException("Дедлайн должен быть в будущем");
@@ -52,7 +55,10 @@ namespace Gorinich.Services.TicketService
                 Priopity = ticketData.Priority,
                 Deadline = ticketData.Deadline,
                 MemberId = null,
-                ProjectId = projectId
+                ProjectId = projectId,
+                CommitId = commitId,
+                UserId = creator.Id,
+                CreatorName = creator.Name
             };
 
             _context.Tickets.Add(ticket);
@@ -119,21 +125,33 @@ namespace Gorinich.Services.TicketService
             await _context.SaveChangesAsync(ct);
         }
 
-        public Task AcceptTicket(Guid currentUserId, Guid ticketId, CancellationToken ct)
+        public async Task AcceptTicket(Guid currentUserId, Guid ticketId, string comment, CancellationToken ct)
         {
-            throw new NotImplementedException();
+            var resuest = new TicketReviewData
+            {
+                Comment = comment,
+                Decision = TicketStatus.Accepted
+            };
+
+            await _ticketReviewService.CreateReview(currentUserId, ticketId, resuest, ct);
         }
 
-        public Task RejectTicket(Guid currentUserId, Guid ticketId, CancellationToken ct)
+        public async Task RejectTicket(Guid currentUserId, Guid ticketId, string comment, CancellationToken ct)
         {
-            throw new NotImplementedException();
+            var resuest = new TicketReviewData
+            {
+                Comment = comment,
+                Decision = TicketStatus.Rejected
+            };
+
+            await _ticketReviewService.CreateReview(currentUserId, ticketId, resuest, ct);
         }
 
         public async Task TakeTicket(Guid currentUserId, Guid ticketId, CancellationToken ct)
         {
             var ticket = await _context.Tickets
                 .Where(t => t.id == ticketId)
-                .Select(t => new { t.ProjectId, t.MemberId })
+                .Select(t => new { t.ProjectId, t.MemberId, t.status })
                 .FirstOrDefaultAsync(ct);
 
             if (ticket == null)
@@ -147,6 +165,9 @@ namespace Gorinich.Services.TicketService
             if (memberId == null)
                 throw new UnauthorizedException("Вы не состоите в команде этого проекта");
 
+            if (ticket.status == TicketStatus.Accepted)
+                throw new ExternalServiceException("Тикет уже закрыт");
+
             if (ticket.MemberId != null)
                 throw new ExternalServiceException("Тикет уже занят");
 
@@ -158,5 +179,43 @@ namespace Gorinich.Services.TicketService
                 throw new ExternalServiceException("Тикет уже занят");
         }
 
+        private async Task ReviewTicket(Guid currentUserId, Guid ticketId, TicketStatus decision, CancellationToken ct)
+        {
+            var ticket = await _context.Tickets.FirstOrDefaultAsync(t => t.id == ticketId, ct);
+
+            if (ticket == null)
+                throw new NotFoundException("Тикет не найден");
+
+            var reviewer = await GetReviewer(currentUserId, "Только тестировщик или админ может проверять тикеты", ct);
+
+            if (ticket.status != TicketStatus.Chek)
+                throw new ExternalServiceException("Тикет не находится на проверке");
+
+            ticket.status = decision;
+
+            _context.TicketReviews.Add(new TicketReview
+            {
+                Id = Guid.NewGuid(),
+                TicketId = ticket.id,
+                Desition = decision,
+                Comment = "",
+                CreatedAt = DateTime.UtcNow,
+                UserId = reviewer.Id,
+                CreatorName = reviewer.Name
+            });
+
+            await _context.SaveChangesAsync(ct);
+        }
+
+        private async Task<User> GetReviewer(Guid userId, string errorMessage, CancellationToken ct)
+        {
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == userId &&
+                           (u.Role == UserRole.ADMIN || u.Role == UserRole.TESTER), ct);
+
+            if (user == null)
+                throw new UnauthorizedException(errorMessage);
+
+            return user;
+        }
     }
 }

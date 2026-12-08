@@ -8,6 +8,7 @@ using Gorinich.Services.IviteService;
 using Gorinich.Services.JWTService;
 using Gorinich.Services.MemberService;
 using Gorinich.Services.ProjectService;
+using Gorinich.Services.TicketReviewService;
 using Gorinich.Services.TicketService;
 using Gorinich.Services.UserService;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -55,6 +56,7 @@ builder.Services.AddScoped<IInviteService, InviteService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ICommitService, CommitService>();
 builder.Services.AddScoped<ITicketService, TicketService>();
+builder.Services.AddScoped<ITicketReviewService,  TicketReviewService>();
 
 builder.Services.AddControllers();
 

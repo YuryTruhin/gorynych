@@ -230,6 +230,11 @@
         "IsRequired": false
       },
       {
+        "Name": "commitId",
+        "Type": "System.Guid",
+        "IsRequired": false
+      },
+      {
         "Name": "request",
         "Type": "Gorinich.DTO.Request.TicketRequest",
         "IsRequired": true
@@ -258,6 +263,85 @@
     "Method": "DeleteTicket",
     "RelativePath": "api/Ticket/{ticketId}",
     "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ticketId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.TicketController",
+    "Method": "AcceptTicket",
+    "RelativePath": "api/Ticket/{ticketId}/accept",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ticketId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "comment",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.TicketController",
+    "Method": "RejectTicket",
+    "RelativePath": "api/Ticket/{ticketId}/reject",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ticketId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "comment",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.TicketReviewController",
+    "Method": "CreateReview",
+    "RelativePath": "api/ticket/{ticketId}/review",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ticketId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "Gorinich.DTO.Request.TicketReviewData",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.TicketController",
+    "Method": "TakeTicket",
+    "RelativePath": "api/Ticket/{ticketId}/take",
+    "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
