@@ -338,6 +338,53 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Gorinich.Controllers.TicketReviewController",
+    "Method": "UpdateReview",
+    "RelativePath": "api/ticket/{ticketId}/review",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ticketId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "Gorinich.DTO.Request.TicketReviewData",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.TicketReviewController",
+    "Method": "GetReviewByTicketId",
+    "RelativePath": "api/ticket/{ticketId}/review",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ticketId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Gorinich.DTO.ModelsDTO.TicketReviewDTO",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
     "ContainingType": "Gorinich.Controllers.TicketController",
     "Method": "TakeTicket",
     "RelativePath": "api/Ticket/{ticketId}/take",
@@ -352,6 +399,32 @@
       }
     ],
     "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.TicketReviewController",
+    "Method": "GetReviewsByTicketIds",
+    "RelativePath": "api/tickets/reviews",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ticketIds",
+        "Type": "System.Collections.Generic.List\u00601[[System.Guid, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[Gorinich.DTO.ModelsDTO.TicketReviewDTO, Gorinich, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   },
   {
     "ContainingType": "Gorinich.Controllers.UserController",

@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Gorinich.DTO.ModelsDTO;
 using Gorinich.DTO.Request;
 using Gorinich.Middleware.Exceptions;
 using Gorinich.Services.TicketReviewService;
@@ -19,7 +20,7 @@ namespace Gorinich.Controllers
             _reviewService = reviewService;
         }
 
-        //возможно не понадобится вообще, так как в тикете уже есть принять отклонить
+        //скорее всего не понадобится но пусть будет
         [HttpPost]
         public async Task<IActionResult> CreateReview(Guid ticketId, [FromBody] TicketReviewData request, CancellationToken ct)
         {
@@ -30,6 +31,35 @@ namespace Gorinich.Controllers
 
             var id = await _reviewService.CreateReview(userId, ticketId, request, ct);
             return Ok(id);
+        }
+
+        [HttpPut]
+        public async Task<IActionResult> UpdateReview(Guid ticketId, [FromBody] TicketReviewData request, CancellationToken ct)
+        {
+            await _reviewService.UpdateReview(ticketId, request, ct);
+            return Ok();
+        }
+
+        [HttpGet]
+        public async Task<ActionResult<TicketReviewDTO>> GetReviewByTicketId(Guid ticketId, CancellationToken ct)
+        {
+            var reviews = await _reviewService.GetReviewsByTicketIds(new[] { ticketId }, ct);
+            var review = reviews.FirstOrDefault();
+
+            if (review == null)
+                return NotFound("Ревью для данного тикета не найдено");
+
+            return Ok(review);
+        }
+
+        [HttpPost("/api/tickets/reviews")]
+        public async Task<ActionResult<List<TicketReviewDTO>>> GetReviewsByTicketIds([FromBody] List<Guid> ticketIds, CancellationToken ct)
+        {
+            if (ticketIds == null || ticketIds.Count == 0)
+                return Ok(new List<TicketReviewDTO>());
+
+            var reviews = await _reviewService.GetReviewsByTicketIds(ticketIds, ct);
+            return Ok(reviews);
         }
     }
 }
