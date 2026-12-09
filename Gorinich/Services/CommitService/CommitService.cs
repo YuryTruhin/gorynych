@@ -21,6 +21,7 @@ namespace Gorinich.Services.CommitService
         public async Task<Guid> CreateCommit(Guid CurrentUserId, Guid CurrentProjectId, SandCommitRequest commitData, CancellationToken ct)
         {
             var project = await _context.Projects
+                .Include(p => p.Commits)
                 .FirstOrDefaultAsync(p => p.Id == CurrentProjectId, ct);
 
             if (project == null)
@@ -61,6 +62,7 @@ namespace Gorinich.Services.CommitService
                 Tickets = tickets,
             };
 
+            project.Commits.Add(commit);
 
             _context.Commits.Add(commit);
 
