@@ -166,7 +166,6 @@ namespace Gorinich.Services.ProjectService
                             Status = t.status.ToString(),
                             Description = t.Description,
                             Priority = t.Priopity,
-                            WorkerName = t.Member != null ? t.Member.User.Login : "Не назначен"
                         })
                         .ToList()
                 })

@@ -28,14 +28,12 @@ namespace Gorinich.Data.AppDBContext
             {
                 e.HasKey(u => u.Id);
 
-                e.Property(u => u.Login).IsRequired();
                 e.Property(u => u.Email).IsRequired();
                 e.Property(u => u.Role).HasConversion<string>();
                 e.Property(u => u.Role).HasConversion<string>();
 
                 e.Property("PasswordHash").IsRequired();
 
-                e.HasIndex(u => u.Login).IsUnique();
                 e.HasIndex(u => u.Email).IsUnique();
             });
 

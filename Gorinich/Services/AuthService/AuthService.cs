@@ -131,7 +131,6 @@ namespace Gorinich
             {
                 Id = Guid.NewGuid(),
                 Email = regData.email,
-                Login = regData.login,
                 Role = regData.Role,
                 Name = regData.Nmae
             };

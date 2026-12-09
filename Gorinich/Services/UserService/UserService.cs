@@ -66,14 +66,9 @@ namespace Gorinich.Services.UserService
                 throw new ConflictException("Этот email уже занят");
             }
 
-            if (await _context.Users.AnyAsync(u => u.Id != id && u.Login == request.Login, ct))
-            {
-                throw new ConflictException("Этот логин уже занят");
-            }
 
             user.Name = request.Name;
             user.Email = request.Email;
-            user.Login = request.Login;
 
             await _context.SaveChangesAsync(ct);
 
