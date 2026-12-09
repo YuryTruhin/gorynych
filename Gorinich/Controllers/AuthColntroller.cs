@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Gorinich.Services.AuthService;
 using Gorinich.DTO.Request;
+using Gorinich.Data;
 
 namespace Gorinich.Controllers
 {
@@ -31,7 +32,21 @@ namespace Gorinich.Controllers
             return Ok(res);
         }
 
-        
+        [HttpPost]
+        [Route("refresh")]
+        public async Task<IActionResult> Refresh([FromBody] RefreshTokenRequest request, CancellationToken ct = default)
+        {
+            var result = await _authService.RefreshToken(request, ct);
+            return Ok(result);
+        }
+
+        [HttpPost]
+        [Route("logout")]
+        public async Task<IActionResult> Logout([FromBody] RefreshTokenRequest request, CancellationToken ct = default)
+        {
+            var res = await _authService.Logout(request, ct);
+            return Ok(res);
+        }
     }
 
     public class regData
@@ -40,5 +55,6 @@ namespace Gorinich.Controllers
         public string password { get; set; }
         public string login { get; set; }
         public string Nmae { get; set; }
+        public UserRole Role { get; set; }
     }
 }

@@ -9,6 +9,7 @@ namespace Gorinich.Data.AppDBContext
         public AppDBContext(DbContextOptions<AppDBContext> options) : base(options) { }
 
         public DbSet<User> Users => Set<User>();
+        public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
         public DbSet<Project> Projects => Set<Project>();
         public DbSet<Ticket> Tickets => Set<Ticket>();
         public DbSet<Attechment> Attechments => Set<Attechment>();
@@ -36,6 +37,26 @@ namespace Gorinich.Data.AppDBContext
 
                 e.HasIndex(u => u.Login).IsUnique();
                 e.HasIndex(u => u.Email).IsUnique();
+            });
+
+            modelBuilder.Entity<RefreshToken>(e =>
+            {
+                e.HasKey(r => r.Id);
+
+                e.Property(r => r.TokenHash).IsRequired().HasMaxLength(128);
+                e.Property(r => r.CreatedAt).IsRequired();
+                e.Property(r => r.ExpiresAt).IsRequired();
+                e.Property(r => r.ReplacedByTokenHash).HasMaxLength(128);
+
+                e.Ignore(r => r.IsActive);
+
+                e.HasIndex(r => r.TokenHash).IsUnique();
+                e.HasIndex(r => r.UserId);
+
+                e.HasOne(r => r.User)
+                 .WithMany()
+                 .HasForeignKey(r => r.UserId)
+                 .OnDelete(DeleteBehavior.Cascade);
             });
 
             modelBuilder.Entity<Project>(e =>

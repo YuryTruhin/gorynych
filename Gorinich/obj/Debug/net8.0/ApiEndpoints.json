@@ -17,6 +17,38 @@
   },
   {
     "ContainingType": "Gorinich.Controllers.AuthColntroller",
+    "Method": "Logout",
+    "RelativePath": "api/AuthColntroller/logout",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Gorinich.DTO.Request.RefreshTokenRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.AuthColntroller",
+    "Method": "Refresh",
+    "RelativePath": "api/AuthColntroller/refresh",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Gorinich.DTO.Request.RefreshTokenRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.AuthColntroller",
     "Method": "RegUser",
     "RelativePath": "api/AuthColntroller/register",
     "HttpMethod": "POST",

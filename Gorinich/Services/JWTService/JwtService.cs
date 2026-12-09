@@ -2,6 +2,7 @@
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using System.Security.Cryptography;
 using System.Text;
 
 namespace Gorinich.Services.JWTService
@@ -30,6 +31,22 @@ namespace Gorinich.Services.JWTService
                 signingCredentials: creds);
 
             return new JwtSecurityTokenHandler().WriteToken(token);
+        }
+
+        public string GenerateRefreshToken()
+        {
+            return Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
+        }
+
+        public string HashToken(string token)
+        {
+            return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
+        }
+
+        public DateTime GetRefreshTokenExpiry()
+        {
+            var days = int.Parse(config["Jwt:RefreshExpiresDays"] ?? "30");
+            return DateTime.UtcNow.AddDays(days);
         }
     }
 }
