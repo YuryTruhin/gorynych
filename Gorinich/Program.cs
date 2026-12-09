@@ -3,6 +3,7 @@ using Gorinich.Data;
 using Gorinich.Data.AppDBContext;
 using Gorinich.Middleware.Exceptions;
 using Gorinich.Services.AuthService;
+using Gorinich.Services.CodeService;
 using Gorinich.Services.CommitService;
 using Gorinich.Services.IviteService;
 using Gorinich.Services.JWTService;
@@ -59,6 +60,7 @@ builder.Services.AddScoped<ICommitService, CommitService>();
 builder.Services.AddScoped<ITicketService, TicketService>();
 builder.Services.AddScoped<ITicketReviewService,  TicketReviewService>();
 builder.Services.AddScoped<IProjectReviewService, ProjectReviewService>();
+builder.Services.AddScoped<ICodeService, CodeService>();
 
 builder.Services.AddControllers();
 

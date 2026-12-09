@@ -32,6 +32,68 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Gorinich.Controllers.CodeController",
+    "Method": "CreateCode",
+    "RelativePath": "api/Code",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.CodeController",
+    "Method": "GetAllCodes",
+    "RelativePath": "api/Code",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[Gorinich.DTO.ModelsDTO.TesterCodeDTO, Gorinich, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.CodeController",
+    "Method": "DeleteCode",
+    "RelativePath": "api/Code/{codeId}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "codeId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.CodeController",
+    "Method": "UseCode",
+    "RelativePath": "api/Code/{codeId}/use",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "codeId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Gorinich.Controllers.CommitController",
     "Method": "GetSandingsCommits",
     "RelativePath": "api/Commit",

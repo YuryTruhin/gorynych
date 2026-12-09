@@ -17,6 +17,7 @@ namespace Gorinich.Data.AppDBContext
         public DbSet<Member> Members => Set<Member>();
         public DbSet<ProjectReview> ProjectReviews => Set<ProjectReview>();
         public DbSet<TicketReview> TicketReviews => Set<TicketReview>();
+        public DbSet<TesterCode> TesterCodes => Set<TesterCode>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -180,6 +181,27 @@ namespace Gorinich.Data.AppDBContext
                  .WithMany()
                  .HasForeignKey(r => r.TicketId)
                  .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<TesterCode>(e =>
+            {
+                e.HasKey(tc => tc.Id);
+
+                e.Property(tc => tc.Code)
+                    .IsRequired()
+                    .HasMaxLength(64);
+
+                e.HasIndex(tc => tc.Code)
+                    .IsUnique();
+
+                e.Property(tc => tc.Status)
+                    .IsRequired()
+                    .HasConversion<string>();
+
+                e.HasOne(tc => tc.User)
+                    .WithMany()
+                    .HasForeignKey(tc => tc.UserId)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
         }
     }

@@ -29,10 +29,10 @@ namespace Gorinich.Services.TicketService
             if (!projectExists)
                 throw new NotFoundException("Проект не найден");
 
-            var commitExists = await _context.Commits
-                .AnyAsync(c => c.Id == commitId && c.ProjectId == projectId, ct);
+            var commit = await _context.Commits
+                .FirstOrDefaultAsync(c => c.Id == commitId && c.ProjectId == projectId, ct);
 
-            if (!commitExists)
+            if (commit == null)
                 throw new NotFoundException("Коммит не найден в этом проекте");
 
             var creator = await GetReviewer(currentUserId, "Только тестировщик или админ может создавать тикеты", ct);
@@ -54,6 +54,7 @@ namespace Gorinich.Services.TicketService
                 Justification = ticketData.Justification.Trim(),
                 Priopity = ticketData.Priority,
                 Deadline = ticketData.Deadline,
+                GitId = commit.GitId,
                 MemberId = null,
                 ProjectId = projectId,
                 CommitId = commitId,

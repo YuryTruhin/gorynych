@@ -1,4 +1,5 @@
-﻿using Gorinich.Data.AppDBContext;
+﻿using Gorinich.Data;
+using Gorinich.Data.AppDBContext;
 using Gorinich.Data.Enums;
 using Gorinich.DTO.ModelsDTO;
 using Gorinich.DTO.Request;
@@ -116,6 +117,25 @@ namespace Gorinich.Services.UserService
                 .ExecuteDeleteAsync(ct);
 
             await transaction.CommitAsync(ct);
+        }
+
+        public async Task ChangeUserRole(Guid userId, UserRole role, CancellationToken ct = default)
+        {
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == userId, ct);
+
+            if (user == null)
+            {
+                throw new KeyNotFoundException($"Пользователь с Id {userId} не найден.");
+            }
+
+            if (user.Role == role)
+            {
+                return;
+            }
+
+            user.Role = role;
+
+            await _context.SaveChangesAsync(ct);
         }
     }
 }

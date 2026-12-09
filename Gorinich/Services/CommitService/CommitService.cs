@@ -27,12 +27,16 @@ namespace Gorinich.Services.CommitService
             if (project == null)
                 throw new NotFoundException("Проект не найден");
 
-            var memberId = await _context.Members
+            var member = await _context.Members
                 .Where(m => m.UserId == CurrentUserId && m.ProjectId == CurrentProjectId)
-                .Select(m => (Guid?)m.Id)
+                .Select(m => new
+                {
+                    m.Id,
+                    UserName = m.User.Name
+                })
                 .FirstOrDefaultAsync(ct);
 
-            if (memberId == null)
+            if (member == null)
                 throw new UnauthorizedException("Вы не состоите в команде этого проекта");
 
             var gitId = commitData.CommitId.Trim();
@@ -48,7 +52,7 @@ namespace Gorinich.Services.CommitService
             if (tickets.Any(t => t.ProjectId != CurrentProjectId))
                 throw new BadRequestException("Тикет принадлежит другому проекту");
 
-            if (tickets.Any(t => t.MemberId != memberId))
+            if (tickets.Any(t => t.MemberId != member.Id))
                 throw new UnauthorizedException("Можно отправить коммит только по своим тикетам");
 
             var commit = new Commit
@@ -56,14 +60,14 @@ namespace Gorinich.Services.CommitService
                 Id = Guid.NewGuid(),
                 GitId = gitId,
                 Link = $"{project.Link.TrimEnd('/')}/commit/{gitId}",
+                CreatorName = member.UserName,
                 Status = CommitStatus.Pannding,
                 ProjectId = CurrentProjectId,
-                MemberId = memberId.Value,
+                MemberId = member.Id,
                 Tickets = tickets,
             };
 
             project.Commits.Add(commit);
-
             _context.Commits.Add(commit);
 
             foreach (var ticket in tickets)

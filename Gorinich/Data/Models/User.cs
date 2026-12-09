@@ -1,4 +1,6 @@
-﻿namespace Gorinich.Data
+﻿using Gorinich.Data.Enums;
+
+namespace Gorinich.Data
 {
     public class User
     {
@@ -8,6 +10,7 @@
         public string Login { get; set; }
 
         public string Email { get; set; }
+        public UserStatus Status { get; set; } = UserStatus.Nothing;
 
         public UserRole Role { get; set; }
 
