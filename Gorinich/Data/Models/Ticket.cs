@@ -12,6 +12,7 @@ namespace Gorinich.Data.Models
         public int Priopity { get; set; }   
         public Guid? MemberId {  get; set; }
         public string CreatorName { get; set; }
+        public string GitId { get; set; }
 
         public Guid CommitId { get; set; }
         public Guid ProjectId { get; set; }

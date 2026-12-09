@@ -164,6 +164,59 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Gorinich.Controllers.ProjectReviewController",
+    "Method": "AcceptProject",
+    "RelativePath": "api/ProjectReview/{projectId}/accept",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "projectId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.ProjectReviewController",
+    "Method": "ProcessDecision",
+    "RelativePath": "api/ProjectReview/{projectId}/decision",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "projectId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "decision",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.ProjectReviewController",
+    "Method": "RejectProject",
+    "RelativePath": "api/ProjectReview/{projectId}/reject",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "projectId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Gorinich.Controllers.ProjectsController",
     "Method": "CreateProject",
     "RelativePath": "api/Projects",

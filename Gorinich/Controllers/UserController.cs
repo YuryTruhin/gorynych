@@ -1,9 +1,10 @@
-﻿using System.Security.Claims;
-using Gorinich.Data;
+﻿using Gorinich.Data;
 using Gorinich.DTO.Request;
+using Gorinich.Middleware.Exceptions;
 using Gorinich.Services.UserService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace Gorinich.Controllers
 {
@@ -18,7 +19,7 @@ namespace Gorinich.Controllers
         {
             _userService = userService;
         }
-
+        [Authorize(Roles = "ADMIN")]
         [HttpGet]
         public async Task<IActionResult> GetAllUsers(CancellationToken ct = default)
         {

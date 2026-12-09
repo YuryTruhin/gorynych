@@ -57,13 +57,18 @@ namespace Gorinich.Services.CommitService
                 Link = $"{project.Link.TrimEnd('/')}/commit/{gitId}",
                 Status = CommitStatus.Pannding,
                 ProjectId = CurrentProjectId,
-                MemberId = memberId.Value
+                MemberId = memberId.Value,
+                Tickets = tickets,
             };
+
 
             _context.Commits.Add(commit);
 
             foreach (var ticket in tickets)
+            {
                 ticket.CommitId = commit.Id;
+                ticket.GitId = gitId;
+            }
 
             project.LastCommit = gitId;
 
