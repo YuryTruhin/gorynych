@@ -11,6 +11,7 @@ namespace Gorinich.Services.TicketService
         public Task AcceptTicket(Guid currentUserId, Guid ticketId, string comment, CancellationToken ct);
         public Task RejectTicket(Guid currentUserId, Guid ticketId, string comment, CancellationToken ct);
         public Task TakeTicket(Guid currentUserId, Guid ticketId, CancellationToken ct);
+        public Task PassTicket(Guid currentUserId, Guid ticketId, CancellationToken ct);
         public Task<(Stream Stream, string FileName, string ContentType)> GetAttachment(Guid currentUserId, Guid attachmentId, CancellationToken ct);
     }
 }

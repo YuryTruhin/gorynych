@@ -20,7 +20,6 @@ namespace Gorinich.Controllers
             _reviewService = reviewService;
         }
 
-        //скорее всего не понадобится но пусть будет
         [HttpPost]
         public async Task<IActionResult> CreateReview(Guid ticketId, [FromBody] TicketReviewData request, CancellationToken ct)
         {

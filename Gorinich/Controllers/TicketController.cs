@@ -60,7 +60,6 @@ namespace Gorinich.Controllers
             return NoContent();
         }
 
-        [Authorize(Roles = "EXECUTOR,ADMIN")]
         [HttpPost("{ticketId:guid}/take")]
         public async Task<IActionResult> TakeTicket([FromRoute] Guid ticketId, CancellationToken ct)
         {
@@ -68,6 +67,15 @@ namespace Gorinich.Controllers
 
             await _ticketService.TakeTicket(userId, ticketId, ct);
 
+            return NoContent();
+        }
+
+        [HttpPost("{ticketId:guid}/pass")]
+        public async Task<IActionResult> PassTicket([FromRoute] Guid ticketId, CancellationToken ct)
+        {
+            var userId = GetCurrentUserId();
+
+            await _ticketService.PassTicket(userId, ticketId, ct);
             return NoContent();
         }
 

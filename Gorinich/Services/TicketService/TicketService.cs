@@ -342,5 +342,37 @@ namespace Gorinich.Services.TicketService
                     throw new ExternalServiceException($"Тип файла «{file.FileName}» не поддерживается");
             }
         }
+
+        public async Task PassTicket(Guid currentUserId, Guid ticketId, CancellationToken ct)
+        {
+            var ticket = await _context.Tickets
+                .Where(t => t.id == ticketId)
+                .Select(t => new
+                {
+                    t.status,
+                    t.MemberId,
+                    AssignedUserId = t.Member != null ? (Guid?)t.Member.UserId : null
+                })
+                .FirstOrDefaultAsync(ct);
+
+            if (ticket == null)
+                throw new NotFoundException("Тикет не найден");
+
+            if (ticket.MemberId == null)
+                throw new ExternalServiceException("Тикет никем не взят");
+
+            if (ticket.AssignedUserId != currentUserId)
+                throw new UnauthorizedException("Вы не можете отказаться от чужого тикета");
+
+            if (ticket.status == TicketStatus.Accepted)
+                throw new ExternalServiceException("Нельзя отказаться от уже принятого тикета");
+
+            var updated = await _context.Tickets
+                .Where(t => t.id == ticketId && t.MemberId == ticket.MemberId)
+                .ExecuteUpdateAsync(s => s.SetProperty(t => t.MemberId, (Guid?)null), ct);
+
+            if (updated == 0)
+                throw new ExternalServiceException("Не удалось отказаться от тикета");
+        }
     }
 }
