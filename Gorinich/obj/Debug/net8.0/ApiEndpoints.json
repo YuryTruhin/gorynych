@@ -603,5 +603,15 @@
       }
     ],
     "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.UserController",
+    "Method": "GetWaitingUsers",
+    "RelativePath": "api/User/wainting",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
   }
 ]

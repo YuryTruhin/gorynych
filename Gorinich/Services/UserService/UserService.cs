@@ -137,5 +137,20 @@ namespace Gorinich.Services.UserService
 
             await _context.SaveChangesAsync(ct);
         }
+
+        public async Task<List<UserDTO>> GetWaitingUser(CancellationToken ct = default)
+        {
+            return await _context.Users
+                .AsNoTracking()
+                .Where(u => u.Status == UserStatus.WaitTesterAllow)
+                .Select(u => new UserDTO
+                {
+                    Id = u.Id.ToString(),
+                    Email = u.Email,
+                    Name = u.Name,
+                    Role = u.Role.ToString()
+                })
+                .ToListAsync(ct);
+        }
     }
 }

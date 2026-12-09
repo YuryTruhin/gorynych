@@ -1015,6 +1015,18 @@
           }
         }
       }
+    },
+    "/api/User/wainting": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
     }
   },
   "components": {

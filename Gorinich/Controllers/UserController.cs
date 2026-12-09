@@ -58,6 +58,15 @@ namespace Gorinich.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "ADMIN")]
+        [HttpGet("wainting")]
+        public async Task<IActionResult> GetWaitingUsers(CancellationToken ct = default)
+        {
+            var users = _userService.GetWaitingUser(ct);
+
+            return Ok(users);
+        }
+
         private bool CanManage(Guid id)
         {
             if (User.IsInRole(nameof(UserRole.ADMIN)))

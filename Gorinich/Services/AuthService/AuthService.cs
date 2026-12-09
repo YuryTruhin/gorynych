@@ -65,7 +65,7 @@ namespace Gorinich
                 Id = Guid.NewGuid(),
                 Email = regData.email,
                 Login = regData.login,
-                Role = UserRole.TESTER,
+                Role = UserRole.EXECUTOR,
                 Name = regData.Nmae
             };
 
