@@ -1,5 +1,4 @@
-﻿
-using Gorinich.Data.AppDBContext;
+﻿using Gorinich.Data.AppDBContext;
 using Gorinich.Data.Enums;
 using Gorinich.Data.Models;
 using Gorinich.Middleware.Exceptions;
@@ -9,7 +8,7 @@ namespace Gorinich.Services.ProjectReviewService
 {
     public class ProjectReviewService : IProjectReviewService
     {
-        private AppDBContext _appDBContext;
+        private readonly AppDBContext _appDBContext;
 
         public ProjectReviewService(AppDBContext appDBContext)
         {
@@ -38,18 +37,28 @@ namespace Gorinich.Services.ProjectReviewService
 
             project.Status = decision;
 
-            var review = new ProjectReview
-            {
-                Id = Guid.NewGuid(),
-                UserId = userId,
-                ProjectId = projectId,
-                Desision = decision
-            };
+            var review = await _appDBContext.ProjectReviews
+                .FirstOrDefaultAsync(r => r.ProjectId == projectId && r.UserId == userId, ct);
 
-            _appDBContext.ProjectReviews.Add(review);
+            if (review != null)
+            {
+                review.Desision = decision;
+                review.UserId = userId;
+            }
+            else
+            {
+                review = new ProjectReview
+                {
+                    Id = Guid.NewGuid(),
+                    UserId = userId,
+                    ProjectId = projectId,
+                    Desision = decision
+                };
+
+                await _appDBContext.ProjectReviews.AddAsync(review, ct);
+            }
 
             await _appDBContext.SaveChangesAsync(ct);
         }
-
     }
 }
