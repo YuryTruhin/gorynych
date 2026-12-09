@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|c:\\users\\user\\documents\\github\\gorynych\\gorinich\\services\\commitservice\\commitservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|solutionrelative:services\\commitservice\\commitservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|c:\\users\\user\\documents\\github\\gorynych\\gorinich\\services\\ticketservice\\ticketservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|solutionrelative:services\\ticketservice\\ticketservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -17,10 +21,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|c:\\users\\user\\documents\\github\\gorynych\\gorinich\\controllers\\commitcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|solutionrelative:controllers\\commitcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|c:\\users\\user\\documents\\github\\gorynych\\gorinich\\services\\commitservice\\commitservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|solutionrelative:services\\commitservice\\commitservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{554118C6-5827-448F-A60F-0444BB1ED18A}|Gorinich.csproj|c:\\users\\user\\documents\\github\\gorynych\\gorinich\\data\\models\\commit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -322,7 +322,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 13,
+          "SelectedChildIndex": 9,
           "Children": [
             {
               "$type": "Bookmark",
@@ -350,7 +350,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "TicketController.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Controllers\\TicketController.cs",
               "RelativeDocumentMoniker": "Controllers\\TicketController.cs",
@@ -358,8 +358,7 @@
               "RelativeToolTip": "Controllers\\TicketController.cs",
               "ViewState": "AgIAAA4AAAAAAAAAAAAAwBsAAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T13:28:07.3Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-03T13:28:07.3Z"
             },
             {
               "$type": "Document",
@@ -371,8 +370,7 @@
               "RelativeToolTip": "Data\\AppDBContext\\AppDbContext.cs",
               "ViewState": "AgIAAJkAAAAAAAAAAAAAAMsAAAA3AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-18T10:29:51.324Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-18T10:29:51.324Z"
             },
             {
               "$type": "Document",
@@ -384,18 +382,17 @@
               "RelativeToolTip": "Data\\Models\\Attechment.cs",
               "ViewState": "AgIAAAUAAAAAAAAAAAAAwAoAAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-18T12:19:29.728Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-18T12:19:29.728Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 0,
               "Title": "CommitService.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\CommitService\\CommitService.cs",
               "RelativeDocumentMoniker": "Services\\CommitService\\CommitService.cs",
               "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\CommitService\\CommitService.cs",
               "RelativeToolTip": "Services\\CommitService\\CommitService.cs",
-              "ViewState": "AgIAAEsAAAAAAAAAAAAYwB0AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAADwAAAAAAAAAAAAYwEwAAAAyAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-03T14:17:02.514Z",
               "EditorCaption": ""
@@ -410,12 +407,11 @@
               "RelativeToolTip": "Data\\Models\\Commit.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-18T12:38:59.199Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-18T12:38:59.199Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "CommitController.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Controllers\\CommitController.cs",
               "RelativeDocumentMoniker": "Controllers\\CommitController.cs",
@@ -423,12 +419,11 @@
               "RelativeToolTip": "Controllers\\CommitController.cs",
               "ViewState": "AgIAAA4AAAAAAAAAAAAAwAoAAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T13:35:48.358Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-26T13:35:48.358Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "ITicketService.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\TicketService\\ITicketService.cs",
               "RelativeDocumentMoniker": "Services\\TicketService\\ITicketService.cs",
@@ -436,12 +431,11 @@
               "RelativeToolTip": "Services\\TicketService\\ITicketService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T13:42:59.277Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-03T13:42:59.277Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "TicketService.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\gorynych\\Gorinich\\Services\\TicketService\\TicketService.cs",
               "RelativeDocumentMoniker": "Services\\TicketService\\TicketService.cs",
@@ -462,8 +456,7 @@
               "RelativeToolTip": "Data\\Enums\\CodeStatus.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T09:09:27.876Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-09T09:09:27.876Z"
             },
             {
               "$type": "Document",
@@ -475,8 +468,7 @@
               "RelativeToolTip": "Controllers\\CodeController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAADYAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T09:49:15.689Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-09T09:49:15.689Z"
             },
             {
               "$type": "Document",
@@ -488,8 +480,7 @@
               "RelativeToolTip": "Controllers\\ProjectsController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAEgAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-22T09:11:18.336Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-22T09:11:18.336Z"
             },
             {
               "$type": "Document",
@@ -501,8 +492,7 @@
               "RelativeToolTip": "Controllers\\InviteController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T16:55:04.254Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-26T16:55:04.254Z"
             },
             {
               "$type": "Document",
@@ -514,8 +504,7 @@
               "RelativeToolTip": "Controllers\\AuthColntroller.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-18T10:24:59.585Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-18T10:24:59.585Z"
             },
             {
               "$type": "Document",
@@ -527,8 +516,7 @@
               "RelativeToolTip": "Program.cs",
               "ViewState": "AgIAADAAAAAAAAAAAAAAAD4AAAA4AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-18T10:21:49.686Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-18T10:21:49.686Z"
             },
             {
               "$type": "Document",
@@ -540,8 +528,7 @@
               "RelativeToolTip": "appsettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAABoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-11-18T10:22:09.206Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-18T10:22:09.206Z"
             },
             {
               "$type": "Document",
@@ -553,8 +540,7 @@
               "RelativeToolTip": "Services\\CodeService\\ICodeService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T09:03:34.039Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-09T09:03:34.039Z"
             },
             {
               "$type": "Document",
@@ -566,8 +552,7 @@
               "RelativeToolTip": "Services\\CodeService\\CodeService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAHYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T09:03:20.589Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-09T09:03:20.589Z"
             },
             {
               "$type": "Document",
@@ -579,8 +564,7 @@
               "RelativeToolTip": "Data\\Models\\User.cs",
               "ViewState": "AgIAAAMAAAAAAAAAAAAAAAwAAABEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-18T10:46:52.215Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-18T10:46:52.215Z"
             },
             {
               "$type": "Document",
@@ -592,8 +576,7 @@
               "RelativeToolTip": "Data\\Enums\\UserStatus.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T09:38:04.034Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-09T09:38:04.034Z"
             },
             {
               "$type": "Document",
@@ -605,8 +588,7 @@
               "RelativeToolTip": "Services\\UserService\\UserService.cs",
               "ViewState": "AgIAAHQAAAAAAAAAAAAmwIkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T14:47:22.251Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-26T14:47:22.251Z"
             },
             {
               "$type": "Document",
@@ -618,8 +600,7 @@
               "RelativeToolTip": "DTO\\ModelsDTO\\TesterCodeDTO.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T09:24:44.879Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-09T09:24:44.879Z"
             },
             {
               "$type": "Document",
@@ -631,8 +612,7 @@
               "RelativeToolTip": "Services\\ProjectReviewService\\ProjectReviewService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAABLAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T05:21:47.668Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-09T05:21:47.668Z"
             },
             {
               "$type": "Document",
@@ -644,8 +624,7 @@
               "RelativeToolTip": "Data\\Models\\TesterCode.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T09:09:14.099Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-09T09:09:14.099Z"
             },
             {
               "$type": "Document",
@@ -657,8 +636,7 @@
               "RelativeToolTip": "Services\\UserService\\IUserService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T14:47:13.396Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-26T14:47:13.396Z"
             },
             {
               "$type": "Document",
@@ -670,8 +648,7 @@
               "RelativeToolTip": "Data\\Models\\Ticket.cs",
               "ViewState": "AgIAAAYAAAAAAAAAAAAuwA4AAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-18T12:18:14.146Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-18T12:18:14.146Z"
             },
             {
               "$type": "Document",
@@ -683,8 +660,7 @@
               "RelativeToolTip": "Data\\Models\\TicketReview.cs",
               "ViewState": "AgIAAAUAAAAAAAAAAAAAwAoAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-18T12:54:23.961Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-18T12:54:23.961Z"
             },
             {
               "$type": "Document",
@@ -696,8 +672,7 @@
               "RelativeToolTip": "Services\\CommitService\\ICommitService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T14:17:09.211Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-03T14:17:09.211Z"
             },
             {
               "$type": "Document",
@@ -709,8 +684,7 @@
               "RelativeToolTip": "Data\\Enums\\CommitStatus.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T09:58:23.141Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-03T09:58:23.141Z"
             },
             {
               "$type": "Document",

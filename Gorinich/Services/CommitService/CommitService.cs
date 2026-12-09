@@ -74,6 +74,7 @@ namespace Gorinich.Services.CommitService
             {
                 ticket.CommitId = commit.Id;
                 ticket.GitId = gitId;
+                ticket.status = TicketStatus.Chek;
             }
 
             project.LastCommit = gitId;
