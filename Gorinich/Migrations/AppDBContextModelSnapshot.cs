@@ -75,7 +75,6 @@ namespace Gorinich.Migrations
                         .HasColumnType("text");
 
                     b.Property<Guid?>("MemberId")
-                        .IsRequired()
                         .HasColumnType("uuid");
 
                     b.Property<Guid>("ProjectId")
@@ -427,8 +426,7 @@ namespace Gorinich.Migrations
                     b.HasOne("Gorinich.Data.Models.Member", "Member")
                         .WithMany()
                         .HasForeignKey("MemberId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Gorinich.Data.Models.Project", "Project")
                         .WithMany("Commits")

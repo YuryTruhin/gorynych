@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Gorinich")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+af1aa6d33f86b75478371ec4a15d5cd089cbecac")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+df0d89963379151b8f980ca139884520441b16db")]
 [assembly: System.Reflection.AssemblyProductAttribute("Gorinich")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Gorinich")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

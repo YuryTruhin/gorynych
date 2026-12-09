@@ -113,8 +113,8 @@ namespace Gorinich.Data.AppDBContext
                 e.HasOne(c => c.Member)
                  .WithMany()
                  .HasForeignKey(c => c.MemberId)
-                 .IsRequired()
-                 .OnDelete(DeleteBehavior.Restrict);
+                 .IsRequired(false)
+                 .OnDelete(DeleteBehavior.SetNull);
             });
 
             modelBuilder.Entity<Ticket>(e =>

@@ -78,7 +78,55 @@ namespace Gorinich.Services.ProjectService
             };
         }
 
-        
+        public async Task DeleteProjeect(Guid currentUserId, Guid projectId, CancellationToken ct = default)
+        {
+            var member = await _context.Members
+                .AsNoTracking()
+                .Where(m => m.ProjectId == projectId && m.UserId == currentUserId)
+                .Select(m => new { m.Id, m.Role })
+                .FirstOrDefaultAsync(ct);
+
+            if (member == null)
+                throw new NotFoundException("Проект не найден");
+
+            await using var transaction = await _context.Database.BeginTransactionAsync(ct);
+
+            if (member.Role == MemberRole.Capitan)
+            {
+                var storageKeys = await _context.Attechments
+                    .Where(a => a.Ticket.ProjectId == projectId)
+                    .Select(a => a.StorageKey)
+                    .ToListAsync(ct);
+
+                await _context.TicketReviews.Where(r => r.Ticket.ProjectId == projectId).ExecuteDeleteAsync(ct);
+                await _context.Attechments.Where(a => a.Ticket.ProjectId == projectId).ExecuteDeleteAsync(ct);
+                await _context.Tickets.Where(t => t.ProjectId == projectId).ExecuteDeleteAsync(ct);
+                await _context.Commits.Where(c => c.ProjectId == projectId).ExecuteDeleteAsync(ct);
+                await _context.Invites.Where(i => i.Member.ProjectId == projectId).ExecuteDeleteAsync(ct);
+                await _context.ProjectReviews.Where(r => r.ProjectId == projectId).ExecuteDeleteAsync(ct);
+                await _context.Members.Where(m => m.ProjectId == projectId).ExecuteDeleteAsync(ct);
+                await _context.Projects.Where(p => p.Id == projectId).ExecuteDeleteAsync(ct);
+
+                await transaction.CommitAsync(ct);
+
+            }
+            else
+            {
+                await _context.Tickets
+                    .Where(t => t.MemberId == member.Id)
+                    .ExecuteUpdateAsync(s => s.SetProperty(t => t.MemberId, (Guid?)null), ct);
+
+                await _context.Commits
+                    .Where(c => c.MemberId == member.Id)
+                    .ExecuteUpdateAsync(s => s.SetProperty(c => c.MemberId, (Guid?)null), ct);
+
+                await _context.Invites.Where(i => i.MemberId == member.Id).ExecuteDeleteAsync(ct);
+
+                await _context.Members.Where(m => m.Id == member.Id).ExecuteDeleteAsync(ct);
+
+                await transaction.CommitAsync(ct);
+            }
+        }
 
         public async Task<ProjectDTODatails> GetProjectDetail(Guid currentUserId, Guid useriId, Guid projectId, CancellationToken ct = default)
         {

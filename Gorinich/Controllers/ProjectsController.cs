@@ -61,6 +61,16 @@ namespace Gorinich.Controllers
             return Ok(result);
         }
 
+        [HttpDelete("{projectId:guid}")]
+        public async Task<IActionResult> DeleteProject([FromRoute] Guid projectId, CancellationToken ct)
+        {
+            var currentUserId = GetCurrentUserId();
+
+            await _projectService.DeleteProjeect(currentUserId, projectId, ct);
+
+            return NoContent();
+        }
+
         private Guid GetCurrentUserId()
         {
             var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);

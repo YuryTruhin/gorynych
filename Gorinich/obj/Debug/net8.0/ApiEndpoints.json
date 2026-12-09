@@ -464,6 +464,22 @@
   },
   {
     "ContainingType": "Gorinich.Controllers.TicketController",
+    "Method": "PassTicket",
+    "RelativePath": "api/Ticket/{ticketId}/pass",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ticketId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.TicketController",
     "Method": "RejectTicket",
     "RelativePath": "api/Ticket/{ticketId}/reject",
     "HttpMethod": "POST",
