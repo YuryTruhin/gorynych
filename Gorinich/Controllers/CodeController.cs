@@ -1,4 +1,5 @@
 ﻿using Gorinich.DTO.ModelsDTO;
+using Gorinich.DTO.Request;
 using Gorinich.Middleware.Exceptions;
 using Gorinich.Services.CodeService;
 using Microsoft.AspNetCore.Authorization;
@@ -45,12 +46,11 @@ namespace Gorinich.Controllers
             return NoContent();
         }
 
-        [HttpPost("{codeId:guid}/use")]
-        [Authorize(Roles = "ADMIN")]
-        public async Task<IActionResult> UseCode([FromRoute] Guid codeId, CancellationToken ct)
+        [HttpPost("use")]
+        public async Task<IActionResult> UseCode([FromBody]CodeRequest code, CancellationToken ct)
         {
             var currentUserId = GetCurrentUserId();
-            await _codeService.UseCode(currentUserId, codeId, ct);
+            await _codeService.UseCode(currentUserId, code, ct);
 
             return Ok();
         }

@@ -30,6 +30,7 @@ namespace Gorinich.Data.AppDBContext
                 e.Property(u => u.Login).IsRequired();
                 e.Property(u => u.Email).IsRequired();
                 e.Property(u => u.Role).HasConversion<string>();
+                e.Property(u => u.Role).HasConversion<string>();
 
                 e.Property("PasswordHash").IsRequired();
 

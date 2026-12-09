@@ -80,14 +80,14 @@
   {
     "ContainingType": "Gorinich.Controllers.CodeController",
     "Method": "UseCode",
-    "RelativePath": "api/Code/{codeId}/use",
+    "RelativePath": "api/Code/use",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "codeId",
-        "Type": "System.Guid",
+        "Name": "code",
+        "Type": "Gorinich.DTO.Request.CodeRequest",
         "IsRequired": true
       }
     ],

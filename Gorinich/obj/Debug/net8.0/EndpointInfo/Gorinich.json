@@ -138,22 +138,30 @@
         }
       }
     },
-    "/api/Code/{codeId}/use": {
+    "/api/Code/use": {
       "post": {
         "tags": [
           "Code"
         ],
-        "parameters": [
-          {
-            "name": "codeId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeRequest"
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "OK"
@@ -1023,6 +1031,16 @@
             "nullable": true
           },
           "login": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CodeRequest": {
+        "type": "object",
+        "properties": {
+          "code": {
             "type": "string",
             "nullable": true
           }

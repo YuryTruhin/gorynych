@@ -3,6 +3,7 @@ using Gorinich.Data.AppDBContext;
 using Gorinich.Data.Enums;
 using Gorinich.Data.Models;
 using Gorinich.DTO.ModelsDTO;
+using Gorinich.DTO.Request;
 using Gorinich.Middleware.Exceptions;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Cryptography;
@@ -85,33 +86,33 @@ namespace Gorinich.Services.CodeService
             await _context.SaveChangesAsync(ct);
         }
 
-        public async Task UseCode(Guid userId, Guid codeId, CancellationToken ct = default)
+        public async Task UseCode(Guid userId, CodeRequest codeRequest, CancellationToken ct = default)
         {
             var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == userId, ct);
             if (user == null)
             {
-                throw new KeyNotFoundException($"Пользователь с Id {userId} не найден");
+                throw new NotFoundException($"Пользователь с Id {userId} не найден");
             }
 
             if (user.Role == UserRole.TESTER)
             {
-                throw new InvalidOperationException("Пользователь уже имеет роль тестировщика");
+                throw new BadRequestException("Пользователь уже имеет роль тестировщика");
             }
 
             if (user.Status == UserStatus.WaitTesterAllow)
             {
-                throw new InvalidOperationException("Пользователь уже отправил заявку и ожидает подтверждения");
+                throw new BadRequestException("Пользователь уже отправил заявку и ожидает подтверждения");
             }
 
-            var code = await _context.TesterCodes.FirstOrDefaultAsync(c => c.Id == codeId, ct);
+            var code = await _context.TesterCodes.FirstOrDefaultAsync(c => c.Code == codeRequest.Code, ct);
             if (code == null)
             {
-                throw new KeyNotFoundException($"Код с Id {codeId} не найден");
+                throw new NotFoundException($"Код с Id {codeRequest.Code} не найден");
             }
 
             if (code.Status == CodeStatus.USED)
             {
-                throw new InvalidOperationException("Данный код уже был использован");
+                throw new BadRequestException("Данный код уже был использован");
             }
 
             user.Status = UserStatus.WaitTesterAllow;
@@ -119,5 +120,6 @@ namespace Gorinich.Services.CodeService
 
             await _context.SaveChangesAsync(ct);
         }
+
     }
 }
