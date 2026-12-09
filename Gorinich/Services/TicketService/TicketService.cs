@@ -5,20 +5,40 @@ using Gorinich.Data.Models;
 using Gorinich.DTO.ModelsDTO;
 using Gorinich.DTO.Request;
 using Gorinich.Middleware.Exceptions;
+using Gorinich.Services.FileStorage;
 using Gorinich.Services.TicketReviewService;
+using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gorinich.Services.TicketService
 {
     public class TicketService : ITicketService
     {
+        private const int MaxFiles = 5;
+        private const long MaxFileSizeBytes = 10 * 1024 * 1024;
+
+        private static readonly HashSet<string> ImageExtensions = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ".png", ".jpg", ".jpeg", ".gif", ".webp"
+        };
+
+        private static readonly HashSet<string> AllowedExtensions = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ".png", ".jpg", ".jpeg", ".gif", ".webp",
+            ".pdf", ".txt", ".log", ".json", ".zip"
+        };
+
+        private static readonly FileExtensionContentTypeProvider ContentTypeProvider = new();
+
         private AppDBContext _context;
         private ITicketReviewService _ticketReviewService;
+        private IFileStorage _storage;
 
-        public TicketService(AppDBContext context, ITicketReviewService ticketReviewService)
+        public TicketService(AppDBContext context, ITicketReviewService ticketReviewService, IFileStorage storage)
         {
             _context = context;
             _ticketReviewService = ticketReviewService;
+            _storage = storage;
         }
 
         public async Task<Guid> CreateTicket(Guid currentUserId, Guid projectId, Guid commitId, TicketRequest ticketData, CancellationToken ct)
@@ -46,6 +66,9 @@ namespace Gorinich.Services.TicketService
             if (string.IsNullOrEmpty(ticketData.Justification))
                 ticketData.Justification = "";
 
+            var files = ticketData.Files ?? new List<IFormFile>();
+            ValidateFiles(files);
+
             var ticket = new Ticket
             {
                 id = Guid.NewGuid(),
@@ -62,8 +85,38 @@ namespace Gorinich.Services.TicketService
                 CreatorName = creator.Name
             };
 
-            _context.Tickets.Add(ticket);
-            await _context.SaveChangesAsync(ct);
+            var savedKeys = new List<string>();
+
+            try
+            {
+                foreach (var file in files)
+                {
+                    var key = await _storage.SaveAsync(file, ct);
+                    savedKeys.Add(key);
+
+                    var extension = Path.GetExtension(file.FileName);
+
+                    ticket.Attachments.Add(new Attechment
+                    {
+                        Id = Guid.NewGuid(),
+                        Name = Path.GetFileName(file.FileName),
+                        Type = ImageExtensions.Contains(extension) ? ContentType.Photo : ContentType.Text,
+                        StorageKey = key,
+                        SizeByte = (int)file.Length,
+                        TicketId = ticket.id
+                    });
+                }
+
+                _context.Tickets.Add(ticket);
+                await _context.SaveChangesAsync(ct);
+            }
+            catch
+            {
+                foreach (var key in savedKeys)
+                    _storage.Delete(key);
+
+                throw;
+            }
 
             return ticket.id;
         }
@@ -76,16 +129,7 @@ namespace Gorinich.Services.TicketService
             if (!projectExists)
                 throw new NotFoundException("Проект не найден");
 
-            var hasAccess = await _context.Users
-                .Where(u => u.Id == currentUserId)
-                .AnyAsync(u =>
-                    u.Role == UserRole.ADMIN ||
-                    u.Role == UserRole.TESTER ||
-                    _context.Members.Any(m => m.UserId == u.Id && m.ProjectId == projectId),
-                    ct);
-
-            if (!hasAccess)
-                throw new UnauthorizedException("У вас нет доступа к этому проекту");
+            await EnsureProjectAccess(currentUserId, projectId, ct);
 
             var tickets = await _context.Tickets
                 .Where(t => t.ProjectId == projectId)
@@ -101,7 +145,13 @@ namespace Gorinich.Services.TicketService
                     Priority = t.Priopity,
                     Status = t.status.ToString(),
                     Attachments = t.Attachments
-                        .Select(a => new AttachedDTO())
+                        .Select(a => new AttachedDTO
+                        {
+                            Id = a.Id.ToString(),
+                            Name = a.Name,
+                            Type = a.Type.ToString(),
+                            SizeByte = a.SizeByte
+                        })
                         .ToList()
                 })
                 .ToListAsync(ct);
@@ -109,9 +159,44 @@ namespace Gorinich.Services.TicketService
             return tickets;
         }
 
+        public async Task<(Stream Stream, string FileName, string ContentType)> GetAttachment(Guid currentUserId, Guid attachmentId, CancellationToken ct)
+        {
+            var attachment = await _context.Attechments
+                .Where(a => a.Id == attachmentId)
+                .Select(a => new
+                {
+                    a.Name,
+                    a.StorageKey,
+                    ProjectId = a.Ticket.ProjectId
+                })
+                .FirstOrDefaultAsync(ct);
+
+            if (attachment == null)
+                throw new NotFoundException("Вложение не найдено");
+
+            await EnsureProjectAccess(currentUserId, attachment.ProjectId, ct);
+
+            if (!ContentTypeProvider.TryGetContentType(attachment.Name, out var contentType))
+                contentType = "application/octet-stream";
+
+            Stream stream;
+            try
+            {
+                stream = _storage.OpenRead(attachment.StorageKey);
+            }
+            catch (FileNotFoundException)
+            {
+                throw new NotFoundException("Файл вложения не найден в хранилище");
+            }
+
+            return (stream, attachment.Name, contentType);
+        }
+
         public async Task DeleteTicket(Guid currentUserId, Guid ticketId, CancellationToken ct)
         {
-            var ticket = await _context.Tickets.FirstOrDefaultAsync(t => t.id == ticketId, ct);
+            var ticket = await _context.Tickets
+                .Include(t => t.Attachments)
+                .FirstOrDefaultAsync(t => t.id == ticketId, ct);
 
             if (ticket == null)
                 throw new NotFoundException("Тикет не найден");
@@ -122,8 +207,13 @@ namespace Gorinich.Services.TicketService
             if (!canDelete)
                 throw new UnauthorizedException("Только тестировщик или админ может удалять тикеты");
 
-            _context.Tickets.Remove(ticket);
+            var keys = ticket.Attachments.Select(a => a.StorageKey).ToList();
+
+            _context.Tickets.Remove(ticket); 
             await _context.SaveChangesAsync(ct);
+
+            foreach (var key in keys)
+                _storage.Delete(key);
         }
 
         public async Task AcceptTicket(Guid currentUserId, Guid ticketId, string comment, CancellationToken ct)
@@ -217,6 +307,40 @@ namespace Gorinich.Services.TicketService
                 throw new UnauthorizedException(errorMessage);
 
             return user;
+        }
+
+        private async Task EnsureProjectAccess(Guid userId, Guid projectId, CancellationToken ct)
+        {
+            var hasAccess = await _context.Users
+                .Where(u => u.Id == userId)
+                .AnyAsync(u =>
+                    u.Role == UserRole.ADMIN ||
+                    u.Role == UserRole.TESTER ||
+                    _context.Members.Any(m => m.UserId == u.Id && m.ProjectId == projectId),
+                    ct);
+
+            if (!hasAccess)
+                throw new UnauthorizedException("У вас нет доступа к этому проекту");
+        }
+
+        private static void ValidateFiles(List<IFormFile> files)
+        {
+            if (files.Count > MaxFiles)
+                throw new ExternalServiceException($"Можно прикрепить не более {MaxFiles} файлов");
+
+            foreach (var file in files)
+            {
+                if (file.Length == 0)
+                    throw new ExternalServiceException($"Файл «{file.FileName}» пустой");
+
+                if (file.Length > MaxFileSizeBytes)
+                    throw new ExternalServiceException($"Файл «{file.FileName}» больше {MaxFileSizeBytes / 1024 / 1024} МБ");
+
+                var extension = Path.GetExtension(file.FileName);
+
+                if (string.IsNullOrEmpty(extension) || !AllowedExtensions.Contains(extension))
+                    throw new ExternalServiceException($"Тип файла «{file.FileName}» не поддерживается");
+            }
         }
     }
 }

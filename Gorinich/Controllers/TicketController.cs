@@ -21,13 +21,22 @@ namespace Gorinich.Controllers
 
         [Authorize(Roles = "TESTER,ADMIN")]
         [HttpPost]
-        public async Task<IActionResult> CreateTicket([FromQuery] Guid projectId, [FromQuery] Guid commitId, [FromBody] TicketRequest request, CancellationToken ct)
+        [Consumes("multipart/form-data")]
+        [RequestSizeLimit(50 * 1024 * 1024)]
+        public async Task<IActionResult> CreateTicket([FromQuery] Guid projectId, [FromQuery] Guid commitId, [FromForm] TicketRequest request, CancellationToken ct)
         {
             var userId = GetCurrentUserId();
 
             var result = await _ticketService.CreateTicket(userId, projectId, commitId, request, ct);
 
             return Ok(result);
+        }
+
+        [HttpGet("attachment/{attachmentId:guid}")]
+        public async Task<IActionResult> DownloadAttachment([FromRoute] Guid attachmentId, CancellationToken ct)
+        {
+            var (stream, name, contentType) = await _ticketService.GetAttachment(GetCurrentUserId(), attachmentId, ct);
+            return File(stream, contentType, name);
         }
 
         [HttpGet("{projectId:guid}")]
