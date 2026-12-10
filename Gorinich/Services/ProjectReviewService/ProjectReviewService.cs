@@ -60,5 +60,7 @@ namespace Gorinich.Services.ProjectReviewService
 
             await _appDBContext.SaveChangesAsync(ct);
         }
+
+        
     }
 }

@@ -128,6 +128,33 @@ namespace Gorinich.Services.ProjectService
             }
         }
 
+        public async Task DeleteUserFromProject(Guid currentUser, Guid userId, Guid projectId, CancellationToken ct = default)
+        {
+            var isCaptain = await _context.Members.AnyAsync(
+                m => m.ProjectId == projectId
+                  && m.UserId == currentUser
+                  && m.Role == MemberRole.Capitan, ct);
+
+            if (!isCaptain)
+                throw new BadRequestException("Удалять участников может только капитан проекта");
+
+            if (currentUser == userId)
+                throw new BadRequestException("Капитан не может удалить сам себя");
+
+            var member = await _context.Members.FirstOrDefaultAsync(
+                m => m.ProjectId == projectId && m.UserId == userId, ct)
+                ?? throw new NotFoundException("Пользователь не является участником этого проекта");
+
+            var invites = await _context.Invites
+                .Where(i => i.MemberId == member.Id)
+                .ToListAsync(ct);
+
+            _context.Invites.RemoveRange(invites);
+            _context.Members.Remove(member);
+
+            await _context.SaveChangesAsync(ct);
+        }
+
         public async Task<ProjectDTODatails> GetProjectDetail(Guid currentUserId, Guid useriId, Guid projectId, CancellationToken ct = default)
         {
             var isMember = await _context.Members

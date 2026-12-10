@@ -10,7 +10,7 @@ namespace Gorinich.Services.ProjectService
         public Task<ProjectDTODatails> GetProjectDetail(Guid currentUserId, Guid useriId, Guid projectId, CancellationToken ct = default);
         public Task<ProjectDTO> CreateProjectAsync(Guid currentUserId, CreateProjectRequest projectRequest,  CancellationToken ct = default);
         public Task DeleteProjeect(Guid currentUserId, Guid projectId, CancellationToken ct = default);
+        public Task DeleteUserFromProject(Guid currentUser, Guid userId, Guid projectId, CancellationToken ct = default);
 
-   
     }
 }

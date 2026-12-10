@@ -344,6 +344,37 @@
   },
   {
     "ContainingType": "Gorinich.Controllers.ProjectsController",
+    "Method": "DeleteMemberFromProject",
+    "RelativePath": "api/Projects/user/{userid}/project/{projectid}/deleteFromProject",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userid",
+        "Type": "System.Guid",
+        "IsRequired": false
+      },
+      {
+        "Name": "projectid",
+        "Type": "System.Guid",
+        "IsRequired": false
+      },
+      {
+        "Name": "userid",
+        "Type": "",
+        "IsRequired": true
+      },
+      {
+        "Name": "projectid",
+        "Type": "",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gorinich.Controllers.ProjectsController",
     "Method": "GetUserProject",
     "RelativePath": "api/Projects/users/{targetUserId}",
     "HttpMethod": "GET",

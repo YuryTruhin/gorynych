@@ -83,6 +83,8 @@ namespace Gorinich.Controllers
             return NoContent();
         }
 
+        
+
         private bool CanManage(Guid id)
         {
             if (User.IsInRole(nameof(UserRole.ADMIN)))
