@@ -67,6 +67,22 @@ namespace Gorinich.Controllers
             return Ok(users);
         }
 
+        [Authorize(Roles = "ADMIN")]
+        [HttpGet("wainting/{userid:guid}/aprove")]
+        public async Task<IActionResult> AproveWaitingUser([FromQuery] Guid userid, CancellationToken ct = default)
+        {
+            await _userService.AproveUserApplication(userid, ct);
+            return NoContent();
+        }
+
+        [Authorize(Roles = "ADMIN")]
+        [HttpGet("wainting{userid:guid}/cancel")]
+        public async Task<IActionResult> CancelWaitingUser([FromQuery] Guid userid, CancellationToken ct = default)
+        {
+            await _userService.CanceUserApplication(userid, ct);
+            return NoContent();
+        }
+
         private bool CanManage(Guid id)
         {
             if (User.IsInRole(nameof(UserRole.ADMIN)))

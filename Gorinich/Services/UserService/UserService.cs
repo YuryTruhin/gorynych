@@ -147,5 +147,35 @@ namespace Gorinich.Services.UserService
                 })
                 .ToListAsync(ct);
         }
+
+        public async Task AproveUserApplication(Guid userid, CancellationToken ct = default)
+        {
+            var user = await GetUserWithApplication(userid, ct);
+
+            user.Role = UserRole.TESTER;
+            user.Status = UserStatus.Nothing;
+
+            await _context.SaveChangesAsync(ct);
+        }
+
+        public async Task CanceUserApplication(Guid userid, CancellationToken ct = default)
+        {
+            var user = await GetUserWithApplication(userid, ct);
+
+            user.Status = UserStatus.WaitTesterAllow;
+
+            await _context.SaveChangesAsync(ct);
+        }
+
+        private async Task<User> GetUserWithApplication(Guid userid, CancellationToken ct)
+        {
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == userid, ct)
+                ?? throw new KeyNotFoundException("Пользователь не найден");
+
+            if (user.Status != UserStatus.WaitTesterAllow)
+                throw new InvalidOperationException("У пользователя нет активной заявки");
+
+            return user;
+        }
     }
 }
