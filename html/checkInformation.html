@@ -15,8 +15,8 @@
         </a>
 
         <div class="header-right">
-            <a href="profile.html" id="profile-btn">МК</a>
-            <a href="notifications.html" id="notify-btn">
+            <a href="profile.html" id="profile-btn" aria-label="Мой профиль">МК</a>
+            <a href="notifications.html" id="notify-btn" aria-label="Уведомления">
                 <i class="ri-notification-3-line"></i>
             </a>
             <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
@@ -35,76 +35,39 @@
         </div>
 
         <div class="right-panel" id="rightPanel">
-            <form action="check.html">
-                <button class="back-btn">
-                    <i class="ri-arrow-left-line"></i> НАЗАД
-                </button>
-            </form>
+            <a class="back-btn" href="check.html">
+                <i class="ri-arrow-left-line"></i> НАЗАД
+            </a>
 
             <h2 class="page-title">ПРОВЕРКА</h2>
+            <input type="hidden" id="project-review-status" value="">
 
             <div class="field-block">
                 <label for="check-project-link">ССЫЛКА НА ПРОЕКТ</label>
-                <input type="url" class="input" id="check-project-link" value="https://gitlab.com/project">
+                <input type="url" class="input" id="check-project-link" readonly>
             </div>
 
             <div class="field-block">
                 <label for="check-commit-id">ID КОММИТА</label>
-                <input type="text" class="input" id="check-commit-id" value="2432443">
+                <input type="text" class="input" id="check-commit-id" readonly>
             </div>
 
             <h2 class="section-title">БАГ-ТИКЕТЫ</h2>
 
-            <div class="items-list" id="check-container">
-                <div class="item-row">
-                    <div class="row-left">
-                        <span class="num-circle">1</span>
-                        <span class="item-name">ID</span>
-                    </div>
-                    <div class="row-right">
-                        <form action="ticketInformation.html">
-                            <button class="more-btn">ПОДРОБНЕЕ</button>
-                        </form>
-                        <button class="delete-btn">УДАЛИТЬ</button>
-                    </div>
-                </div>
+            <button type="button" class="btn" id="create-ticket-from-commit-btn" hidden>
+                СОЗДАТЬ БАГ-ТИКЕТ
+            </button>
 
-                <div class="item-row">
-                    <div class="row-left">
-                        <span class="num-circle">2</span>
-                        <span class="item-name">3217684192</span>
-                    </div>
-                    <div class="row-right">
-                        <form action="ticketInformation.html">
-                            <button class="more-btn">ПОДРОБНЕЕ</button>
-                        </form>
-                        <button class="delete-btn">УДАЛИТЬ</button>
-                    </div>
-                </div>
-
-                <div class="item-row">
-                    <div class="row-left">
-                        <span class="num-circle">3</span>
-                        <span class="item-name">4123412443</span>
-                    </div>
-                    <div class="row-right">
-                        <form action="ticketInformation.html">
-                            <button class="more-btn">ПОДРОБНЕЕ</button>
-                        </form>
-                        <button class="delete-btn">УДАЛИТЬ</button>
-                    </div>
-                </div>
+            <div class="items-list" id="check-container" aria-live="polite">
+                Загрузка коммита…
             </div>
 
-            <button class="add-outline-btn">+ ДОБАВИТЬ</button>
-
-            <div class="button-row">
-                <button class="btn">ОТПРАВИТЬ</button>
-                <button class="accept-btn">ПРИНЯТЬ</button>
-            </div>
         </div>
     </div>
 
+    <script src="/scripts/api.js" defer></script>
     <script src="/scripts/auth.js" defer></script>
+    <script src="/scripts/status.js" defer></script>
+    <script src="/scripts/checkInformation.js" defer></script>
 </body>
 </html>

@@ -21,17 +21,22 @@ namespace Gorinich.Services.CommitService
         public async Task<Guid> CreateCommit(Guid CurrentUserId, Guid CurrentProjectId, SandCommitRequest commitData, CancellationToken ct)
         {
             var project = await _context.Projects
+                .Include(p => p.Commits)
                 .FirstOrDefaultAsync(p => p.Id == CurrentProjectId, ct);
 
             if (project == null)
                 throw new NotFoundException("Проект не найден");
 
-            var memberId = await _context.Members
+            var member = await _context.Members
                 .Where(m => m.UserId == CurrentUserId && m.ProjectId == CurrentProjectId)
-                .Select(m => (Guid?)m.Id)
+                .Select(m => new
+                {
+                    m.Id,
+                    UserName = m.User.Name
+                })
                 .FirstOrDefaultAsync(ct);
 
-            if (memberId == null)
+            if (member == null)
                 throw new UnauthorizedException("Вы не состоите в команде этого проекта");
 
             var gitId = commitData.CommitId.Trim();
@@ -47,7 +52,7 @@ namespace Gorinich.Services.CommitService
             if (tickets.Any(t => t.ProjectId != CurrentProjectId))
                 throw new BadRequestException("Тикет принадлежит другому проекту");
 
-            if (tickets.Any(t => t.MemberId != memberId))
+            if (tickets.Any(t => t.MemberId != member.Id))
                 throw new UnauthorizedException("Можно отправить коммит только по своим тикетам");
 
             var commit = new Commit
@@ -55,15 +60,22 @@ namespace Gorinich.Services.CommitService
                 Id = Guid.NewGuid(),
                 GitId = gitId,
                 Link = $"{project.Link.TrimEnd('/')}/commit/{gitId}",
+                CreatorName = member.UserName,
                 Status = CommitStatus.Pannding,
                 ProjectId = CurrentProjectId,
-                MemberId = memberId.Value
+                MemberId = member.Id,
+                Tickets = tickets,
             };
 
+            project.Commits.Add(commit);
             _context.Commits.Add(commit);
 
             foreach (var ticket in tickets)
+            {
                 ticket.CommitId = commit.Id;
+                ticket.GitId = gitId;
+                ticket.status = TicketStatus.Chek;
+            }
 
             project.LastCommit = gitId;
 
@@ -157,6 +169,8 @@ namespace Gorinich.Services.CommitService
                 .Select(c => new CommitDetailDTO
                 {
                     Id = c.Id,
+                    ProjectId = c.ProjectId,
+                    ProjectStatus = c.Project.Status.ToString(),
                     GitId = c.GitId,
                     Link = c.Link,
                     ProjectName = c.Project.Name,
@@ -171,7 +185,13 @@ namespace Gorinich.Services.CommitService
                             Priority = t.Priopity,
                             Status = t.status.ToString(),
                             Attachments = t.Attachments
-                                .Select(a => new AttachedDTO { })
+                                .Select(a => new AttachedDTO
+                                {
+                                    Id = a.Id.ToString(),
+                                    Name = a.Name,
+                                    Type = a.Type.ToString(),
+                                    SizeByte = a.SizeByte
+                                })
                                 .ToList()
                         })
                         .ToList()

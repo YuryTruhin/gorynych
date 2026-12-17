@@ -3,6 +3,7 @@
     public class TicketDetailDTO
     {
         public string Id { get; set; }
+        public string GitCommit { get; set; } = string.Empty;
         public DateTime DeadLine {  get; set; }
         public string? WorkerName {  get; set; }
         public string Description { get; set; }

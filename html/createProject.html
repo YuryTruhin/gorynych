@@ -15,14 +15,8 @@
         </a>
 
         <div class="header-right">
-            <div class="key-box">
-                <span>Ключ</span>
-                <input type="text" class="input" id="tester-key-input"
-                       placeholder="Ключ (пропустите, если вы не тестировщик)">
-            </div>
-
-            <a href="profile.html" id="profile-btn">МК</a>
-            <a href="notifications.html" id="notify-btn">
+            <a href="profile.html" id="profile-btn" aria-label="Мой профиль">МК</a>
+            <a href="notifications.html" id="notify-btn" aria-label="Уведомления">
                 <i class="ri-notification-3-line"></i>
             </a>
             <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
@@ -52,9 +46,15 @@
                 </div>
 
                 <div class="field-block">
-                    <label for="gitlab-link">ССЫЛКА НА GITHUB</label>
+                    <label for="gitlab-link">ССЫЛКА НА РЕПОЗИТОРИЙ GITHUB</label>
                     <input type="url" class="input" id="gitlab-link"
-                           placeholder="https://githab.com/team/project" required>
+                           placeholder="https://github.com/team/project" required>
+                </div>
+
+                <div class="field-block">
+                    <label for="project-initial-commit">ID ИСХОДНОГО КОММИТА GITHUB</label>
+                    <input type="text" class="input" id="project-initial-commit"
+                           placeholder="Хеш коммита, с которого тестируем проект" maxlength="100" required autocomplete="off">
                 </div>
 
                 <div class="field-block">
@@ -110,7 +110,7 @@
                                    placeholder="Имя или email" aria-label="Поиск пользователей">
                         </div>
 
-                        <div class="user-list" id="user-list"></div>
+                        <div class="user-list" id="user-list" aria-live="polite">Откройте список участников для загрузки пользователей.</div>
                     </div>
                 </div>
 
@@ -123,6 +123,7 @@
         </div>
     </div>
 
+    <script src="/scripts/api.js" defer></script>
     <script src="/scripts/auth.js" defer></script>
     <script src="/scripts/createProject.js" defer></script>
 </body>

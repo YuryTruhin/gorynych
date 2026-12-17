@@ -229,14 +229,14 @@ namespace Gorinich.Migrations
                 });
 
             migrationBuilder.InsertData(
-                table: "User",
+                table: "Users",
                 columns: new[] { "Id", "Login", "Email", "Role", "PasswordHash" },
                 values: new object[]
                 {
                     Guid.NewGuid(),
                     "admin",
                     "admin@example.com",
-                    "Admin",
+                    "ADMIN",
                     "21e74b0d5c2a48c6f0e9438cbaaf4437f1adc06a5274cf42814af22bfac4f203"
                 }
                 );
@@ -332,8 +332,7 @@ namespace Gorinich.Migrations
             migrationBuilder.DeleteData(
                 table: "Users",
                 keyColumn: "Login",
-                keyValue: "admin"
-            );
+                keyValue: "admin");
             migrationBuilder.DropTable(
                 name: "Attechments");
 

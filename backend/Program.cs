@@ -3,11 +3,15 @@ using Gorinich.Data;
 using Gorinich.Data.AppDBContext;
 using Gorinich.Middleware.Exceptions;
 using Gorinich.Services.AuthService;
+using Gorinich.Services.CodeService;
 using Gorinich.Services.CommitService;
+using Gorinich.Services.FileStorage;
 using Gorinich.Services.IviteService;
 using Gorinich.Services.JWTService;
 using Gorinich.Services.MemberService;
+using Gorinich.Services.ProjectReviewService;
 using Gorinich.Services.ProjectService;
+using Gorinich.Services.TicketReviewService;
 using Gorinich.Services.TicketService;
 using Gorinich.Services.UserService;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -16,10 +20,10 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using System;
-using System.Text;
-
 using Microsoft.Extensions.FileProviders;
+using System;
+using System.IO;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -57,6 +61,11 @@ builder.Services.AddScoped<IInviteService, InviteService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ICommitService, CommitService>();
 builder.Services.AddScoped<ITicketService, TicketService>();
+builder.Services.AddScoped<ITicketReviewService,  TicketReviewService>();
+builder.Services.AddScoped<IProjectReviewService, ProjectReviewService>();
+builder.Services.AddScoped<ICodeService, CodeService>();
+builder.Services.AddScoped<IFileStorage, LocalFileStorage>();
+
 
 builder.Services.AddControllers();
 
@@ -90,8 +99,6 @@ builder.Services.AddSwaggerGen(options =>
 
 var app = builder.Build();
 
-app.UseMiddleware<ExceptionMiddleware>();
-
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDBContext>();
@@ -108,24 +115,29 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-var frontendRoot = Path.GetFullPath(
-    Path.Combine(app.Environment.ContentRootPath, ".."));
+var projectRoot = Directory.GetParent(builder.Environment.ContentRootPath)?.FullName
+    ?? builder.Environment.ContentRootPath;
 
-foreach (var folder in new[] { "html", "CSS", "scripts" })
+app.UseStaticFiles(new StaticFileOptions
 {
-    app.UseStaticFiles(new StaticFileOptions
-    {
-        FileProvider = new PhysicalFileProvider(Path.Combine(frontendRoot, folder)),
-        RequestPath = $"/{folder}"
-    });
-}
+    FileProvider = new PhysicalFileProvider(Path.Combine(projectRoot, "html")),
+    RequestPath = "/html"
+});
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(Path.Combine(projectRoot, "scripts")),
+    RequestPath = "/scripts"
+});
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(Path.Combine(projectRoot, "CSS")),
+    RequestPath = "/CSS"
+});
 
 app.UseMiddleware<ExceptionMiddleware>();
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
-
-app.MapGet("/", () => Results.Redirect("/html/projects.html"));
 
 app.Run();

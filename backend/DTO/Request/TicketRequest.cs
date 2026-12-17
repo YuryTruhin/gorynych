@@ -6,5 +6,6 @@
         public string? Justification { get; set; }
         public int Priority { get; set; }
         public DateTime Deadline { get; set; }
+        public List<IFormFile>? Files { get; set; }
     }
 }

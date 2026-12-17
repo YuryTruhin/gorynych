@@ -9,124 +9,29 @@
 </head>
 <body>
     <header class="header">
-        <a href="projects.html" class="logo">
-            <span class="logo-title">/gorynych</span>
-            <span class="logo-sub">платформа тестирования</span>
-        </a>
-
+        <a href="projects.html" class="logo"><span class="logo-title">/gorynych</span><span class="logo-sub">платформа тестирования</span></a>
         <div class="header-right">
-            <a href="profile.html" id="profile-btn">МК</a>
-            <a href="notifications.html" id="notify-btn">
-                <i class="ri-notification-3-line"></i>
-            </a>
+            <a href="profile.html" id="profile-btn" aria-label="Мой профиль">МК</a>
+            <a href="notifications.html" id="notify-btn" aria-label="Уведомления"><i class="ri-notification-3-line"></i></a>
             <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
         </div>
     </header>
-
     <div class="content">
-        <div class="left-panel">
+        <nav class="left-panel" aria-label="Навигация">
             <h3>ВКЛАДКИ</h3>
-            <a href="projects.html" class="tab-btn" id="tab-projects">
-                <i class="ri-folder-line"></i> Проекты
-            </a>
-            <a href="check.html" class="tab-btn" id="tab-check">
-                <i class="ri-checkbox-circle-line"></i> Проверка
-            </a>
-            <a href="users.html" class="tab-btn active" id="tab-users">
-                <i class="ri-user-line"></i> Пользователи
-            </a>
-            <a href="testerRequests.html" class="tab-btn" id="tab-requests">
-                <i class="ri-file-list-2-line"></i> Заявки
-            </a>
-        </div>
-
-        <div class="right-panel" id="rightPanel">
+            <a href="projects.html" class="tab-btn"><i class="ri-folder-line"></i> Проекты</a>
+            <a href="check.html" class="tab-btn"><i class="ri-checkbox-circle-line"></i> Проверка</a>
+            <a href="users.html" class="tab-btn active" aria-current="page"><i class="ri-user-line"></i> Пользователи</a>
+            <a href="testerRequests.html" class="tab-btn"><i class="ri-file-list-2-line"></i> Заявки</a>
+            <a href="codes.html" class="tab-btn"><i class="ri-key-2-line"></i> Коды</a>
+        </nav>
+        <main class="right-panel">
             <h2 class="page-title">ПОЛЬЗОВАТЕЛИ</h2>
-
-            <div class="items-list" id="users-container">
-                <div class="item-row" data-id="1">
-                    <div class="row-left">
-                        <span class="num-circle">1</span>
-                        <span class="item-name">Иван Петров</span>
-                        <span class="user-email">ivan.petrov@mail.ru</span>
-                    </div>
-                    <div class="row-right">
-                        <select class="role-select">
-                            <option value="Executor" selected>Executor</option>
-                            <option value="Tester">Tester</option>
-                        </select>
-                        <button class="delete-btn">УДАЛИТЬ</button>
-                        <button class="more-btn">ПОДРОБНЕЕ</button>
-                    </div>
-                </div>
-
-                <div class="item-row" data-id="2">
-                    <div class="row-left">
-                        <span class="num-circle">2</span>
-                        <span class="item-name">Анна Соколова</span>
-                        <span class="user-email">a.sokolova@gmail.com</span>
-                    </div>
-                    <div class="row-right">
-                        <select class="role-select">
-                            <option value="Executor" selected>Executor</option>
-                            <option value="Tester">Tester</option>
-                        </select>
-                        <button class="delete-btn">УДАЛИТЬ</button>
-                        <button class="more-btn">ПОДРОБНЕЕ</button>
-                    </div>
-                </div>
-
-                <div class="item-row" data-id="3">
-                    <div class="row-left">
-                        <span class="num-circle">3</span>
-                        <span class="item-name">Михаил Кузнецов</span>
-                        <span class="user-email">m.kuznecov@yandex.ru</span>
-                    </div>
-                    <div class="row-right">
-                        <select class="role-select">
-                            <option value="Executor">Executor</option>
-                            <option value="Tester" selected>Tester</option>
-                        </select>
-                        <button class="delete-btn">УДАЛИТЬ</button>
-                        <button class="more-btn">ПОДРОБНЕЕ</button>
-                    </div>
-                </div>
-
-                <div class="item-row" data-id="4">
-                    <div class="row-left">
-                        <span class="num-circle">4</span>
-                        <span class="item-name">Екатерина Лебедева</span>
-                        <span class="user-email">e.lebedeva@mail.ru</span>
-                    </div>
-                    <div class="row-right">
-                        <select class="role-select">
-                            <option value="Executor" selected>Executor</option>
-                            <option value="Tester">Tester</option>
-                        </select>
-                        <button class="delete-btn">УДАЛИТЬ</button>
-                        <button class="more-btn">ПОДРОБНЕЕ</button>
-                    </div>
-                </div>
-
-                <div class="item-row" data-id="5">
-                    <div class="row-left">
-                        <span class="num-circle">5</span>
-                        <span class="item-name">Дмитрий Новиков</span>
-                        <span class="user-email">d.novikov@gmail.com</span>
-                    </div>
-                    <div class="row-right">
-                        <select class="role-select">
-                            <option value="Executor">Executor</option>
-                            <option value="Tester" selected>Tester</option>
-                        </select>
-                        <button class="delete-btn">УДАЛИТЬ</button>
-                        <button class="more-btn">ПОДРОБНЕЕ</button>
-                    </div>
-                </div>
-            </div>
-        </div>
+            <div class="items-list" id="users-container" aria-live="polite">Загрузка пользователей…</div>
+        </main>
     </div>
-
+    <script src="/scripts/api.js" defer></script>
     <script src="/scripts/auth.js" defer></script>
+    <script src="/scripts/users.js" defer></script>
 </body>
 </html>

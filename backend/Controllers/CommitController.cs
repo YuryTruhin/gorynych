@@ -2,11 +2,13 @@
 using Gorinich.DTO.Request;
 using Gorinich.Middleware.Exceptions;
 using Gorinich.Services.CommitService;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
 namespace Gorinich.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class CommitController : ControllerBase

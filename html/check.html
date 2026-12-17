@@ -15,8 +15,8 @@
         </a>
 
         <div class="header-right">
-            <a href="profile.html" id="profile-btn">МК</a>
-            <a href="notifications.html" id="notify-btn">
+            <a href="profile.html" id="profile-btn" aria-label="Мой профиль">МК</a>
+            <a href="notifications.html" id="notify-btn" aria-label="Уведомления">
                 <i class="ri-notification-3-line"></i>
             </a>
             <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
@@ -29,7 +29,7 @@
             <a href="projects.html" class="tab-btn" id="tab-projects">
                 <i class="ri-folder-line"></i> Проекты
             </a>
-            <a href="check.html" class="tab-btn active" id="tab-check">
+            <a href="check.html" class="tab-btn active" id="tab-check" aria-current="page">
                 <i class="ri-checkbox-circle-line"></i> Проверка
             </a>
         </div>
@@ -37,32 +37,15 @@
         <div class="right-panel" id="rightPanel">
             <h2 class="page-title">ПРОВЕРКА</h2>
 
-            <div class="items-list" id="check-container">
-                <div class="item-row" data-id="1">
-                    <div class="row-left">
-                        <span class="num-circle">1</span>
-                        <span class="item-name">НАЗВАНИЕ ПРОЕКТА</span>
-                        <span class="status-tag tag-yellow">3 баг-тикета</span>
-                    </div>
-                    <form class="row-right" action="checkInformation.html">
-                        <button class="more-btn">ПОДРОБНЕЕ</button>
-                    </form>
-                </div>
-
-                <div class="item-row" data-id="2">
-                    <div class="row-left">
-                        <span class="num-circle">2</span>
-                        <span class="item-name">НАЗВАНИЕ ПРОЕКТА</span>
-                        <span class="status-tag tag-yellow">6 баг-тикетов</span>
-                    </div>
-                    <form class="row-right" action="checkInformation.html">
-                        <button class="more-btn">ПОДРОБНЕЕ</button>
-                    </form>
-                </div>
+            <div class="items-list" id="check-container" aria-live="polite">
+                Загрузка коммитов…
             </div>
         </div>
     </div>
 
+    <script src="/scripts/api.js" defer></script>
     <script src="/scripts/auth.js" defer></script>
+    <script src="/scripts/status.js" defer></script>
+    <script src="/scripts/check.js" defer></script>
 </body>
 </html>

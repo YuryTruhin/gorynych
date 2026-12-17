@@ -1,0 +1,209 @@
+function validateTicketCommit(commit) {
+    if (typeof commit?.id !== 'string' || typeof commit.gitId !== 'string') {
+        throw new Error('Сервер вернул некорректные данные коммита.');
+    }
+    return commit;
+}
+
+async function createTicket() {
+    const token = sessionStorage.getItem('gorynych.jwt');
+    const params = new URLSearchParams(location.search);
+    const ticketId = params.get('id');
+    const projectId = params.get('projectId');
+    const commitId = params.get('commitId');
+    const button = document.querySelector('.submit-btn');
+    if (button) button.disabled = true;
+
+    if (!token) {
+        location.replace('/html/login.html');
+        return;
+    }
+
+    if (ticketId) {
+        if (!commitId) {
+            showTicketMessage('Не удалось определить коммит.', true);
+            return;
+        }
+        if (!projectId) {
+            showTicketMessage('Не удалось определить проект.', true);
+            return;
+        }
+        document.getElementById('ticket-project-field')?.setAttribute('hidden', '');
+        document.getElementById('ticket-commit-field')?.setAttribute('hidden', '');
+        await showExistingTicket(ticketId, projectId, commitId);
+        return;
+    }
+
+    let currentUser;
+    try { currentUser = JSON.parse(sessionStorage.getItem('gorynych.user') || 'null'); } catch { currentUser = null; }
+    const role = String(currentUser?.role || '').toUpperCase();
+    if (role !== 'TESTER' && role !== 'ADMIN') {
+        showTicketMessage('Создавать баг-тикеты может тестировщик или администратор.', true);
+        return;
+    }
+
+    if (!projectId || !commitId) {
+        showTicketMessage('Не удалось определить проект или коммит.', true);
+        return;
+    }
+
+    const backLink = document.getElementById('ticket-back-link');
+    if (backLink) backLink.href = `/html/projectInformation.html?id=${encodeURIComponent(projectId)}`;
+    const projectLinkInput = document.getElementById('ticket-project-link');
+    const commitIdInput = document.getElementById('ticket-commit-id');
+    const fileInput = document.getElementById('ticket-files');
+    const deadlineInput = document.getElementById('ticket-deadline');
+    if (deadlineInput) {
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        deadlineInput.min = tomorrow.toISOString().slice(0, 10);
+    }
+    try {
+        const commit = validateTicketCommit(await api.get(`/api/Commit/commits/${encodeURIComponent(commitId)}`, { cache: 'no-store' }));
+        if (projectLinkInput) projectLinkInput.value = commit.link || '';
+        if (commitIdInput) commitIdInput.value = commit.gitId || '';
+    } catch (error) {
+        showTicketMessage(error.message || 'Не удалось загрузить сведения проекта и коммита.', true);
+        return;
+    }
+
+    const attachFileButton = document.querySelector('.media-actions button[aria-label="Прикрепить файл"]');
+    attachFileButton?.addEventListener('click', () => fileInput?.click());
+    fileInput?.addEventListener('change', () => {
+        const preview = document.getElementById('ticket-media-preview');
+        if (!preview) return;
+        preview.replaceChildren();
+        Array.from(fileInput.files || []).forEach(file => {
+            const item = document.createElement('span');
+            item.className = 'ticket-file-name';
+            item.textContent = `${file.name} (${Math.ceil(file.size / 1024)} КБ)`;
+            preview.append(item);
+        });
+        if (fileInput.files.length) showTicketMessage(`Выбрано файлов: ${fileInput.files.length}.`);
+    });
+
+    if (!button) return;
+    button.disabled = false;
+    button.addEventListener('click', async function (event) {
+        event.preventDefault();
+
+        if (button.disabled) {
+            return;
+        }
+
+        const formData = new FormData();
+        const description = document.getElementById('ticket-description').value.trim();
+        const deadline = document.getElementById('ticket-deadline').value;
+        if (!description) {
+            showTicketMessage('Опишите найденный баг.', true);
+            return;
+        }
+        if (!deadline) {
+            showTicketMessage('Укажите дедлайн.', true);
+            return;
+        }
+        const selectedDeadline = new Date(`${deadline}T12:00:00`);
+        if (Number.isNaN(selectedDeadline.getTime()) || selectedDeadline <= new Date()) {
+            showTicketMessage('Дедлайн должен быть в будущем.', true);
+            return;
+        }
+        formData.append('Description', description);
+        formData.append('Justification', document.getElementById('ticket-reason').value.trim());
+        formData.append('Priority', document.getElementById('ticket-priority').value || '0');
+        formData.append('Deadline', `${deadline}T12:00:00Z`);
+
+        if (fileInput) {
+            Array.from(fileInput.files).forEach(file => formData.append('Files', file));
+        }
+
+        button.disabled = true;
+        showTicketMessage('Сохраняем тикет…');
+
+        let saved = false;
+        try {
+            const createdTicketId = await api.post(
+                `/api/Ticket?projectId=${encodeURIComponent(projectId)}&commitId=${encodeURIComponent(commitId)}`,
+                formData
+            );
+            saved = true;
+            if (typeof createdTicketId !== 'string' || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(createdTicketId)) {
+                throw new Error('Сервер не вернул корректный ID тикета. Проверьте список тикетов перед повторной отправкой.');
+            }
+
+            location.replace(
+                `/html/projectInformation.html?id=${encodeURIComponent(projectId)}`
+            );
+        } catch (error) {
+            showTicketMessage(error.message || 'Не удалось сохранить тикет.', true);
+            if (!saved) button.disabled = false;
+        }
+    });
+}
+
+async function showExistingTicket(ticketId, projectId, commitId) {
+    const submitButton = document.querySelector('.submit-btn');
+    const backLink = document.getElementById('ticket-back-link');
+    if (backLink) backLink.href = `/html/checkInformation.html?id=${encodeURIComponent(commitId)}&projectId=${encodeURIComponent(projectId)}`;
+    const ticketIdElement = document.querySelector('.form-card .page-title');
+    if (submitButton) submitButton.hidden = true;
+
+    try {
+        const commit = validateTicketCommit(await api.get(`/api/Commit/commits/${encodeURIComponent(commitId)}`, { cache: 'no-store' }));
+        const matchesTicket = item => typeof item?.id === 'string' && item.id.toLowerCase() === ticketId.toLowerCase();
+        const commitTicket = Array.isArray(commit.ticketDetails) && commit.ticketDetails.find(matchesTicket);
+        let ticket;
+        try {
+            const projectTickets = await api.get(`/api/Ticket/${encodeURIComponent(projectId)}`, { cache: 'no-store' });
+            if (!Array.isArray(projectTickets)) throw new Error('Сервер вернул некорректный список тикетов.');
+            ticket = projectTickets.find(matchesTicket) || commitTicket;
+        } catch (error) {
+            if (!commitTicket || error.status === 401 || error.status === 403) throw error;
+            ticket = commitTicket;
+        }
+
+        if (!ticket) throw new Error('Тикет не найден.');
+
+        if (ticketIdElement) ticketIdElement.textContent = `Тикет № ${ticket.id}`;
+        const commitIdInput = document.getElementById('ticket-commit-id');
+        const deadlineInput = document.getElementById('ticket-deadline');
+        const descriptionInput = document.getElementById('ticket-description');
+        const reasonInput = document.getElementById('ticket-reason');
+        const priorityInput = document.getElementById('ticket-priority');
+
+        if (commitIdInput) commitIdInput.value = commit.gitId || '';
+        const deadline = ticket.deadLine ? new Date(ticket.deadLine) : null;
+        if (deadlineInput) deadlineInput.value = deadline && !Number.isNaN(deadline.getTime()) ? deadline.toISOString().slice(0, 10) : '';
+        if (descriptionInput) descriptionInput.value = ticket.description || '';
+        if (reasonInput) reasonInput.value = ticket.reason || ticket.justification || '';
+        if (priorityInput) priorityInput.value = ticket.priority ?? '';
+
+        const projectLinkInput = document.getElementById('ticket-project-link');
+        if (projectLinkInput) projectLinkInput.value = commit.link || '';
+        [projectLinkInput, commitIdInput, deadlineInput, descriptionInput, reasonInput, priorityInput].forEach(input => {
+            if (input) input.readOnly = true;
+        });
+        document.querySelector('.media-actions')?.remove();
+        document.querySelector('.media-preview')?.remove();
+        document.getElementById('ticket-files')?.remove();
+        showTicketMessage(`Статус тикета: ${ticket.status || 'не указан'}`);
+    } catch (error) {
+        showTicketMessage(error.message || 'Не удалось загрузить тикет.', true);
+    }
+}
+
+function showTicketMessage(text, isError = false) {
+    let message = document.getElementById('ticket-message');
+
+    if (!message) {
+        message = document.createElement('p');
+        message.id = 'ticket-message';
+        message.className = 'form-message';
+        message.setAttribute('role', 'status');
+        document.querySelector('.form-card').append(message);
+    }
+
+    message.textContent = text;
+    message.classList.toggle('is-error', isError);
+}
+
+createTicket();

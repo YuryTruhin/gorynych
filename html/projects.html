@@ -15,14 +15,8 @@
         </a>
 
         <div class="header-right">
-            <div class="key-box">
-                <span>Ключ</span>
-                <input type="text" class="input" id="tester-key-input"
-                       placeholder="Ключ (пропустите, если вы не тестировщик)">
-            </div>
-
-            <a href="profile.html" id="profile-btn">МК</a>
-            <a href="notifications.html" id="notify-btn">
+            <a href="profile.html" id="profile-btn" aria-label="Мой профиль">МК</a>
+            <a href="notifications.html" id="notify-btn" aria-label="Уведомления">
                 <i class="ri-notification-3-line"></i>
             </a>
             <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
@@ -32,7 +26,7 @@
     <div class="content">
         <div class="left-panel">
             <h3>ВКЛАДКИ</h3>
-            <a href="projects.html" class="tab-btn active" id="tab-projects">
+            <a href="projects.html" class="tab-btn active" id="tab-projects" aria-current="page">
                 <i class="ri-folder-line"></i> Проекты
             </a>
         </div>
@@ -49,7 +43,9 @@
         </div>
     </div>
 
+    <script src="/scripts/api.js" defer></script>
     <script src="/scripts/auth.js" defer></script>
+    <script src="/scripts/status.js" defer></script>
     <script src="/scripts/project.js" defer></script>
 </body>
 </html>

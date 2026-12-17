@@ -18,6 +18,12 @@ namespace Gorinich.Migrations
                 nullable: false,
                 defaultValue: "");
 
+            migrationBuilder.Sql("UPDATE \"Users\" SET \"Name\" = \"Email\" WHERE \"Name\" = '';");
+
+            migrationBuilder.DropColumn(
+                name: "Login",
+                table: "Users");
+
             migrationBuilder.AlterColumn<Guid>(
                 name: "CommitId",
                 table: "Tickets",
@@ -71,6 +77,19 @@ namespace Gorinich.Migrations
             migrationBuilder.DropIndex(
                 name: "IX_Tickets_MemberId",
                 table: "Tickets");
+
+            migrationBuilder.AddColumn<string>(
+                name: "Login",
+                table: "Users",
+                type: "text",
+                nullable: false,
+                defaultValue: "");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Users_Login",
+                table: "Users",
+                column: "Login",
+                unique: true);
 
             migrationBuilder.DropColumn(
                 name: "Name",

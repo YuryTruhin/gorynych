@@ -9,6 +9,7 @@ namespace Gorinich.Data.AppDBContext
         public AppDBContext(DbContextOptions<AppDBContext> options) : base(options) { }
 
         public DbSet<User> Users => Set<User>();
+        public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
         public DbSet<Project> Projects => Set<Project>();
         public DbSet<Ticket> Tickets => Set<Ticket>();
         public DbSet<Attechment> Attechments => Set<Attechment>();
@@ -17,6 +18,7 @@ namespace Gorinich.Data.AppDBContext
         public DbSet<Member> Members => Set<Member>();
         public DbSet<ProjectReview> ProjectReviews => Set<ProjectReview>();
         public DbSet<TicketReview> TicketReviews => Set<TicketReview>();
+        public DbSet<TesterCode> TesterCodes => Set<TesterCode>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -24,16 +26,35 @@ namespace Gorinich.Data.AppDBContext
 
             modelBuilder.Entity<User>(e =>
             {
+                e.ToTable("Users");
                 e.HasKey(u => u.Id);
 
-                e.Property(u => u.Login).IsRequired();
                 e.Property(u => u.Email).IsRequired();
                 e.Property(u => u.Role).HasConversion<string>();
 
                 e.Property("PasswordHash").IsRequired();
 
-                e.HasIndex(u => u.Login).IsUnique();
                 e.HasIndex(u => u.Email).IsUnique();
+            });
+
+            modelBuilder.Entity<RefreshToken>(e =>
+            {
+                e.HasKey(r => r.Id);
+
+                e.Property(r => r.TokenHash).IsRequired().HasMaxLength(128);
+                e.Property(r => r.CreatedAt).IsRequired();
+                e.Property(r => r.ExpiresAt).IsRequired();
+                e.Property(r => r.ReplacedByTokenHash).HasMaxLength(128);
+
+                e.Ignore(r => r.IsActive);
+
+                e.HasIndex(r => r.TokenHash).IsUnique();
+                e.HasIndex(r => r.UserId);
+
+                e.HasOne(r => r.User)
+                 .WithMany()
+                 .HasForeignKey(r => r.UserId)
+                 .OnDelete(DeleteBehavior.Cascade);
             });
 
             modelBuilder.Entity<Project>(e =>
@@ -90,8 +111,8 @@ namespace Gorinich.Data.AppDBContext
                 e.HasOne(c => c.Member)
                  .WithMany()
                  .HasForeignKey(c => c.MemberId)
-                 .IsRequired()
-                 .OnDelete(DeleteBehavior.Restrict);
+                 .IsRequired(false)
+                 .OnDelete(DeleteBehavior.SetNull);
             });
 
             modelBuilder.Entity<Ticket>(e =>
@@ -150,6 +171,7 @@ namespace Gorinich.Data.AppDBContext
                 e.HasKey(r => r.Id);
 
                 e.Property(r => r.Desision).HasConversion<string>();
+                e.Property(r => r.UserId).IsRequired(false);
                 e.Property(r => r.CreatedAt).IsRequired();
 
                 e.HasOne(r => r.User)
@@ -169,7 +191,7 @@ namespace Gorinich.Data.AppDBContext
 
                 e.Property(r => r.Desition).HasConversion<string>();
                 e.Property(r => r.Comment).IsRequired().HasDefaultValue("");
-                e.Property(r => r.ReviewedAt).IsRequired();
+                e.Property(r => r.CreatedAt).IsRequired();
 
                 e.HasOne(r => r.User)
                  .WithMany()
@@ -180,6 +202,27 @@ namespace Gorinich.Data.AppDBContext
                  .WithMany()
                  .HasForeignKey(r => r.TicketId)
                  .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<TesterCode>(e =>
+            {
+                e.HasKey(tc => tc.Id);
+
+                e.Property(tc => tc.Code)
+                    .IsRequired()
+                    .HasMaxLength(64);
+
+                e.HasIndex(tc => tc.Code)
+                    .IsUnique();
+
+                e.Property(tc => tc.Status)
+                    .IsRequired()
+                    .HasConversion<string>();
+
+                e.HasOne(tc => tc.User)
+                    .WithMany()
+                    .HasForeignKey(tc => tc.UserId)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
         }
     }

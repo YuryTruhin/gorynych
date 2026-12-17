@@ -15,8 +15,8 @@
         </a>
 
         <div class="header-right">
-            <a href="profile.html" id="profile-btn">МК</a>
-            <a href="notifications.html" id="notify-btn">
+            <a href="profile.html" id="profile-btn" aria-label="Мой профиль">МК</a>
+            <a href="notifications.html" id="notify-btn" aria-label="Уведомления">
                 <i class="ri-notification-3-line"></i>
             </a>
             <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
@@ -35,7 +35,7 @@
             <a href="users.html" class="tab-btn">
                 <i class="ri-user-line"></i> Пользователи
             </a>
-            <a href="testerRequests.html" class="tab-btn active">
+            <a href="testerRequests.html" class="tab-btn active" aria-current="page">
                 <i class="ri-file-list-2-line"></i> Заявки
             </a>
         </div>
@@ -43,58 +43,14 @@
         <div class="right-panel" id="rightPanel">
             <h2 class="page-title">ЗАЯВКИ НА ТЕСТИРОВЩИКА</h2>
 
-            <div class="items-list" id="requests-container">
-                <div class="request-row">
-                    <span class="num-circle">1</span>
-                    <span class="item-name">Иван Петров</span>
-                    <span class="user-email">ivan.petrov@mail.ru</span>
-                    <span class="status-tag tag-green">На рассмотрении</span>
-
-                    <div class="row-right">
-                        <button class="more-btn">ПРИНЯТЬ</button>
-                        <button class="delete-btn">ОТКЛОНИТЬ</button>
-                    </div>
-                </div>
-
-                <div class="request-row">
-                    <span class="num-circle">2</span>
-                    <span class="item-name">Мария Сидорова</span>
-                    <span class="user-email">m.sidorova@yandex.ru</span>
-                    <span class="status-tag tag-green">На рассмотрении</span>
-
-                    <div class="row-right">
-                        <button class="more-btn">ПРИНЯТЬ</button>
-                        <button class="delete-btn">ОТКЛОНИТЬ</button>
-                    </div>
-                </div>
-
-                <div class="request-row">
-                    <span class="num-circle">3</span>
-                    <span class="item-name">Алексей Козлов</span>
-                    <span class="user-email">a.kozlov@gmail.com</span>
-                    <span class="status-tag tag-green">На рассмотрении</span>
-
-                    <div class="row-right">
-                        <button class="more-btn">ПРИНЯТЬ</button>
-                        <button class="delete-btn">ОТКЛОНИТЬ</button>
-                    </div>
-                </div>
-
-                <div class="request-row disabled-row">
-                    <span class="num-circle">4</span>
-                    <span class="item-name">Ольга Новикова</span>
-                    <span class="user-email">o.novikova@mail.ru</span>
-                    <span class="status-tag tag-green">Принято</span>
-
-                    <div class="row-right">
-                        <button class="more-btn" disabled>ПРИНЯТЬ</button>
-                        <button class="delete-btn" disabled>ОТКЛОНИТЬ</button>
-                    </div>
-                </div>
+            <div class="items-list" id="requests-container" aria-live="polite">
+                Загрузка заявок…
             </div>
         </div>
     </div>
 
+    <script src="/scripts/api.js" defer></script>
     <script src="/scripts/auth.js" defer></script>
+    <script src="/scripts/testerRequests.js" defer></script>
 </body>
 </html>

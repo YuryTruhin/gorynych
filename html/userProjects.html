@@ -15,8 +15,8 @@
         </a>
 
         <div class="header-right">
-            <a href="profile.html" id="profile-btn">МК</a>
-            <a href="notifications.html" id="notify-btn">
+            <a href="profile.html" id="profile-btn" aria-label="Мой профиль">МК</a>
+            <a href="notifications.html" id="notify-btn" aria-label="Уведомления">
                 <i class="ri-notification-3-line"></i>
             </a>
             <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
@@ -38,60 +38,23 @@
         </div>
 
         <div class="right-panel" id="rightPanel">
-            <h2 class="page-title">ИМЯ ФАМИЛИЯ</h2>
+            <h2 class="page-title" id="user-projects-title">ПРОЕКТЫ ПОЛЬЗОВАТЕЛЯ</h2>
 
-            <button class="back-btn">
+            <a class="back-btn" href="users.html">
                 <i class="ri-arrow-left-line"></i> НАЗАД
-            </button>
+            </a>
 
             <h2 class="section-title">ВСЕ ПРОЕКТЫ</h2>
 
-            <div class="items-list" id="projects-container">
-                <div class="item-row">
-                    <div class="row-left">
-                        <span class="num-circle">1</span>
-                        <span class="item-name">НАЗВАНИЕ ПРОЕКТА</span>
-                    </div>
-                    <div class="row-right">
-                        <span class="status-tag tag-yellow">3 баг-тикета</span>
-                        <form action="projectInformation.html">
-                            <button class="more-btn">ПОДРОБНЕЕ</button>
-                        </form>
-                        <button class="delete-btn">УДАЛИТЬ</button>
-                    </div>
-                </div>
-
-                <div class="item-row">
-                    <div class="row-left">
-                        <span class="num-circle">2</span>
-                        <span class="item-name">НАЗВАНИЕ ПРОЕКТА</span>
-                    </div>
-                    <div class="row-right">
-                        <span class="status-tag tag-green">ПРИНЯТО</span>
-                        <form action="projectInformation.html">
-                            <button class="more-btn">ПОДРОБНЕЕ</button>
-                        </form>
-                        <button class="delete-btn">УДАЛИТЬ</button>
-                    </div>
-                </div>
-
-                <div class="item-row">
-                    <div class="row-left">
-                        <span class="num-circle">3</span>
-                        <span class="item-name">НАЗВАНИЕ ПРОЕКТА</span>
-                    </div>
-                    <div class="row-right">
-                        <span class="status-tag tag-yellow">3 баг-тикета</span>
-                        <form action="projectInformation.html">
-                            <button class="more-btn">ПОДРОБНЕЕ</button>
-                        </form>
-                        <button class="delete-btn">УДАЛИТЬ</button>
-                    </div>
-                </div>
+            <div class="items-list" id="projects-container" aria-live="polite">
+                Загрузка проектов…
             </div>
         </div>
     </div>
 
+    <script src="/scripts/api.js" defer></script>
     <script src="/scripts/auth.js" defer></script>
+    <script src="/scripts/status.js" defer></script>
+    <script src="/scripts/userProjects.js" defer></script>
 </body>
 </html>

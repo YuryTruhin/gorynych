@@ -15,8 +15,8 @@
         </a>
 
         <div class="header-right">
-            <a href="profile.html" id="profile-btn">МК</a>
-            <a href="notifications.html" id="notify-btn">
+            <a href="profile.html" id="profile-btn" aria-label="Мой профиль">МК</a>
+            <a href="notifications.html" id="notify-btn" aria-label="Уведомления">
                 <i class="ri-notification-3-line"></i>
             </a>
             <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
@@ -32,11 +32,13 @@
         </div>
 
         <div class="right-panel" id="rightPanel">
-            <h2 class="page-title">НАЗВАНИЕ ПРОЕКТА</h2>
+            <h2 class="page-title" id="submission-project-title">Отправка исправлений</h2>
+
+            <p class="form-message" id="submission-message" role="status" aria-live="polite">Проверяем результат отправки…</p>
 
             <hr>
 
-            <div class="success-card">
+            <div class="success-card" id="submission-success-card" hidden>
                 <div class="success-title">
                     <span class="success-icon"><i class="ri-check-line"></i></span>
                     <h2>Исправления отправлены на проверку</h2>
@@ -49,37 +51,41 @@
                 </span>
             </div>
 
+            <div id="submission-details" hidden>
             <h2 class="section-title">Сводка отправки</h2>
-            <p class="form-caption">ОТПРАВЛЕНО ТИКЕТОВ: 1</p>
+            <p class="form-caption" id="submission-ticket-count">ОТПРАВЛЕНО ТИКЕТОВ: —</p>
 
             <div class="summary-card">
                 <div>
                     <span>ID ТИКЕТА</span>
-                    <strong>416782493</strong>
+                    <strong id="submission-ticket-id">—</strong>
                 </div>
                 <div>
                     <span>ВРЕМЯ НАЗНАЧЕНИЯ</span>
-                    <strong>19.10.2026</strong>
+                    <strong id="submission-assigned-at">—</strong>
                 </div>
                 <div>
                     <span>ДЕДЛАЙН</span>
-                    <strong class="warning-text">27.10.2026</strong>
+                    <strong class="warning-text" id="submission-deadline">—</strong>
                 </div>
             </div>
 
             <div class="field-block">
                 <label for="submitted-commit-id">ID КОММИТА С ИСПРАВЛЕНИЯМИ</label>
-                <input type="text" class="input" id="submitted-commit-id" value="a1b2c3d" readonly>
+                <input type="text" class="input" id="submitted-commit-id" readonly>
             </div>
 
             <p class="description-text">
                 Дождитесь результата проверки. Отправка исправлений не означает, что тикет закрыт.
             </p>
 
-            <a href="projectInformation.html" class="btn">К ПОДРОБНОСТЯМ ПРОЕКТА</a>
+            <a href="projectInformation.html" class="btn" id="submission-project-link">К ПОДРОБНОСТЯМ ПРОЕКТА</a>
+            </div>
         </div>
     </div>
 
+    <script src="/scripts/api.js" defer></script>
     <script src="/scripts/auth.js" defer></script>
+    <script src="/scripts/submissionSuccess.js" defer></script>
 </body>
 </html>
