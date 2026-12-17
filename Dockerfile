@@ -13,8 +13,7 @@ RUN dotnet publish backend/Gorinich.csproj \
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
 WORKDIR /app/backend
 
-RUN useradd --system --uid 10001 --create-home app \
-    && mkdir -p /app/backend/uploads \
+RUN mkdir -p /app/backend/uploads \
     && chown -R app:app /app
 
 COPY --from=build --chown=app:app /publish/ ./
