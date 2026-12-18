@@ -48,7 +48,7 @@ async function createTicket() {
     }
 
     const backLink = document.getElementById('ticket-back-link');
-    if (backLink) backLink.href = `/html/projectInformation.html?id=${encodeURIComponent(projectId)}`;
+    if (backLink) backLink.href = `/html/checkInformation.html?id=${encodeURIComponent(commitId)}&projectId=${encodeURIComponent(projectId)}`;
     const projectLinkInput = document.getElementById('ticket-project-link');
     const commitIdInput = document.getElementById('ticket-commit-id');
     const fileInput = document.getElementById('ticket-files');
@@ -131,7 +131,7 @@ async function createTicket() {
             }
 
             location.replace(
-                `/html/projectInformation.html?id=${encodeURIComponent(projectId)}`
+                `/html/checkInformation.html?id=${encodeURIComponent(commitId)}&projectId=${encodeURIComponent(projectId)}`
             );
         } catch (error) {
             showTicketMessage(error.message || 'Не удалось сохранить тикет.', true);
