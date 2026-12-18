@@ -50,6 +50,7 @@ namespace Gorinich.Services.ProjectReviewService
             {
                 review.Desision = decision;
                 review.UserId = userId;
+                review.CreatorName = user.Name;
             }
             else
             {
@@ -59,6 +60,7 @@ namespace Gorinich.Services.ProjectReviewService
                     UserId = userId,
                     ProjectId = projectId,
                     Desision = decision
+                    CreatorName = user.Name
                 };
 
                 await _appDBContext.ProjectReviews.AddAsync(review, ct);
