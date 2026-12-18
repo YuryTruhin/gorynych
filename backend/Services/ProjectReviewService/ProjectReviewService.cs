@@ -59,7 +59,7 @@ namespace Gorinich.Services.ProjectReviewService
                     Id = Guid.NewGuid(),
                     UserId = userId,
                     ProjectId = projectId,
-                    Desision = decision
+                    Desision = decision,
                     CreatorName = user.Name
                 };
 
