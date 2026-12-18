@@ -19,7 +19,11 @@ namespace Gorinich.Middleware.Exceptions
             catch (ForbiddenException ex) { await Write(ctx, 403, ex.Message); }
             catch (ExternalServiceException ex) { await Write(ctx, 503, ex.Message); }
             catch (UnauthorizedException ex) { await Write(ctx, 401, ex.Message); }
-            catch (Exception ex) { await Write(ctx, 500, "Необработанная ошибка (БД/Сервер)"); }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine(ex);
+                await Write(ctx, 500, "Необработанная ошибка (БД/Сервер)");
+            }
         }
 
         private static Task Write(HttpContext ctx, int code, string message)
