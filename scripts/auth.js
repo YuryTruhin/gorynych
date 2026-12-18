@@ -21,7 +21,6 @@ const tabs = [
 
 const pageRoles = new Map([
     ...tabs.filter(tab => tab.roles).map(tab => [tab.page, tab.roles]),
-    ['createProject.html', ['EXECUTOR']],
     ['checkInformation.html', reviewRoles],
     ['userProjects.html', adminRoles]
 ]);
