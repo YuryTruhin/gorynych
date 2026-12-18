@@ -167,6 +167,7 @@ namespace Gorinich
                     Id = user.Id.ToString(),
                     Email = user.Email,
                     Role = user.Role.ToString(),
+                    Name = user.Name
                 }
             };
         }
