@@ -19,7 +19,7 @@ namespace Gorinich.Controllers
         {
             _userService = userService;
         }
-        [Authorize(Roles = "ADMIN")]
+        [Authorize(Roles = "ADMIN, EXECUTOR, TESTER")]
         [HttpGet]
         public async Task<IActionResult> GetAllUsers(CancellationToken ct = default)
         {
