@@ -46,6 +46,11 @@ namespace Gorinich.Services.ProjectReviewService
             var review = await _appDBContext.ProjectReviews
                 .FirstOrDefaultAsync(r => r.ProjectId == projectId && r.UserId == userId, ct);
 
+            var user = await _appDBContext.Users.FirstOrDefaultAsync(u => u.Id == userId, ct);
+
+            if (user == null)
+                throw new InvalidOperationException("Пользователь не найден");
+
             if (review != null)
             {
                 review.Desision = decision;
