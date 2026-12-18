@@ -88,7 +88,7 @@ async function changeUserApplication(userId, action, row) {
         const endpoint = action === 'approve'
             ? `/api/User/wainting/${encodedId}/aprove`
             : `/api/User/wainting/${encodedId}/cancel`;
-        await api.get(endpoint);
+        await api.post(endpoint);
         row.remove();
         if (!document.querySelector('#requests-container .request-row')) {
             document.getElementById('requests-container').textContent = 'Заявок на тестировщика нет.';
