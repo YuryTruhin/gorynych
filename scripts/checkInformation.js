@@ -315,9 +315,7 @@ async function loadCommitInformation() {
 
         const projectId = resolveProjectId(commit);
         const backLink = document.querySelector('.back-btn');
-        if (backLink) backLink.href = projectId
-            ? `/html/projectInformation.html?id=${encodeURIComponent(projectId)}`
-            : '/html/check.html';
+        if (backLink) backLink.href = '/html/check.html';
         if (!projectId) {
             showCheckMessage('Не удалось определить проект коммита. Функции, зависящие от проекта, недоступны.', true);
             getCheckElement('create-ticket-from-commit-btn')?.setAttribute('hidden', '');
