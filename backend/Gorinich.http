@@ -1,0 +1,6 @@
+@Gorinich_HostAddress = http://localhost:5290
+
+GET {{Gorinich_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
