@@ -40,6 +40,9 @@ namespace Gorinich.Services.ProjectReviewService
             var review = await _appDBContext.ProjectReviews
                 .FirstOrDefaultAsync(r => r.ProjectId == projectId && r.UserId == userId, ct);
 
+            var commit = await _appDBContext.Commits
+                .FirstOrDefaultAsync(c => c.ProjectId == projectId, ct);
+
             if (review != null)
             {
                 review.Desision = decision;
@@ -56,6 +59,11 @@ namespace Gorinich.Services.ProjectReviewService
                 };
 
                 await _appDBContext.ProjectReviews.AddAsync(review, ct);
+            }
+
+            if (commit  != null)
+            {
+                commit.Status = CommitStatus.Checked;
             }
 
             await _appDBContext.SaveChangesAsync(ct);

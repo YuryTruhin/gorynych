@@ -68,6 +68,7 @@ namespace Gorinich.Services.CommitService
             };
 
             project.Commits.Add(commit);
+            project.Status = ProjectStatus.Sanding;
             _context.Commits.Add(commit);
 
             foreach (var ticket in tickets)
