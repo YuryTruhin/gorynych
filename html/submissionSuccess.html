@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отправка исправлений</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="projects.html" class="logo">
+            <span class="logo-title">/gorynych</span>
+            <span class="logo-sub">платформа тестирования</span>
+        </a>
+
+        <div class="header-right">
+            <a href="profile.html" id="profile-btn" aria-label="Мой профиль">МК</a>
+            <a href="notifications.html" id="notify-btn" aria-label="Уведомления">
+                <i class="ri-notification-3-line"></i>
+            </a>
+            <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="left-panel">
+            <h3>ВКЛАДКИ</h3>
+            <a href="projects.html" class="tab-btn active" id="tab-projects">
+                <i class="ri-folder-line"></i> Проекты
+            </a>
+        </div>
+
+        <div class="right-panel" id="rightPanel">
+            <h2 class="page-title" id="submission-project-title">Отправка исправлений</h2>
+
+            <p class="form-message" id="submission-message" role="status" aria-live="polite">Проверяем результат отправки…</p>
+
+            <hr>
+
+            <div class="success-card" id="submission-success-card" hidden>
+                <div class="success-title">
+                    <span class="success-icon"><i class="ri-check-line"></i></span>
+                    <h2>Исправления отправлены на проверку</h2>
+                </div>
+
+                <p>Выбранный тикет и ID коммита с исправлениями переданы на проверку.</p>
+
+                <span class="status-tag tag-yellow">
+                    <i class="ri-checkbox-blank-circle-fill"></i> Ожидает проверки
+                </span>
+            </div>
+
+            <div id="submission-details" hidden>
+            <h2 class="section-title">Сводка отправки</h2>
+            <p class="form-caption" id="submission-ticket-count">ОТПРАВЛЕНО ТИКЕТОВ: —</p>
+
+            <div class="summary-card">
+                <div>
+                    <span>ID ТИКЕТА</span>
+                    <strong id="submission-ticket-id">—</strong>
+                </div>
+                <div>
+                    <span>ВРЕМЯ НАЗНАЧЕНИЯ</span>
+                    <strong id="submission-assigned-at">—</strong>
+                </div>
+                <div>
+                    <span>ДЕДЛАЙН</span>
+                    <strong class="warning-text" id="submission-deadline">—</strong>
+                </div>
+            </div>
+
+            <div class="field-block">
+                <label for="submitted-commit-id">ID КОММИТА С ИСПРАВЛЕНИЯМИ</label>
+                <input type="text" class="input" id="submitted-commit-id" readonly>
+            </div>
+
+            <p class="description-text">
+                Дождитесь результата проверки. Отправка исправлений не означает, что тикет закрыт.
+            </p>
+
+            <a href="projectInformation.html" class="btn" id="submission-project-link">К ПОДРОБНОСТЯМ ПРОЕКТА</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="/scripts/api.js" defer></script>
+    <script src="/scripts/auth.js" defer></script>
+    <script src="/scripts/submissionSuccess.js" defer></script>
+</body>
+</html>

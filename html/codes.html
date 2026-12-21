@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Коды тестировщиков</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="projects.html" class="logo">
+            <span class="logo-title">/gorynych</span>
+            <span class="logo-sub">платформа тестирования</span>
+        </a>
+        <div class="header-right">
+            <a href="profile.html" id="profile-btn" aria-label="Мой профиль">МК</a>
+            <a href="notifications.html" id="notify-btn" aria-label="Уведомления">
+                <i class="ri-notification-3-line"></i>
+            </a>
+            <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
+        </div>
+    </header>
+
+    <div class="content">
+        <nav class="left-panel" aria-label="Навигация">
+            <h3>ВКЛАДКИ</h3>
+            <a href="projects.html" class="tab-btn"><i class="ri-folder-line"></i> Проекты</a>
+            <a href="check.html" class="tab-btn"><i class="ri-checkbox-circle-line"></i> Проверка</a>
+            <a href="users.html" class="tab-btn"><i class="ri-user-line"></i> Пользователи</a>
+            <a href="testerRequests.html" class="tab-btn"><i class="ri-file-list-2-line"></i> Заявки</a>
+            <a href="codes.html" class="tab-btn active" aria-current="page"><i class="ri-key-2-line"></i> Коды</a>
+        </nav>
+
+        <main class="right-panel">
+            <div class="page-heading-row">
+                <h2 class="page-title">КОДЫ ТЕСТИРОВЩИКОВ</h2>
+                <button class="btn" id="create-code-btn" type="button">ДОБАВИТЬ КОД</button>
+            </div>
+            <p id="codes-message" class="form-message" role="status" aria-live="polite"></p>
+            <div class="items-list" id="codes-container" aria-live="polite">Загрузка кодов…</div>
+        </main>
+    </div>
+
+    <script src="/scripts/api.js" defer></script>
+    <script src="/scripts/auth.js" defer></script>
+    <script src="/scripts/status.js" defer></script>
+    <script src="/scripts/codes.js" defer></script>
+</body>
+</html>

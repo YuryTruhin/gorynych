@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обо мне</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="projects.html" class="logo">
+            <span class="logo-title">/gorynych</span>
+            <span class="logo-sub">платформа тестирования</span>
+        </a>
+
+        <div class="header-right">
+            <a href="profile.html" id="profile-btn" aria-label="Мой профиль" aria-current="page">МК</a>
+            <a href="notifications.html" id="notify-btn" aria-label="Уведомления">
+                <i class="ri-notification-3-line"></i>
+            </a>
+            <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="left-panel">
+            <h3>ВКЛАДКИ</h3>
+            <a href="projects.html" class="tab-btn">
+                <i class="ri-folder-line"></i> Проекты
+            </a>
+            <a href="check.html" class="tab-btn">
+                <i class="ri-checkbox-circle-line"></i> Проверка
+            </a>
+            <a href="profile.html" class="tab-btn active" aria-current="page">
+                <i class="ri-user-line"></i> Обо мне
+            </a>
+        </div>
+
+        <div class="right-panel" id="rightPanel">
+            <a class="back-btn" href="projects.html">
+                <i class="ri-arrow-left-line"></i> НАЗАД
+            </a>
+
+            <h2 class="page-title">ОБО МНЕ</h2>
+
+            <div class="profile-card">
+                <div class="profile-heading">
+                    <div class="profile-avatar" id="profile-avatar" aria-hidden="true">?</div>
+                    <div>
+                        <h2>Профиль пользователя</h2>
+                        <p>Профиль пользователя</p>
+                    </div>
+                </div>
+
+                <p class="form-message" id="profile-message" role="status" aria-live="polite">Загрузка профиля…</p>
+                <form class="profile-form" id="profile-form" aria-busy="true">
+                    <div class="field-block">
+                        <label for="profile-name">ИМЯ ФАМИЛИЯ</label>
+                        <input type="text" class="input" id="profile-name" autocomplete="name" required disabled>
+                    </div>
+
+                    <div class="field-block">
+                        <label for="profile-email">ПОЧТА</label>
+                        <input type="email" class="input" id="profile-email" autocomplete="email" required disabled>
+                    </div>
+
+                    <button class="btn profile-save-btn" type="submit" disabled>СОХРАНИТЬ</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/scripts/api.js" defer></script>
+    <script src="/scripts/auth.js" defer></script>
+    <script src="/scripts/profile.js" defer></script>
+</body>
+</html>

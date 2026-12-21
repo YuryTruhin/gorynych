@@ -1,0 +1,8 @@
+.git/
+.vs/
+**/bin/
+**/obj/
+Materials/
+backend/uploads/
+*.user
+*.suo

@@ -1,0 +1,2132 @@
+:root {
+    --font-family: 'Segoe UI', Arial, sans-serif;
+    --color-bg: #f6f7fb;
+    --color-surface: #ffffff;
+    --color-text: #1e2433;
+    --color-muted: #5c667a;
+    --color-placeholder: #606d85;
+    --color-primary: #4f4ae6;
+    --color-primary-dark: #3f3ab8;
+    --color-primary-light: #ecebff;
+    --color-primary-border: #8c88f6;
+    --color-border: #e0e3ed;
+    --color-border-light: #e6e8f0;
+    --color-disabled: #e9ebf3;
+    --color-danger: #d14343;
+    --color-danger-light: #fff5f5;
+    --color-error: #ac3245;
+    --color-success: #2b7a4b;
+    --color-success-bg: #ebf9f1;
+    --color-success-border: #b2e5c7;
+    --color-warning: #8c6d1f;
+    --color-warning-bg: #fffdf7;
+    --color-warning-border: #e6d3a3;
+    --color-sent: #2464ad;
+    --color-sent-bg: #eaf3ff;
+    --color-sent-border: #2670c9;
+    --color-checked: #a842e8;
+    --color-checked-bg: #f5eaff;
+    --color-checked-border: #a842e8;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 10px;
+    --radius-round: 50%;
+    --shadow-row: 0 2px 6px rgba(30, 36, 51, 0.04);
+    --shadow-card: 0 4px 12px rgba(30, 36, 51, 0.04);
+    --shadow-popup: 0 12px 30px rgba(30, 36, 51, 0.14);
+    --transition-fast: 0.2s ease;
+    --header-height: 80px;
+    --sidebar-width: 220px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100vh;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    font-family: var(--font-family);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:where(a[href], button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--color-primary-dark);
+    outline-offset: 3px;
+}
+
+.input:focus-visible {
+    outline: 2px solid var(--color-primary-dark);
+    outline-offset: 2px;
+}
+
+:where(button, input, select, textarea):disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    min-height: var(--header-height);
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.logo-title {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.logo-sub {
+    margin-top: 2px;
+    color: var(--color-muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.key-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+#tester-key-input {
+    width: 320px;
+    height: 40px;
+}
+
+.content {
+    display: flex;
+    min-height: calc(100vh - var(--header-height));
+}
+
+.left-panel {
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    padding: 32px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background-color: var(--color-surface);
+    border-right: 1px solid var(--color-border-light);
+}
+
+    .left-panel h3 {
+        margin-bottom: 22px;
+        color: var(--color-muted);
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-align: center;
+    }
+
+.right-panel {
+    flex: 1;
+    min-width: 0;
+    padding: 28px 32px;
+}
+
+.tab-btn {
+    height: 42px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-lg);
+    color: var(--color-muted);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+    .tab-btn i {
+        font-size: 18px;
+    }
+
+    .tab-btn:hover {
+        color: var(--color-text);
+        background-color: var(--color-bg);
+    }
+
+    .tab-btn.active {
+        color: var(--color-primary);
+        background-color: var(--color-primary-light);
+        border-color: var(--color-primary-border);
+        font-weight: 600;
+    }
+
+.page-title {
+    margin-bottom: 20px;
+    padding-left: 12px;
+    border-left: 4px solid var(--color-primary);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.section-title {
+    margin: 24px 0 12px;
+    padding-left: 12px;
+    border-left: 3px solid var(--color-primary);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.project-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+    .project-actions .back-btn {
+        margin-bottom: 0;
+    }
+
+.items-list,
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.item-row,
+.participant-row,
+.request-row,
+.history-row {
+    min-height: 64px;
+    padding: 12px 20px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-row);
+}
+
+.item-row,
+.participant-row,
+.history-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.row-left,
+.row-right,
+.history-row-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.row-left {
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.row-right {
+    flex-shrink: 0;
+}
+
+.num-circle {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-round);
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.item-name {
+    overflow-wrap: anywhere;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.user-email {
+    margin-left: 8px;
+    overflow-wrap: anywhere;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.input {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px;
+    outline: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    font-size: 14px;
+    transition: border-color var(--transition-fast);
+}
+
+    .input::placeholder {
+        color: var(--color-placeholder);
+    }
+
+    .input:focus {
+        border-color: var(--color-primary);
+    }
+
+.btn,
+.more-btn,
+.delete-btn,
+.back-btn,
+.add-outline-btn,
+.accept-btn {
+    min-height: 36px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-primary);
+    background-color: var(--color-surface);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn {
+    border-color: transparent;
+    color: var(--color-surface);
+    background-color: var(--color-primary);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+    .btn:hover {
+        background-color: var(--color-primary-dark);
+    }
+
+    .btn:active {
+        transform: scale(0.96);
+    }
+
+    .btn:disabled,
+    .more-btn:disabled,
+    .delete-btn:disabled {
+        color: var(--color-placeholder);
+        background-color: var(--color-disabled);
+        border-color: var(--color-disabled);
+        cursor: not-allowed;
+    }
+
+.back-btn {
+    gap: 7px;
+    margin-bottom: 20px;
+}
+
+    .back-btn i {
+        font-size: 15px;
+    }
+
+    .back-btn:hover,
+    .more-btn:hover {
+        background-color: var(--color-primary-light);
+    }
+
+.history-link {
+    background-color: var(--color-primary-light);
+}
+
+    .history-link:hover {
+        border-color: var(--color-primary-border);
+        background-color: #dedcff;
+    }
+
+#profile-btn,
+#notify-btn {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+#profile-btn {
+    border: 1px solid var(--color-primary-border);
+    border-radius: var(--radius-round);
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+    #profile-btn:hover {
+        color: var(--color-surface);
+        background-color: var(--color-primary);
+    }
+
+#notify-btn {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-muted);
+    background-color: var(--color-surface);
+    font-size: 19px;
+}
+
+    #notify-btn:hover {
+        color: var(--color-primary);
+        border-color: var(--color-primary-border);
+    }
+
+.more-btn,
+.delete-btn {
+    min-height: 32px;
+    padding: 0 16px;
+}
+
+.delete-btn {
+    color: var(--color-danger);
+}
+
+    .delete-btn:hover {
+        border-color: var(--color-danger);
+        background-color: var(--color-danger-light);
+    }
+
+.page-heading-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.page-heading-row .page-title {
+    margin-bottom: 0;
+}
+
+.code-pending {
+    color: #16852b;
+    border: 1px solid #65c96d;
+    background-color: #e9fae9;
+}
+
+.code-used {
+    color: #334d9b;
+    border: 1px solid #6075c9;
+    background-color: #e3e8ff;
+}
+
+.role-select {
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    color: var(--color-muted);
+    background-color: transparent;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+    .role-select:hover {
+        color: var(--color-text);
+        border-color: var(--color-border-light);
+    }
+
+.status-tag {
+    min-height: 24px;
+    padding: 3px 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+button.status-tag {
+    cursor: pointer;
+}
+
+.tag-yellow {
+    color: var(--color-warning);
+    background-color: var(--color-warning-bg);
+    border: 1px solid var(--color-warning-border);
+}
+
+.tag-green {
+    color: var(--color-success);
+    background-color: var(--color-success-bg);
+    border: 1px solid var(--color-success-border);
+    font-weight: 600;
+}
+
+.tag-red {
+    color: var(--color-danger);
+    background-color: #fdecec;
+    border: 1px solid #f5baba;
+    font-weight: 600;
+}
+
+.status-sent {
+    min-width: 92px;
+    justify-content: center;
+    color: var(--color-sent);
+    background-color: var(--color-sent-bg);
+    border-color: var(--color-sent-border);
+}
+
+.status-checked {
+    min-width: 92px;
+    justify-content: center;
+    color: var(--color-checked);
+    background-color: var(--color-checked-bg);
+    border-color: var(--color-checked-border);
+}
+
+.form-message {
+    margin-top: 12px;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+    .form-message:empty {
+        display: none;
+    }
+
+    .form-message.is-error {
+        color: var(--color-error);
+    }
+
+.form-card,
+.profile-card,
+.success-card,
+.summary-card,
+.notification-card,
+.expanded-ticket {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+}
+
+.summary-card {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 20px 24px;
+    margin: 14px 0 18px;
+}
+
+    .summary-card div {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .summary-card span {
+        color: var(--color-muted);
+        font-size: 11px;
+        letter-spacing: 1.3px;
+    }
+
+    .summary-card strong {
+        font-size: 17px;
+    }
+
+.project-repository-link {
+    overflow-wrap: anywhere;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+    .project-repository-link:hover {
+        text-decoration: underline;
+    }
+
+.commit-form {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+}
+
+.field-block {
+    margin-bottom: 18px;
+}
+
+    .field-block label,
+    .commit-form label,
+    .form-caption {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--color-muted);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.3px;
+    }
+
+.submit-btn,
+.project-submit .btn {
+    width: 328px;
+    max-width: 100%;
+    min-height: 48px;
+}
+
+.history-row {
+    min-height: 64px;
+    padding: 12px 22px;
+}
+
+.history-row-left {
+    min-width: 0;
+    gap: 16px;
+}
+
+.history-commit-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.history-project-name {
+    overflow-wrap: anywhere;
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.history-status {
+    flex-shrink: 0;
+}
+
+.add-btn {
+    min-height: 46px;
+    max-width: 100%;
+    padding: 8px 18px;
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+    .add-btn:hover {
+        color: var(--color-primary);
+        border-color: var(--color-primary-border);
+    }
+
+    .add-btn i,
+    .selected-tickets i {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius-round);
+        color: var(--color-primary);
+        background-color: var(--color-primary-light);
+    }
+
+    .add-btn i {
+        font-size: 18px;
+    }
+
+.selected-tickets {
+    margin: 14px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+    .selected-tickets i {
+        width: 20px;
+        height: 20px;
+    }
+
+.ticket-table {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-x: auto;
+}
+
+.ticket-header,
+.ticket-row {
+    min-height: 56px;
+    padding: 10px 18px;
+    display: grid;
+    grid-template-columns: 40px minmax(95px, 0.8fr) minmax(135px, 1.2fr) minmax(90px, 0.9fr) minmax(125px, 1fr) auto 34px;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.ticket-table .ticket-header,
+.ticket-table .ticket-row {
+    min-width: 730px;
+}
+
+.ticket-header {
+    color: var(--color-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+}
+
+.ticket-row {
+    box-shadow: var(--shadow-row);
+    font-size: 14px;
+}
+
+    .ticket-row .status-tag {
+        justify-self: start;
+    }
+
+.circle-btn {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-round);
+    color: var(--color-muted);
+    background-color: var(--color-surface);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+    .circle-btn:hover,
+    .ticket-header .circle-btn {
+        color: var(--color-primary);
+        background-color: var(--color-primary-light);
+    }
+
+.profile-heading {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.profile-avatar {
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #8992ac;
+    border-radius: var(--radius-round);
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.profile-heading h2 {
+    margin-bottom: 4px;
+    font-size: 22px;
+}
+
+.profile-heading p {
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.profile-form {
+    padding-top: 20px;
+}
+
+.profile-save-btn {
+    width: 100%;
+    min-height: 44px;
+}
+
+.notification-card,
+.success-card {
+    padding: 22px 24px;
+}
+
+    .notification-card + .notification-card {
+        margin-top: 14px;
+    }
+
+.notification-title {
+    position: relative;
+    padding: 0 0 16px 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 16px;
+    letter-spacing: 0.6px;
+}
+
+    .notification-title::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 22px;
+        border-radius: 2px;
+        background-color: var(--color-primary);
+    }
+
+.notification-warning::before {
+    background-color: #bc8b2d;
+}
+
+.notification-danger::before {
+    background-color: var(--color-danger);
+}
+
+.notification-card p {
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.success-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+    .success-title h2 {
+        font-size: 21px;
+    }
+
+.success-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-round);
+    color: var(--color-surface);
+    background-color: var(--color-primary);
+    font-size: 22px;
+}
+
+.success-card p {
+    margin-bottom: 18px;
+    color: var(--color-muted);
+    font-size: 15px;
+}
+
+.participants-header {
+    min-height: 36px;
+    padding: 0 15px;
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    color: var(--color-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.participants-table .participant-row {
+    padding: 12px 15px;
+    border-width: 0 0 1px;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    box-shadow: none;
+}
+
+.participants-table .row-left {
+    column-gap: 36px;
+}
+
+.participant-picker {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+}
+
+.user-picker {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 20;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-popup);
+}
+
+.user-picker-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: var(--color-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.user-picker-close {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: var(--radius-md);
+    color: var(--color-muted);
+    background-color: transparent;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+    .user-picker-close:hover {
+        background-color: var(--color-primary-light);
+    }
+
+.user-picker-search {
+    position: relative;
+    margin-bottom: 8px;
+}
+
+    .user-picker-search i {
+        position: absolute;
+        top: 13px;
+        left: 12px;
+        color: var(--color-muted);
+        pointer-events: none;
+    }
+
+    .user-picker-search .input {
+        padding-left: 36px;
+    }
+
+.user-list {
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.user-option,
+.selected-user {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-option {
+    width: 100%;
+    padding: 8px;
+    border: 0;
+    border-radius: var(--radius-lg);
+    color: var(--color-text);
+    background-color: transparent;
+    text-align: left;
+    cursor: pointer;
+}
+
+    .user-option:hover,
+    .user-option:focus-visible {
+        background-color: var(--color-primary-light);
+    }
+
+.user-option-avatar,
+.selected-user-avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-round);
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.user-option-info {
+    min-width: 0;
+    display: grid;
+    gap: 3px;
+    font-size: 13px;
+}
+
+    .user-option-info > *,
+    .selected-user-info {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .user-option-info small,
+    .user-list-state,
+    .participants-empty {
+        color: var(--color-muted);
+        font-size: 13px;
+    }
+
+.user-list-state,
+.participants-empty {
+    padding: 14px;
+    color: var(--color-muted);
+    text-align: center;
+}
+
+.project-submit {
+    margin-top: 210px;
+    padding-top: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    border-top: 1px solid var(--color-border);
+}
+
+hr {
+    margin: 22px 0;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.login-page {
+    min-height: 100vh;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-box {
+    width: 480px;
+    max-width: 100%;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-light);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+}
+
+.login-top {
+    padding: 35px 40px 22px;
+    text-align: center;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+    .login-top .logo {
+        align-items: center;
+    }
+
+.login-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+    .login-title h2 {
+        font-size: 26px;
+        font-weight: 800;
+    }
+
+.line {
+    width: 34px;
+    height: 2px;
+    background-color: var(--color-primary);
+}
+
+.login-form {
+    padding: 28px 40px 35px;
+}
+
+.login-submit-btn,
+#login-submit-btn {
+    width: 100%;
+    height: 44px;
+    margin-top: 8px;
+}
+
+.login-tip {
+    margin-top: 16px;
+    color: var(--color-muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+    .login-tip.is-error {
+        color: var(--color-error);
+    }
+
+@media (max-width: 1000px) {
+    .header {
+        padding: 12px 18px;
+        flex-wrap: wrap;
+    }
+
+    .key-box {
+        flex: 1;
+        min-width: 0;
+    }
+
+    #tester-key-input {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .right-panel {
+        padding: 24px 22px;
+    }
+
+    .item-row {
+        flex-wrap: wrap;
+    }
+
+    .project-submit {
+        margin-top: 80px;
+    }
+}
+
+@media (max-width: 720px) {
+    .header {
+        position: static;
+        min-height: 62px;
+    }
+
+    .header-right {
+        max-width: 100%;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .key-box {
+        flex-basis: 100%;
+    }
+
+    .content {
+        display: block;
+        min-height: 0;
+    }
+
+    .left-panel {
+        width: 100%;
+        padding: 14px;
+        border-right: 0;
+        border-bottom: 1px solid var(--color-border-light);
+    }
+
+        .left-panel h3 {
+            margin-bottom: 8px;
+        }
+
+    .right-panel {
+        padding: 22px 14px;
+    }
+
+    .page-title {
+        font-size: 22px;
+    }
+
+    .summary-card {
+        grid-template-columns: 1fr;
+    }
+
+    .row-right {
+        flex-wrap: wrap;
+        flex-shrink: 1;
+    }
+
+    .item-row .row-right,
+    .request-row .row-right {
+        width: 100%;
+    }
+
+    .profile-heading {
+        gap: 14px;
+    }
+
+    .profile-avatar {
+        width: 64px;
+        height: 64px;
+        font-size: 23px;
+    }
+
+    .project-submit {
+        margin-top: 48px;
+        padding-top: 24px;
+    }
+
+    .history-row {
+        align-items: flex-start;
+        padding: 14px 16px;
+    }
+}
+
+@media (max-width: 520px) {
+    .project-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+        .project-actions .back-btn {
+            width: 100%;
+        }
+
+    .history-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .history-status {
+        align-self: flex-start;
+    }
+
+    .login-top,
+    .login-form {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+}
+
+@media (max-width: 420px) {
+    .participant-row {
+        flex-wrap: wrap;
+    }
+
+    .participants-header {
+        grid-template-columns: 28px 1fr auto;
+        font-size: 10px;
+    }
+
+    .participants-table .row-left {
+        column-gap: 8px;
+    }
+}
+
+/* Стили обновлённого экрана подробностей проекта */
+.project-detail-page {
+    max-width: 1280px;
+}
+
+.project-detail-heading {
+    margin-bottom: 20px;
+    padding-left: 12px;
+    border-left: 4px solid var(--color-primary);
+    color: var(--color-text);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.project-section {
+    padding-bottom: 20px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.project-section .section-title {
+    margin-top: 0;
+    text-transform: none;
+}
+
+.project-link-section .section-title {
+    text-transform: uppercase;
+}
+
+.project-link-field {
+    min-height: 42px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    overflow-wrap: anywhere;
+    color: var(--color-muted);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.project-repository-link {
+    color: var(--color-muted);
+    text-decoration: none;
+}
+
+.project-repository-link:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+.participant-list,
+.ticket-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.participant-row {
+    min-height: 60px;
+}
+
+.participant-number {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-round);
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.selected-user {
+    min-width: 0;
+}
+
+.selected-user-info {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ticket-card {
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-row);
+}
+
+.project-detail-page .ticket-row {
+    min-height: 64px;
+    padding: 10px 18px;
+    display: grid;
+    grid-template-columns: 28px minmax(100px, 1fr) minmax(120px, 1.2fr) minmax(90px, 0.9fr) minmax(130px, 1.2fr) minmax(180px, 1.6fr) auto auto 34px;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.ticket-cell {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ticket-cell::before {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--color-muted);
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.ticket-id::before {
+    content: 'ID';
+}
+
+.ticket-worker::before {
+    content: 'КТО ИСПРАВЛЯЕТ';
+}
+
+.ticket-commit {
+    color: var(--color-muted);
+}
+
+.ticket-commit::before {
+    content: 'КОММИТ';
+}
+
+.ticket-status-pending,
+.ticket-status-check,
+.ticket-status-unknown {
+    color: var(--color-warning);
+    background-color: var(--color-warning-bg);
+    border: 1px solid var(--color-warning-border);
+}
+
+.ticket-status-accepted {
+    color: var(--color-success);
+    background-color: var(--color-success-bg);
+    border: 1px solid var(--color-success-border);
+}
+
+.ticket-status-rejected {
+    color: var(--color-danger);
+    background-color: #fdecec;
+    border: 1px solid #f5baba;
+}
+
+.ticket-select-btn.selected {
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+    border-color: var(--color-primary-border);
+}
+
+.ticket-selected {
+    border-color: var(--color-primary-border);
+}
+
+.ticket-expanded-content {
+    padding: 14px 18px 16px;
+    border-top: 1px solid var(--color-border);
+}
+
+.ticket-expanded-content p {
+    margin: 0 0 10px;
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.ticket-expanded-content p:last-of-type {
+    margin-bottom: 14px;
+}
+
+.ticket-image {
+    width: 224px;
+    max-width: 100%;
+    height: 140px;
+    display: block;
+    object-fit: cover;
+    background-color: var(--color-bg);
+}
+
+.ticket-toggle-btn {
+    justify-self: end;
+}
+
+@media (max-width: 1000px) {
+    .project-detail-page .ticket-row {
+        grid-template-columns: 28px repeat(4, minmax(100px, 1fr));
+    }
+
+    .ticket-row .ticket-commit,
+    .ticket-row .status-tag,
+    .ticket-row .ticket-toggle-btn,
+    .ticket-row .ticket-select-btn {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 720px) {
+    .project-detail-heading {
+        font-size: 22px;
+    }
+
+    .project-detail-page .ticket-row {
+        grid-template-columns: 28px repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .ticket-row .num-circle {
+        grid-row: span 2;
+    }
+
+    .ticket-row .ticket-toggle-btn {
+        justify-self: start;
+    }
+
+    .ticket-row .ticket-select-btn {
+        justify-self: end;
+    }
+}
+
+.project-detail-page {
+    max-width: 1280px;
+}
+
+.project-detail-heading {
+    margin-bottom: 20px;
+    padding-left: 12px;
+    border-left: 4px solid var(--color-primary);
+    color: var(--color-text);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.project-section {
+    padding-bottom: 20px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+    .project-section .section-title {
+        margin-top: 0;
+        text-transform: none;
+    }
+
+.project-link-section .section-title {
+    text-transform: uppercase;
+}
+
+.project-link-field {
+    min-height: 42px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    overflow-wrap: anywhere;
+    color: var(--color-muted);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.project-repository-link {
+    color: var(--color-muted);
+    text-decoration: none;
+}
+
+    .project-repository-link:hover {
+        color: var(--color-primary);
+        text-decoration: underline;
+    }
+
+.participant-list,
+.ticket-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.participant-row {
+    min-height: 60px;
+}
+
+.participant-number {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-round);
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.selected-user {
+    min-width: 0;
+}
+
+.selected-user-info {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ticket-card {
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-row);
+}
+
+.project-detail-page .ticket-row {
+    min-height: 64px;
+    padding: 10px 18px;
+    display: grid;
+    grid-template-columns: 28px minmax(100px, 1fr) minmax(120px, 1.2fr) minmax(90px, 0.9fr) minmax(130px, 1.2fr) minmax(180px, 1.6fr) auto auto 34px;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.ticket-cell {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+    .ticket-cell::before {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--color-muted);
+        font-size: 10px;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+    }
+
+.ticket-id::before {
+    content: 'ID';
+}
+
+.ticket-worker::before {
+    content: 'КТО ИСПРАВЛЯЕТ';
+}
+
+.ticket-commit {
+    color: var(--color-muted);
+}
+
+    .ticket-commit::before {
+        content: 'КОММИТ';
+    }
+
+.ticket-status-pending,
+.ticket-status-check,
+.ticket-status-unknown {
+    color: var(--color-warning);
+    background-color: var(--color-warning-bg);
+    border: 1px solid var(--color-warning-border);
+}
+
+.ticket-status-accepted {
+    color: var(--color-success);
+    background-color: var(--color-success-bg);
+    border: 1px solid var(--color-success-border);
+}
+
+.ticket-status-rejected {
+    color: var(--color-danger);
+    background-color: #fdecec;
+    border: 1px solid #f5baba;
+}
+
+.ticket-select-btn.selected {
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+    border-color: var(--color-primary-border);
+}
+
+.ticket-selected {
+    border-color: var(--color-primary-border);
+}
+
+.ticket-expanded-content {
+    padding: 14px 18px 16px;
+    border-top: 1px solid var(--color-border);
+}
+
+    .ticket-expanded-content p {
+        margin: 0 0 10px;
+        color: var(--color-text);
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+        .ticket-expanded-content p:last-of-type {
+            margin-bottom: 14px;
+        }
+
+.ticket-image {
+    width: 224px;
+    max-width: 100%;
+    height: 140px;
+    display: block;
+    object-fit: cover;
+    background-color: var(--color-bg);
+}
+
+.ticket-toggle-btn {
+    justify-self: end;
+}
+
+@media (max-width: 1000px) {
+    .project-detail-page .ticket-row {
+        grid-template-columns: 28px repeat(4, minmax(100px, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .project-detail-heading {
+        font-size: 22px;
+    }
+
+    .project-detail-page .ticket-row {
+        grid-template-columns: 28px repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .project-detail-page .ticket-row .num-circle {
+        grid-row: span 2;
+    }
+
+    .project-detail-page .ticket-row .ticket-toggle-btn {
+        justify-self: start;
+    }
+
+    .project-detail-page .ticket-row .ticket-select-btn {
+        justify-self: end;
+    }
+}
+
+/* Совместимость с существующими страницами проекта */
+.input-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon i {
+    position: absolute;
+    left: 14px;
+    z-index: 1;
+    color: var(--color-muted);
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.input-icon .input {
+    padding-left: 38px;
+}
+
+.normal-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-text);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.short-field {
+    max-width: 320px;
+}
+
+.create-btn {
+    display: flex;
+    width: fit-content;
+    min-width: 138px;
+    min-height: 42px;
+    margin-top: 20px;
+}
+
+.language-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.language-field-icon,
+.language-field-arrow {
+    position: absolute;
+    z-index: 1;
+    color: var(--color-muted);
+    pointer-events: none;
+}
+
+.language-field-icon {
+    left: 14px;
+}
+
+.language-field-arrow {
+    right: 14px;
+}
+
+.language-select {
+    appearance: none;
+    padding-left: 38px;
+    padding-right: 38px;
+    cursor: pointer;
+}
+
+.description-text {
+    margin: 26px 0 18px;
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+.warning-text {
+    color: var(--color-warning);
+}
+
+.ticket-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.ticket-info span {
+    color: var(--color-muted);
+    font-size: 10px;
+    letter-spacing: 0.8px;
+}
+
+.ticket-info strong {
+    overflow-wrap: anywhere;
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.ticket-description {
+    padding: 14px 18px 16px;
+    border-top: 1px solid var(--color-border);
+}
+
+.ticket-description p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.ticket-description p span {
+    padding: 2px 7px;
+    margin-right: 6px;
+    border: 1px solid var(--color-warning-border);
+    border-radius: 3px;
+    color: var(--color-warning);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.media-actions {
+    display: flex;
+    gap: 12px;
+    margin: 16px 0 12px;
+}
+
+.media-actions button {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-muted);
+    background-color: var(--color-surface);
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.media-actions button:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary-border);
+}
+
+.media-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.media-preview div {
+    width: 184px;
+    max-width: 100%;
+    height: 130px;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    background:
+        linear-gradient(to bottom right, transparent 49.5%, var(--color-border) 49.5%, var(--color-border) 50.5%, transparent 50.5%),
+        linear-gradient(to bottom left, transparent 49.5%, var(--color-border) 49.5%, var(--color-border) 50.5%, transparent 50.5%);
+}
+
+.media-preview div + div {
+    width: 328px;
+}
+
+.ticket-file-name {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 6px 10px;
+    margin: 0 8px 8px 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.commit-history-page {
+    max-width: none;
+}
+
+#commit-history-message:empty {
+    display: none;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.history-row {
+    min-height: 64px;
+    padding: 12px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-row);
+}
+
+.history-row-left,
+.history-commit-info {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.history-commit-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.history-project-name {
+    overflow-wrap: anywhere;
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.history-status {
+    min-width: 92px;
+    justify-content: center;
+}
+
+.status-sent {
+    color: var(--color-sent);
+    background-color: var(--color-sent-bg);
+    border-color: var(--color-sent-border);
+}
+
+.status-checked {
+    color: var(--color-checked);
+    background-color: var(--color-checked-bg);
+    border-color: var(--color-checked-border);
+}
+
+.header-right,
+.key-box .input,
+.page-heading-row > *,
+.row-right,
+.selected-user-info {
+    min-width: 0;
+}
+
+.key-box {
+    flex-wrap: wrap;
+}
+
+.key-box .form-message {
+    flex-basis: 100%;
+    margin-top: 0;
+}
+
+.page-heading-row,
+.row-right {
+    flex-wrap: wrap;
+}
+
+.row-right {
+    max-width: 100%;
+    flex-shrink: 1;
+}
+
+.form-message,
+.project-detail-heading,
+.status-tag,
+.notification-card,
+.profile-heading,
+.summary-card,
+.history-row,
+.ticket-expanded-content {
+    overflow-wrap: anywhere;
+}
+
+.status-tag,
+:where(.btn, .more-btn, .delete-btn, .accept-btn, .reject-btn, .add-btn, .back-btn) {
+    max-width: 100%;
+}
+
+.ticket-row button {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.ticket-row .ticket-toggle-btn:focus-visible {
+    outline-offset: 2px;
+}
+
+.project-detail-page .ticket-row {
+    grid-template-columns: 28px repeat(5, minmax(0, 1fr));
+}
+
+.project-detail-page .ticket-row > :is(.status-tag, button) {
+    grid-row: 2;
+    width: fit-content;
+    justify-self: start;
+}
+
+.project-detail-page .ticket-row > .status-tag {
+    grid-column: 2;
+    white-space: normal;
+}
+
+.project-detail-page .ticket-row > .ticket-toggle-btn {
+    grid-column: 3;
+}
+
+.project-detail-page .ticket-row > :is(.take-ticket-btn, .pass-ticket-btn) {
+    grid-column: 4 / span 2;
+}
+
+.project-detail-page .ticket-row > .ticket-select-btn {
+    grid-column: 6;
+}
+
+@media (max-width: 1100px) {
+    .project-detail-page .ticket-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .project-detail-page .ticket-row > :is(.num-circle, .status-tag, button) {
+        grid-area: auto;
+    }
+}
+
+@media (max-width: 720px) {
+    .header-right {
+        flex: 1 1 100%;
+    }
+
+    #tester-key-input {
+        flex: 1;
+        max-width: none;
+    }
+
+    .left-panel {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+    }
+
+    .left-panel h3 {
+        grid-column: 1 / -1;
+    }
+
+    .left-panel .tab-btn {
+        min-height: 42px;
+        height: auto;
+        padding: 6px 8px;
+        overflow-wrap: anywhere;
+    }
+
+    .project-detail-page .ticket-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 12px;
+    }
+
+    .project-detail-page .ticket-row > :is(.num-circle, .status-tag, button) {
+        grid-area: auto;
+    }
+
+    .ticket-file-name,
+    .selected-user-info {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .item-row,
+    .request-row,
+    .history-row,
+    .form-card,
+    .profile-card,
+    .success-card,
+    .notification-card {
+        padding-inline: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание проекта</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="projects.html" class="logo">
+            <span class="logo-title">/gorynych</span>
+            <span class="logo-sub">платформа тестирования</span>
+        </a>
+
+        <div class="header-right">
+            <a href="profile.html" id="profile-btn" aria-label="Мой профиль">МК</a>
+            <a href="notifications.html" id="notify-btn" aria-label="Уведомления">
+                <i class="ri-notification-3-line"></i>
+            </a>
+            <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="left-panel">
+            <h3>ВКЛАДКИ</h3>
+            <a href="projects.html" class="tab-btn active" id="tab-projects">
+                <i class="ri-folder-line"></i> Проекты
+            </a>
+        </div>
+
+        <div class="right-panel" id="rightPanel">
+            <a href="projects.html" class="back-btn">
+                <i class="ri-arrow-left-line"></i> НАЗАД
+            </a>
+
+            <h2 class="page-title">СОЗДАНИЕ ПРОЕКТА</h2>
+
+            <form class="form-card" id="project-form" method="post">
+                <div class="field-block">
+                    <label for="project-name">НАЗВАНИЕ</label>
+                    <input type="text" class="input" id="project-name"
+                           placeholder="Название проекта" maxlength="150" required>
+                </div>
+
+                <div class="field-block">
+                    <label for="gitlab-link">ССЫЛКА НА РЕПОЗИТОРИЙ GITHUB</label>
+                    <input type="url" class="input" id="gitlab-link"
+                           placeholder="https://github.com/team/project" required>
+                </div>
+
+                <div class="field-block">
+                    <label for="project-initial-commit">ID ИСХОДНОГО КОММИТА GITHUB</label>
+                    <input type="text" class="input" id="project-initial-commit"
+                           placeholder="Хеш коммита, с которого тестируем проект" maxlength="100" required autocomplete="off">
+                </div>
+
+                <div class="field-block">
+                    <label for="project-language">ЯЗЫК ПРОГРАММИРОВАНИЯ</label>
+                    <div class="language-field">
+                        <i class="ri-code-s-slash-line language-field-icon" aria-hidden="true"></i>
+
+                        <select class="input language-select" id="project-language" required>
+                            <option value="" selected disabled>Выберите язык</option>
+                            <option value="CPlus">C++</option>
+                            <option value="CSharp">C#</option>
+                            <option value="Java">Java</option>
+                            <option value="JavaScritp">JavaScript</option>
+                        </select>
+
+                        <i class="ri-arrow-down-s-line language-field-arrow" aria-hidden="true"></i>
+                    </div>
+                </div>
+
+                <p class="form-caption">СОКОМАНДНИКИ</p>
+
+                <div class="participants-table">
+                    <div class="participants-header">
+                        <span>№</span>
+                        <span>УЧАСТНИК</span>
+                        <span>ДЕЙСТВИЕ</span>
+                    </div>
+
+                    <div id="selected-participants">
+                        <p class="participants-empty">Пока никто не выбран.</p>
+                    </div>
+                </div>
+
+                <div class="participant-picker">
+                    <button type="button" class="add-btn" id="add-participant-btn"
+                            aria-controls="user-picker" aria-expanded="false">
+                        <i class="ri-add-line" aria-hidden="true"></i>
+                        Добавить участника
+                    </button>
+
+                    <div class="user-picker" id="user-picker" hidden>
+                        <div class="user-picker-title">
+                            <span>ВЫБЕРИТЕ ПОЛЬЗОВАТЕЛЯ</span>
+                            <button type="button" class="user-picker-close" id="close-user-picker"
+                                    aria-label="Закрыть список">
+                                <i class="ri-close-line" aria-hidden="true"></i>
+                            </button>
+                        </div>
+
+                        <div class="user-picker-search">
+                            <i class="ri-search-line" aria-hidden="true"></i>
+                            <input type="search" class="input" id="user-search"
+                                   placeholder="Имя или email" aria-label="Поиск пользователей">
+                        </div>
+
+                        <div class="user-list" id="user-list" aria-live="polite">Откройте список участников для загрузки пользователей.</div>
+                    </div>
+                </div>
+
+                <p class="form-message" id="project-message" role="status"></p>
+
+                <button type="submit" class="btn create-btn" id="create-project-btn">
+                    СОЗДАТЬ
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/scripts/api.js" defer></script>
+    <script src="/scripts/auth.js" defer></script>
+    <script src="/scripts/createProject.js" defer></script>
+</body>
+</html>

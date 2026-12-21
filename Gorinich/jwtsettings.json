@@ -1,0 +1,9 @@
+{
+  "Jwt": {
+    "Key": "Hi-it-s-me-it-s-Verity-your-crazy-friend-I-know-about-a-million-things",
+    "Issuer": "BugticketsSite",
+    "Audience": "BugticketsSite",
+    "ExpiresMinutes": 60
+  }
+
+}
