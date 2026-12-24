@@ -109,7 +109,10 @@ async function loadUsers() {
             throw new Error('Сервер вернул некорректный список пользователей.');
         }
         const currentUserId = sessionStorage.getItem('gorynych.userId')?.toLowerCase();
-        availableUsers = users.filter(user => user.id.toLowerCase() !== currentUserId);
+        availableUsers = users.filter(user => {
+            const role = String(user.role || '').toUpperCase();
+            return user.id.toLowerCase() !== currentUserId && role !== 'ADMIN';
+        });
     } catch (error) {
         let role;
         try { role = JSON.parse(sessionStorage.getItem('gorynych.user') || 'null')?.role; } catch { role = null; }
