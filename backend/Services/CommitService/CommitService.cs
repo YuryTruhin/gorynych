@@ -113,7 +113,7 @@ namespace Gorinich.Services.CommitService
                     Id = c.Id,
                     GitId = c.GitId,
                     ProjectName = c.Project.Name,
-                    TicketsCount = 0
+                    TicketsCount = 0,
                     Status = c.Status.ToString()
                 })
                 .ToListAsync(ct);
@@ -137,7 +137,7 @@ namespace Gorinich.Services.CommitService
                     Id = c.Id,
                     GitId = c.GitId,
                     ProjectName = c.Project.Name,
-                    TicketsCount = 0
+                    TicketsCount = 0,
                     Status = c.Status.ToString()
                 })
                 .ToListAsync(ct);
