@@ -139,7 +139,7 @@ namespace Gorinich.Services.TicketService
                 {
                     Id = t.id.ToString(),
                     DeadLine = t.Deadline,
-                    WorkerName = t.Member.User.Name,
+                    WorkerName = t.Member != null ? t.Member.User.Name : null,
                     Description = t.Description,
                     Reason = t.Justification,
                     Priority = t.Priopity,
