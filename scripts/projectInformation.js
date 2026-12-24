@@ -538,7 +538,11 @@ function connectInviteParticipant(projectId) {
             if (!Array.isArray(users) || users.some(user => typeof user?.id !== 'string' || !user.id.trim())) {
                 throw new Error('Сервер вернул некорректный список пользователей.');
             }
-            const candidates = users.filter(user => user.id.toLowerCase() !== sessionStorage.getItem(userIdKey)?.toLowerCase());
+            const currentUserId = sessionStorage.getItem(userIdKey)?.toLowerCase();
+            const candidates = users.filter(user => {
+                const role = String(user.role || '').toUpperCase();
+                return user.id.toLowerCase() !== currentUserId && role !== 'ADMIN';
+            });
             if (!candidates.length) {
                 showDetailMessage('project-detail-message', 'Пользователи для приглашения не найдены.', true);
                 return;
