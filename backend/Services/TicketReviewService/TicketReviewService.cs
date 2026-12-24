@@ -147,5 +147,17 @@ namespace Gorinich.Services.TicketReviewService
 
             await _context.SaveChangesAsync(ct);
         }
+        private async Task UpdateCommitStatus(Guid commitId, CancellationToken ct)
+        {
+            var hasTicketsOnReview = await _context.Tickets
+                .AnyAsync(t => t.CommitId == commitId && t.status == TicketStatus.Chek, ct);
+        
+            if (!hasTicketsOnReview)
+            {
+                await _context.Commits
+                    .Where(c => c.Id == commitId)
+                    .ExecuteUpdateAsync(s => s.SetProperty(c => c.Status, CommitStatus.Checked), ct);
+            }
+        }
     }
 }
