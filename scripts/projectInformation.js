@@ -342,7 +342,8 @@ function createTicketCard(ticket, index, selectedTickets) {
     const reviewStatus = getTicketReviewStatus(ticket.review);
     const [statusLabel, statusClass] = reviewStatus || getTicketStatus(ticket.status);
     const status = makeDetailElement('span', `status-tag ${statusClass}`, statusLabel);
-    const canManage = ticketAssignmentsAvailable && String(getProjectUser()?.role || '').toUpperCase() === 'EXECUTOR';
+    const role = String(getProjectUser()?.role || '').toUpperCase();
+    const canManage = ticketAssignmentsAvailable && (role === 'EXECUTOR' || role === 'TESTER');
     const pending = isTicketStatus(ticket.status, 'PENDING');
     const canSelectForCommit = canManage && pending && getOwnedTicketIds(ticket.projectId).has(ticket.id);
     const canTake = canManage && pending && ticket.workerName === null && !canSelectForCommit;
@@ -724,7 +725,7 @@ async function loadProjectInformation() {
             tickets = await api.get(`/api/Ticket/${encodeURIComponent(projectId)}`, { cache: 'no-store' });
             if (!isTicketList(tickets)) throw new Error('Сервер вернул некорректный список тикетов.');
             ticketAssignmentsAvailable = hasTicketAssignments(tickets);
-            if (!ticketAssignmentsAvailable && role === 'EXECUTOR') {
+            if (!ticketAssignmentsAvailable && (role === 'EXECUTOR' || role === 'TESTER')) {
                 showDetailMessage('ticket-action-message', 'Сведения о назначениях отсутствуют. Управление назначением тикетов отключено.', true);
             }
         } catch (error) {
@@ -732,7 +733,7 @@ async function loadProjectInformation() {
             showDetailMessage('ticket-action-message', error.message || 'Не удалось загрузить полные сведения о тикетах.', true);
         }
         const commitForm = getElement('project-commit-form');
-        if (commitForm) commitForm.hidden = role !== 'EXECUTOR' || !ticketAssignmentsAvailable;
+        if (commitForm) commitForm.hidden = (role !== 'EXECUTOR' && role !== 'TESTER') || !ticketAssignmentsAvailable;
         if (ticketAssignmentsAvailable) syncTicketSelection(tickets, projectId, selectedTickets);
         else selectedTickets.clear();
         await showProjectTickets(tickets, projectId, selectedTickets);
