@@ -6,5 +6,6 @@
         public string GitId { get; set; }
         public string ProjectName { get; set; }
         public int TicketsCount { get; set; }
+        public string Status { get; set; }
     }
 }
