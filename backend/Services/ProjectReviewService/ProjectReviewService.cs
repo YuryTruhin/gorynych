@@ -72,6 +72,10 @@ namespace Gorinich.Services.ProjectReviewService
             }
 
             await _appDBContext.SaveChangesAsync(ct);
+
+            await _appDBContext.Commits
+                .Where(c => c.ProjectId == projectId)
+                .ExecuteUpdateAsync(s => s.SetProperty(c => c.Status, CommitStatus.Checked), ct);
         }
     }
 }
