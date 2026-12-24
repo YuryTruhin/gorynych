@@ -70,6 +70,8 @@ namespace Gorinich.Services.TicketReviewService
             _context.TicketReviews.Add(review);
 
             await _context.SaveChangesAsync(ct);
+            
+            await UpdateCommitStatus(ticket.CommitId, ct);
 
             return review.Id;
         }
@@ -146,6 +148,8 @@ namespace Gorinich.Services.TicketReviewService
             ticket.status = reviewData.Decision;
 
             await _context.SaveChangesAsync(ct);
+
+            await UpdateCommitStatus(ticket.CommitId, ct);
         }
         private async Task UpdateCommitStatus(Guid commitId, CancellationToken ct)
         {
