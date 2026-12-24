@@ -73,10 +73,16 @@ namespace Gorinich.Services.IviteService
                 throw new BadRequestException("Нельзя пригласить самого себя");
             }
 
-            if (!await _context.Users.AnyAsync(u => u.Id == userId, ct))
-            {
+            var invitedUser = await _context.Users
+                .Where(u => u.Id == userId)
+                .Select(u => new { u.Role })
+                .FirstOrDefaultAsync(ct);
+            
+            if (invitedUser == null)
                 throw new NotFoundException($"Пользователь {userId} не найден");
-            }
+            
+            if (invitedUser.Role == Gorinich.Data.UserRole.ADMIN)
+                throw new BadRequestException("Администратора нельзя пригласить в проект");
 
             if (await _context.Members.AnyAsync(m => m.UserId == userId && m.ProjectId == projectId, ct))
             {
