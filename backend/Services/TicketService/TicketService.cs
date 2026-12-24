@@ -362,7 +362,7 @@ namespace Gorinich.Services.TicketService
             if (access == null)
                 throw new NotFoundException("Тикет не найден");
 
-            if (access.Role != Gorinich.Data.UserRole.EXECUTOR || access.MemberRole == null)
+            if (access.Role != Gorinich.Data.UserRole.EXECUTOR && access.Role != Gorinich.Data.UserRole.TESTER || access.MemberRole == null)
                 throw new UnauthorizedException("Взять или освободить тикет может только участник проекта с ролью исполнителя");
 
             if (access.AssignedUserId != null && access.AssignedUserId != userId)
