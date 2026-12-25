@@ -67,19 +67,49 @@ async function createTicket() {
         return;
     }
 
+    const selectedFiles = [];
+    const preview = document.getElementById('ticket-media-preview');
     const attachFileButton = document.querySelector('.media-actions button[aria-label="Прикрепить файл"]');
-    attachFileButton?.addEventListener('click', () => fileInput?.click());
-    fileInput?.addEventListener('change', () => {
-        const preview = document.getElementById('ticket-media-preview');
+    
+    function renderSelectedFiles() {
         if (!preview) return;
         preview.replaceChildren();
-        Array.from(fileInput.files || []).forEach(file => {
+    
+        selectedFiles.forEach((file, index) => {
             const item = document.createElement('span');
             item.className = 'ticket-file-name';
-            item.textContent = `${file.name} (${Math.ceil(file.size / 1024)} КБ)`;
+            item.textContent = `${file.name} (${Math.ceil(file.size / 1024)} КБ) `;
+    
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'circle-btn';
+            remove.textContent = '×';
+            remove.setAttribute('aria-label', `Открепить ${file.name}`);
+            remove.addEventListener('click', () => {
+                selectedFiles.splice(index, 1);
+                renderSelectedFiles();
+                showTicketMessage(`Выбрано файлов: ${selectedFiles.length}.`);
+            });
+    
+            item.append(remove);
             preview.append(item);
         });
-        if (fileInput.files.length) showTicketMessage(`Выбрано файлов: ${fileInput.files.length}.`);
+    }
+    
+    attachFileButton?.addEventListener('click', () => fileInput?.click());
+    
+    fileInput?.addEventListener('change', () => {
+        const files = Array.from(fileInput.files);
+        fileInput.value = '';
+    
+        if (selectedFiles.length + files.length > 5) {
+            showTicketMessage('Можно прикрепить не более 5 файлов.', true);
+            return;
+        }
+    
+        selectedFiles.push(...files);
+        renderSelectedFiles();
+        showTicketMessage(`Выбрано файлов: ${selectedFiles.length}.`);
     });
 
     if (!button) return;
