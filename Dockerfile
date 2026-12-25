@@ -14,7 +14,8 @@ FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
 WORKDIR /app/backend
 
 RUN mkdir -p /app/backend/uploads \
-    && chown -R app:app /app
+    && chown -R app:app /app \
+    && chmod -R u+rwX /app/backend/uploads
 
 COPY --from=build --chown=app:app /publish/ ./
 COPY --chown=app:app html/ /app/html/
