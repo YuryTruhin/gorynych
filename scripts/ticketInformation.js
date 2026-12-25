@@ -211,8 +211,55 @@ async function showExistingTicket(ticketId, projectId, commitId) {
             if (input) input.readOnly = true;
         });
         document.querySelector('.media-actions')?.remove();
-        document.querySelector('.media-preview')?.remove();
         document.getElementById('ticket-files')?.remove();
+        
+        const preview = document.getElementById('ticket-media-preview');
+        
+        if (preview) {
+            const label = preview.closest('.field-block')?.querySelector('.normal-label');
+            if (label) label.textContent = 'Вложения';
+        
+            preview.replaceChildren();
+        
+            const attachments = Array.isArray(ticket.attachments) ? ticket.attachments : [];
+        
+            if (!attachments.length) {
+                preview.textContent = 'Нет прикреплённых файлов.';
+            }
+        
+            for (const file of attachments) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'more-btn';
+                button.textContent = `Скачать: ${file.name || 'Вложение'}`;
+        
+                button.addEventListener('click', async () => {
+                    button.disabled = true;
+        
+                    try {
+                        const blob = await api.request(
+                            `/api/Ticket/attachment/${encodeURIComponent(file.id)}`,
+                            { responseType: 'blob' }
+                        );
+        
+                        const url = URL.createObjectURL(blob);
+                        const link = document.createElement('a');
+                        link.href = url;
+                        link.download = file.name || 'attachment';
+                        document.body.append(link);
+                        link.click();
+                        link.remove();
+                        setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    } catch (error) {
+                        showTicketMessage(error.message || 'Не удалось скачать файл.', true);
+                    } finally {
+                        button.disabled = false;
+                    }
+                });
+        
+                preview.append(button);
+            }
+        }
         showTicketMessage(`Статус тикета: ${ticket.status || 'не указан'}`);
     } catch (error) {
         showTicketMessage(error.message || 'Не удалось загрузить тикет.', true);
