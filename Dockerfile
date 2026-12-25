@@ -11,21 +11,21 @@ RUN dotnet publish backend/Gorinich.csproj \
     --output /publish
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
+USER root
 WORKDIR /app/backend
 
-RUN mkdir -p /app/backend/uploads \
-    && chown -R app:app /app \
-    && chmod -R u+rwX /app/backend/uploads
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends gosu \
+    && rm -rf /var/lib/apt/lists/*
 
-COPY --from=build --chown=app:app /publish/ ./
-COPY --chown=app:app html/ /app/html/
-COPY --chown=app:app scripts/ /app/scripts/
-COPY --chown=app:app CSS/ /app/CSS/
-COPY --chown=app:app docker-entrypoint.sh /app/docker-entrypoint.sh
+COPY --from=build /publish/ ./
+COPY html/ /app/html/
+COPY scripts/ /app/scripts/
+COPY CSS/ /app/CSS/
+COPY docker-entrypoint.sh /app/docker-entrypoint.sh
 
 ENV ASPNETCORE_ENVIRONMENT=Production
 ENV ASPNETCORE_HTTP_PORTS=8080
 EXPOSE 8080
 
-USER app
 ENTRYPOINT ["sh", "/app/docker-entrypoint.sh"]
