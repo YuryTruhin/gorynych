@@ -14,4 +14,8 @@ export Jwt__Issuer="${JWT_ISSUER:-Gorynych}"
 export Jwt__Audience="${JWT_AUDIENCE:-Gorynych}"
 export Jwt__ExpiresMinutes="${JWT_EXPIRES_MINUTES:-60}"
 
+mkdir -p /app/backend/uploads
+chown -R app:app /app/backend/uploads
+chmod -R u+rwX /app/backend/uploads
+
 exec dotnet Gorinich.dll --urls "http://0.0.0.0:${PORT:-8080}"
