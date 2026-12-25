@@ -99,7 +99,7 @@ async function createTicket() {
     attachFileButton?.addEventListener('click', () => fileInput?.click());
     
     fileInput?.addEventListener('change', () => {
-        const files = Array.from(fileInput.files);
+        const files = Array.from(fileInput.files || []);
         fileInput.value = '';
     
         if (selectedFiles.length + files.length > 5) {
