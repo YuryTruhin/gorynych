@@ -142,9 +142,7 @@ async function createTicket() {
         formData.append('Priority', document.getElementById('ticket-priority').value || '0');
         formData.append('Deadline', `${deadline}T12:00:00Z`);
 
-        if (fileInput) {
-            Array.from(fileInput.files).forEach(file => formData.append('Files', file));
-        }
+        selectedFiles.forEach(file => formData.append('Files', file));
 
         button.disabled = true;
         showTicketMessage('Сохраняем тикет…');
