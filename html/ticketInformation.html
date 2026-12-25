@@ -15,8 +15,8 @@
         </a>
 
         <div class="header-right">
-            <a href="profile.html" id="profile-btn" aria-label="Мой профиль">МК</a>
-            <a href="notifications.html" id="notify-btn" aria-label="Уведомления">
+            <a href="profile.html" id="profile-btn">МК</a>
+            <a href="notifications.html" id="notify-btn">
                 <i class="ri-notification-3-line"></i>
             </a>
             <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
@@ -35,21 +35,23 @@
         </div>
 
         <div class="right-panel" id="rightPanel">
-            <a class="back-btn" id="ticket-back-link" href="projects.html">
-                <i class="ri-arrow-left-line"></i> НАЗАД
-            </a>
+            <form action="checkInformation.html">
+                <button class="back-btn">
+                    <i class="ri-arrow-left-line"></i> НАЗАД
+                </button>
+            </form>
 
             <div class="form-card">
-                <h2 class="page-title">Создание баг-тикета</h2>
+                <h2 class="page-title">Тикет № 11231</h2>
 
-                <div class="field-block" id="ticket-project-field">
+                <div class="field-block">
                     <label for="ticket-project-link">ССЫЛКА НА ПРОЕКТ</label>
-                    <input type="url" class="input" id="ticket-project-link" readonly>
+                    <input type="url" class="input" id="ticket-project-link" value="https://gitlab.com/project">
                 </div>
 
-                <div class="field-block" id="ticket-commit-field">
+                <div class="field-block">
                     <label for="ticket-commit-id">ID КОММИТА</label>
-                    <input type="text" class="input" id="ticket-commit-id" readonly>
+                    <input type="text" class="input" id="ticket-commit-id" value="2432443">
                 </div>
 
                 <hr>
@@ -58,7 +60,7 @@
                     <label class="normal-label" for="ticket-deadline">Дата и время дедлайна</label>
                     <div class="input-icon">
                         <i class="ri-calendar-line"></i>
-                        <input type="date" class="input" id="ticket-deadline" required>
+                        <input type="text" class="input" id="ticket-deadline" value="01.01.2026">
                     </div>
                 </div>
 
@@ -76,25 +78,25 @@
                     <div class="normal-label">Прикрепить медиа</div>
 
                     <div class="media-actions">
-                        <button type="button" aria-label="Прикрепить файл"><i class="ri-attachment-2"></i></button>
+                        <button aria-label="Прикрепить файл"><i class="ri-attachment-2"></i></button>
+                        <button aria-label="Добавить ссылку"><i class="ri-link"></i></button>
+                        <button aria-label="Добавить эмодзи"><i class="ri-emotion-line"></i></button>
                     </div>
 
-                    <div class="media-preview" id="ticket-media-preview" aria-live="polite"></div>
+                    <div class="media-preview">
+                        <div></div>
+                        <div></div>
+                    </div>
                 </div>
 
                 <div class="field-block short-field">
                     <label class="normal-label" for="ticket-priority">Установить приоритет</label>
                     <input type="number" class="input" id="ticket-priority" placeholder="Номер">
-                    <input type="file" id="ticket-files" multiple hidden>
                 </div>
 
-                <button class="btn submit-btn" type="button">СОХРАНИТЬ</button>
+                <button class="btn submit-btn">СОХРАНИТЬ</button>
             </div>
         </div>
     </div>
-
-    <script src="/scripts/api.js" defer></script>
-    <script src="/scripts/auth.js" defer></script>
-    <script src="/scripts/ticketInformation.js" defer></script>
 </body>
 </html>

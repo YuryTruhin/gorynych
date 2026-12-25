@@ -11,7 +11,7 @@
     <div class="login-page">
         <div class="login-box">
             <div class="login-top">
-                <a href="/html/login.html" class="logo">
+                <a href="#" class="logo">
                     <span class="logo-title">/gorynych</span>
                     <span class="logo-sub">платформа тестирования</span>
                 </a>
@@ -22,32 +22,27 @@
                 </div>
             </div>
 
-            <form class="login-form" id="login-form" method="post">
+            <div class="login-form">
                 <div class="field-block">
-                    <label for="login-input">EMAIL</label>
+                    <label>ЛОГИН</label>
                     <div class="input-icon">
-                        <input class="input" id="login-input" type="email" required
-                               placeholder="Email" autocomplete="username">
+                        <i class="ri-user-line"></i>
+                        <input type="text" class="input" id="login-input" placeholder="Логин">
                     </div>
                 </div>
 
                 <div class="field-block">
-                    <label for="password-input">ПАРОЛЬ</label>
+                    <label>ПАРОЛЬ</label>
                     <div class="input-icon">
-                        <input class="input" id="password-input" type="password" required
-                               placeholder="Пароль" autocomplete="current-password">
+                        <i class="ri-lock-line"></i>
+                        <input type="password" class="input" id="password-input" placeholder="Пароль">
                     </div>
                 </div>
 
-                <button class="btn" id="login-submit-btn" type="submit">ВОЙТИ</button>
-                <p class="login-tip" id="login-message" role="status">
-                    Войдите с вашим email и паролем
-                </p>
-            </form>
+                <button class="btn" id="login-submit-btn">ВОЙТИ</button>
+                <p class="login-tip">Войдите с вашим логином и паролем</p>
+            </div>
         </div>
     </div>
-
-    <script src="/scripts/api.js" defer></script>
-    <script src="/scripts/auth.js" defer></script>
 </body>
 </html>

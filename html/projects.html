@@ -15,8 +15,14 @@
         </a>
 
         <div class="header-right">
-            <a href="profile.html" id="profile-btn" aria-label="Мой профиль">МК</a>
-            <a href="notifications.html" id="notify-btn" aria-label="Уведомления">
+            <div class="key-box">
+                <span>Ключ</span>
+                <input type="text" class="input" id="tester-key-input"
+                       placeholder="Ключ (пропустите, если вы не тестировщик)">
+            </div>
+
+            <a href="profile.html" id="profile-btn">МК</a>
+            <a href="notifications.html" id="notify-btn">
                 <i class="ri-notification-3-line"></i>
             </a>
             <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
@@ -26,26 +32,65 @@
     <div class="content">
         <div class="left-panel">
             <h3>ВКЛАДКИ</h3>
-            <a href="projects.html" class="tab-btn active" id="tab-projects" aria-current="page">
+            <a href="projects.html" class="tab-btn active" id="tab-projects">
                 <i class="ri-folder-line"></i> Проекты
             </a>
         </div>
 
         <div class="right-panel" id="rightPanel">
-            <a href="createProject.html" class="btn" id="create-project-btn">
-                + СОЗДАТЬ ПРОЕКТ
-            </a>
-            <h2 class="page-title">МОИ ПРОЕКТЫ (<span id="projects-count">—</span>)</h2>
+            <button class="btn" id="create-project-btn">+ СОЗДАТЬ ПРОЕКТ</button>
+            <h2 class="page-title">ВСЕ ПРОЕКТЫ</h2>
 
-            <div class="items-list" id="projects-container" aria-live="polite">
-                Загрузка проектов…
+            <div class="items-list" id="projects-container">
+                <div class="item-row" data-id="1">
+                    <div class="row-left">
+                        <span class="num-circle">1</span>
+                        <span class="item-name">ТРЕКЕР ПРИВЫЧЕК</span>
+                    </div>
+                    <div class="row-right">
+                        <span class="status-tag tag-yellow">3 баг-тикета</span>
+                        <button class="more-btn">ПОДРОБНЕЕ</button>
+                        <button class="delete-btn">УДАЛИТЬ</button>
+                    </div>
+                </div>
+
+                <div class="item-row" data-id="2">
+                    <div class="row-left">
+                        <span class="num-circle">2</span>
+                        <span class="item-name">AI ТРЕКЕР КАЛОРИЙ</span>
+                    </div>
+                    <div class="row-right">
+                        <span class="status-tag tag-green">ПРИНЯТО</span>
+                        <button class="more-btn">ПОДРОБНЕЕ</button>
+                        <button class="delete-btn">УДАЛИТЬ</button>
+                    </div>
+                </div>
+
+                <div class="item-row" data-id="3">
+                    <div class="row-left">
+                        <span class="num-circle">3</span>
+                        <span class="item-name">КАЛЬКУЛЯТОР</span>
+                    </div>
+                    <div class="row-right">
+                        <span class="status-tag tag-yellow">3 баг-тикета</span>
+                        <button class="more-btn">ПОДРОБНЕЕ</button>
+                        <button class="delete-btn">УДАЛИТЬ</button>
+                    </div>
+                </div>
+
+                <div class="item-row" data-id="4">
+                    <div class="row-left">
+                        <span class="num-circle">4</span>
+                        <span class="item-name">ПРОЕКТ1111</span>
+                    </div>
+                    <div class="row-right">
+                        <span class="status-tag tag-red">ОТКЛОНЕНО</span>
+                        <button class="more-btn">ПОДРОБНЕЕ</button>
+                        <button class="delete-btn">УДАЛИТЬ</button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-
-    <script src="/scripts/api.js" defer></script>
-    <script src="/scripts/auth.js" defer></script>
-    <script src="/scripts/status.js" defer></script>
-    <script src="/scripts/project.js" defer></script>
 </body>
 </html>

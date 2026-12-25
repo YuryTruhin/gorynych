@@ -15,8 +15,14 @@
         </a>
 
         <div class="header-right">
-            <a href="profile.html" id="profile-btn" aria-label="Мой профиль" aria-current="page">МК</a>
-            <a href="notifications.html" id="notify-btn" aria-label="Уведомления">
+            <div class="key-box">
+                <span>Ключ</span>
+                <input type="text" class="input" id="tester-key-input"
+                       placeholder="Ключ (пропустите, если вы не тестировщик)">
+            </div>
+
+            <a href="profile.html" id="profile-btn">МК</a>
+            <a href="notifications.html" id="notify-btn">
                 <i class="ri-notification-3-line"></i>
             </a>
             <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
@@ -32,47 +38,52 @@
             <a href="check.html" class="tab-btn">
                 <i class="ri-checkbox-circle-line"></i> Проверка
             </a>
-            <a href="profile.html" class="tab-btn active" aria-current="page">
+            <a href="profile.html" class="tab-btn active">
                 <i class="ri-user-line"></i> Обо мне
             </a>
         </div>
 
         <div class="right-panel" id="rightPanel">
-            <a class="back-btn" href="projects.html">
+            <button class="back-btn">
                 <i class="ri-arrow-left-line"></i> НАЗАД
-            </a>
+            </button>
 
             <h2 class="page-title">ОБО МНЕ</h2>
 
             <div class="profile-card">
                 <div class="profile-heading">
-                    <div class="profile-avatar" id="profile-avatar" aria-hidden="true">?</div>
+                    <div class="profile-avatar">ИФ</div>
                     <div>
-                        <h2>Профиль пользователя</h2>
+                        <h2>Имя Фамилия</h2>
                         <p>Профиль пользователя</p>
                     </div>
                 </div>
 
-                <p class="form-message" id="profile-message" role="status" aria-live="polite">Загрузка профиля…</p>
-                <form class="profile-form" id="profile-form" aria-busy="true">
+                <div class="profile-form">
                     <div class="field-block">
                         <label for="profile-name">ИМЯ ФАМИЛИЯ</label>
-                        <input type="text" class="input" id="profile-name" autocomplete="name" required disabled>
+                        <input type="text" class="input" id="profile-name" value="Имя Фамилия">
                     </div>
 
                     <div class="field-block">
                         <label for="profile-email">ПОЧТА</label>
-                        <input type="email" class="input" id="profile-email" autocomplete="email" required disabled>
+                        <input type="email" class="input" id="profile-email" value="test@gmail.com">
                     </div>
 
-                    <button class="btn profile-save-btn" type="submit" disabled>СОХРАНИТЬ</button>
-                </form>
+                    <div class="field-block">
+                        <label for="profile-login">ЛОГИН</label>
+                        <input type="text" class="input" id="profile-login" value="Логин">
+                    </div>
+
+                    <div class="field-block">
+                        <label for="profile-password">ПАРОЛЬ</label>
+                        <input type="password" class="input" id="profile-password" placeholder="••••••••" autocomplete="new-password">
+                    </div>
+
+                    <button class="btn profile-save-btn">СОХРАНИТЬ</button>
+                </div>
             </div>
         </div>
     </div>
-
-    <script src="/scripts/api.js" defer></script>
-    <script src="/scripts/auth.js" defer></script>
-    <script src="/scripts/profile.js" defer></script>
 </body>
 </html>

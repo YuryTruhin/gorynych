@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Информация о проекте</title>
-
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="../CSS/style.css">
 </head>
@@ -16,136 +15,89 @@
         </a>
 
         <div class="header-right">
-            <a href="profile.html" id="profile-btn" aria-label="Мой профиль">МК</a>
+            <div class="key-box">
+                <span>Ключ</span>
+                <input type="text" class="input" id="tester-key-input"
+                       placeholder="Ключ (пропустите, если вы не тестировщик)">
+            </div>
 
-            <a href="notifications.html"
-               id="notify-btn"
-               aria-label="Уведомления">
+            <a href="profile.html" id="profile-btn">МК</a>
+            <a href="notifications.html" id="notify-btn">
                 <i class="ri-notification-3-line"></i>
             </a>
-
-            <a href="login.html" class="btn" id="logout-btn">
-                ВЫХОД
-            </a>
+            <a href="login.html" class="btn" id="logout-btn">ВЫХОД</a>
         </div>
     </header>
 
     <div class="content">
-        <aside class="left-panel">
+        <div class="left-panel">
             <h3>ВКЛАДКИ</h3>
-
-            <a href="projects.html" class="tab-btn active">
-                <i class="ri-folder-line"></i>
-                Проекты
+            <a href="projects.html" class="tab-btn active" id="tab-projects">
+                <i class="ri-folder-line"></i> Проекты
             </a>
-        </aside>
+        </div>
 
-        <main class="right-panel project-detail-page">
-            <h1 class="project-detail-heading"
-                id="project-detail-title">
-                Загрузка проекта…
-            </h1>
-            <div class="project-actions" id="project-actions" hidden>
-                <a class="more-btn" id="project-commit-history-link" href="commitHistory.html">ИСТОРИЯ КОММИТОВ</a>
+        <div class="right-panel" id="rightPanel">
+            <h2 class="page-title">Название проекта</h2>
+
+            <a href="projects.html" class="back-btn">
+                <i class="ri-arrow-left-line"></i> НАЗАД
+            </a>
+
+            <div class="field-block">
+                <label for="project-link">ССЫЛКА НА ПРОЕКТ</label>
+                <input type="url" class="input" id="project-link" placeholder="Ссылка">
             </div>
 
-            <p class="form-message"
-               id="project-detail-message"
-               role="status">
-                Загружаем проект…
-            </p>
+            <h2 class="section-title">Участники</h2>
 
-            <div id="project-detail-content" hidden>
-                <section class="project-section project-link-section">
-                    <h2 class="section-title">
-                        ССЫЛКА НА ПРОЕКТ
-                    </h2>
-
-                    <div class="project-link-field"
-                         id="project-detail-repository">
-                        Ссылка
-                    </div>
-                </section>
-
-                <section class="project-section">
-                    <h2 class="section-title">
-                        Участники
-                    </h2>
-
-                    <div class="participant-list"
-                         id="project-detail-members">
-                    </div>
-
-                    <button type="button"
-                            class="add-btn"
-                            id="add-participant-btn">
-                        <i class="ri-add-line"></i>
-                        Добавить участника
-                    </button>
-                    <button type="button" class="delete-btn" id="delete-project-btn" hidden>
-                        УДАЛИТЬ ПРОЕКТ
-                    </button>
-                </section>
-
-                <section class="project-section tickets-section">
-                    <h2 class="section-title">
-                        Тикеты
-                    </h2>
-
-                    <button type="button" class="btn" id="create-ticket-btn" hidden>
-                        СОЗДАТЬ БАГ-ТИКЕТ
-                    </button>
-
-                    <p class="form-message"
-                       id="ticket-action-message"
-                       role="status">
-                    </p>
-
-                    <div class="ticket-list"
-                         id="project-detail-tickets">
-                    </div>
-                </section>
-
-                <form class="commit-form project-commit-form"
-                      id="project-commit-form"
-                      method="post">
-
-                    <div class="field-block">
-                        <label for="commit-id">
-                            ID КОММИТА С ИСПРАВЛЕНИЯМИ
-                        </label>
-
-                        <input type="text"
-                               class="input"
-                               id="commit-id"
-                               placeholder="ID"
-                               required>
-                    </div>
-
-                    <p class="selected-tickets"
-                       id="selected-tickets-message">
-                        <i class="ri-check-line"></i>
-                        ВЫБРАНО ТИКЕТОВ: 0
-                    </p>
-
-                    <p class="form-message"
-                       id="commit-submit-message"
-                       role="status">
-                    </p>
-
-                    <button type="submit"
-                            class="btn submit-btn"
-                            id="commit-submit-btn">
-                        ОТПРАВИТЬ
-                    </button>
-                </form>
+            <div class="participant-row">
+                <div class="row-left">
+                    <span class="num-circle">1</span>
+                    <span class="item-name">имя участника</span>
+                </div>
+                <button class="delete-btn">УДАЛИТЬ</button>
             </div>
-        </main>
+
+            <button class="add-btn">
+                <i class="ri-add-line"></i> Добавить участника
+            </button>
+
+            <h2 class="section-title">Тикеты</h2>
+
+            <div class="ticket-table">
+                <div class="ticket-header">
+                    <span>№</span>
+                    <span>ID</span>
+                    <span>ВРЕМЯ НАЗНАЧЕНИЯ</span>
+                    <span>ДЕДЛАЙН</span>
+                    <span>КТО ИСПРАВЛЯЕТ</span>
+                    <a href="projectTickets.html" class="more-btn">ПОДРОБНЕЕ</a>
+                    <button class="circle-btn" aria-label="Выбрать тикет">+</button>
+                </div>
+
+                <div class="ticket-row" data-id="416782493">
+                    <span>2</span>
+                    <span>416782493</span>
+                    <span>19.10.2026</span>
+                    <span>27.10.2026</span>
+                    <button class="status-tag tag-green">ВЗЯТЬ</button>
+                    <a href="projectTickets.html#ticket-416782493" class="more-btn">ПОДРОБНЕЕ</a>
+                    <button class="circle-btn" aria-label="Выбрать тикет 416782493">+</button>
+                </div>
+            </div>
+
+            <div class="commit-form">
+                <label for="commit-id">ID КОММИТА С ИСПРАВЛЕНИЯМИ</label>
+                <input type="text" class="input" id="commit-id" placeholder="ID">
+
+                <p class="selected-tickets">
+                    <i class="ri-check-line"></i> ВЫБРАНО ТИКЕТОВ: 1
+                </p>
+
+                <button class="btn submit-btn">ОТПРАВИТЬ</button>
+            </div>
+        </div>
     </div>
-
-    <script src="/scripts/api.js" defer></script>
-    <script src="/scripts/auth.js" defer></script>
-    <script src="/scripts/status.js" defer></script>
-    <script src="/scripts/projectInformation.js" defer></script>
 </body>
 </html>
