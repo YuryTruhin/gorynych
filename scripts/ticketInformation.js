@@ -137,8 +137,20 @@ async function createTicket() {
             showTicketMessage('Дедлайн должен быть в будущем.', true);
             return;
         }
+
+        const description = document.getElementById('ticket-description').value.trim();
+        if (description.length > 500) {
+            showTicketMessage('Описание: не более 500 символов.', true);
+            return;
+        }
         formData.append('Description', description);
-        formData.append('Justification', document.getElementById('ticket-reason').value.trim());
+
+        const justification = document.getElementById('ticket-reason').value.trim();
+        if (justification.length > 500) {
+            showTicketMessage('Обоснование: не более 500 символов.', true);
+            return;
+        }
+        formData.append('Justification', justification);
         
         const priorityValue = document.getElementById('ticket-priority').value.trim();
         const priority = priorityValue === '' ? 0 : Number(priorityValue);
