@@ -139,7 +139,15 @@ async function createTicket() {
         }
         formData.append('Description', description);
         formData.append('Justification', document.getElementById('ticket-reason').value.trim());
-        formData.append('Priority', document.getElementById('ticket-priority').value || '0');
+        
+        const priorityValue = document.getElementById('ticket-priority').value.trim();
+        const priority = priorityValue === '' ? 0 : Number(priorityValue);
+        if (!Number.isInteger(priority) || priority < 0) {
+            showTicketMessage('Приоритет должен быть неотрицательным числом.', true);
+            return;
+        }
+        formData.append('Priority', String(priority));
+        
         formData.append('Deadline', `${deadline}T12:00:00Z`);
 
         selectedFiles.forEach(file => formData.append('Files', file));
