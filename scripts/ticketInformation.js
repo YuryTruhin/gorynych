@@ -122,7 +122,6 @@ async function createTicket() {
         }
 
         const formData = new FormData();
-        const description = document.getElementById('ticket-description').value.trim();
         const deadline = document.getElementById('ticket-deadline').value;
         if (!description) {
             showTicketMessage('Опишите найденный баг.', true);
