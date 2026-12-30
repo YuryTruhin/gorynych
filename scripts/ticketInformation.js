@@ -135,8 +135,8 @@ async function createTicket() {
         }
 
         const description = document.getElementById('ticket-description').value.trim();
-        if (description.length > 500) {
-            showTicketMessage('Описание: не более 500 символов.', true);
+        if (description.length > 500 || !description) {
+            showTicketMessage('Описание обязательно и его длина не должна превышать 500 символов.', true);
             return;
         }
         formData.append('Description', description);
