@@ -123,10 +123,7 @@ async function createTicket() {
 
         const formData = new FormData();
         const deadline = document.getElementById('ticket-deadline').value;
-        if (!description) {
-            showTicketMessage('Опишите найденный баг.', true);
-            return;
-        }
+
         if (!deadline) {
             showTicketMessage('Укажите дедлайн.', true);
             return;
